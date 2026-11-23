@@ -1,0 +1,10 @@
+This notes follow obsidian structure.
+
+  -----HELP-------
+Q) unable to see the images in the vs code ?
+A) replace Obsidian’s ![[image.png]] syntax with standard Markdown image links,
+  The links now point to the files inside each note’s attachments/images/ folder. 
+   Press Cmd + Shift + V in VS Code to open the Markdown preview and view the images.
+
+-----RECOMMENDATION--------
+  use obsidian to view the notes 
