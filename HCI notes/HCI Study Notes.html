@@ -1,0 +1,901 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HCI Study Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky header with unit pills; left rail of topics for the active unit; one long reading column of topic cards, each unit tinted with its own hue. */
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --ink:#151a2d; --muted:#586079; --line:#dce1ee;
+  --hl:#ffe36b; --good:#1d7f48; --warn:#b97c00; --bad:#c0392b;
+  --u1:#2f4fd0; --u2:#0b7a7a; --u3:#b8460f; --u4:#a8226e; --u5:#4d7a00; --u6:#6a3fc9;
+  --u:var(--u1); --c2:#e0a100;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --shadow:0 1px 2px rgba(20,26,45,.06),0 6px 20px rgba(20,26,45,.05);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d111f; --surface:#161b2e; --ink:#e9ecf7; --muted:#9ca5c1; --line:#272f48;
+  --hl:rgba(255,214,70,.38); --good:#4fcf86; --warn:#f0b73a; --bad:#ff7a6b;
+  --u1:#8fa3ff; --u2:#4fd1c5; --u3:#ffa066; --u4:#ff7cc0; --u5:#b5e04a; --u6:#b79cff; --c2:#f0b73a;
+  --shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d111f; --surface:#161b2e; --ink:#e9ecf7; --muted:#9ca5c1; --line:#272f48;
+  --hl:rgba(255,214,70,.38); --good:#4fcf86; --warn:#f0b73a; --bad:#ff7a6b;
+  --u1:#8fa3ff; --u2:#4fd1c5; --u3:#ffa066; --u4:#ff7cc0; --u5:#b5e04a; --u6:#b79cff; --c2:#f0b73a;
+  --shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--surface)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--u);outline-offset:2px;border-radius:4px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:10px}
+.brand{font:700 18px var(--f-head);letter-spacing:-.01em;display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--u1);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--surface)}
+.tools{display:flex;align-items:center;gap:8px}
+.search{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);width:210px;max-width:44vw}
+.btn{font:500 13px var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--u)}
+.prog{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pills{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
+.pills a{flex:none;text-decoration:none;font:500 13px var(--f-body);padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pills a b{font-family:var(--f-head);margin-right:4px}
+.pills a.on{background:var(--pc);border-color:var(--pc);color:var(--surface)}
+.bar{height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--u1);transition:width .3s}
+
+/* intro */
+.intro{padding-block:32px 8px}
+.intro h1{font:700 clamp(2rem,5vw,3.2rem)/1.05 var(--f-head);letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+.intro p{max-width:62ch;color:var(--muted);margin:0 0 18px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;color:var(--muted);align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.ucard{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow)}
+.ucard small{font:600 12px var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.ucard b{display:block;font:600 16px/1.25 var(--f-head);margin:4px 0 2px}
+.ucard span{font-size:13px;color:var(--muted)}
+
+/* body grid */
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;padding-block:20px 60px}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 118px);align-self:start;max-height:calc(100vh - 150px);overflow:auto;font-size:14px}
+.rail h4{font:600 12px var(--f-head);letter-spacing:.09em;text-transform:uppercase;color:var(--u);margin:0 0 8px}
+.rail a{display:block;text-decoration:none;color:var(--muted);padding:4px 10px;border-left:2px solid var(--line);line-height:1.35}
+.rail a:hover{color:var(--ink)}
+.rail a.on{color:var(--ink);border-left-color:var(--u);font-weight:600}
+.rail a.done::after{content:" ✓";color:var(--good)}
+main{min-width:0}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
+
+/* unit */
+.unit{--u:var(--c);margin-bottom:56px}
+.unit>.uh{display:flex;align-items:flex-end;gap:16px;border-bottom:2px solid var(--u);padding-bottom:12px;margin-bottom:20px;scroll-margin-top:130px}
+.uh .n{font:700 clamp(3rem,9vw,5rem)/.8 var(--f-head);color:var(--u);letter-spacing:-.04em}
+.uh h2{font:600 clamp(1.25rem,3vw,1.75rem)/1.15 var(--f-head);margin:0;text-wrap:balance}
+.uh small{display:block;font:600 12px var(--f-head);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.part{font:600 13px var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--u);margin:28px 0 12px;display:flex;align-items:center;gap:10px}
+.part::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px 22px;margin-bottom:18px;box-shadow:var(--shadow);scroll-margin-top:130px;min-width:0}
+.topic.done{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}
+.topic>header{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.topic h3{font:600 1.3rem/1.25 var(--f-head);margin:0;flex:1;letter-spacing:-.01em;text-wrap:balance}
+.topic h3 em{font-style:normal;color:var(--u);margin-right:8px;font-variant-numeric:tabular-nums}
+.chk{flex:none;font:500 12px var(--f-body);border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer}
+.chk[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--surface)}
+.topic h4{font:600 12px var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.topic p{margin:8px 0;max-width:72ch}
+.topic ul,.topic ol{margin:6px 0;padding-left:1.2em;max-width:72ch}
+.topic li{margin:3px 0}
+.topic li::marker{color:var(--u)}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 2px;border-radius:2px;font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.88em;background:color-mix(in srgb,var(--u) 9%,var(--surface));padding:1px 6px;border-radius:4px}
+.def{background:color-mix(in srgb,var(--u) 9%,var(--surface));border-left:4px solid var(--u);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;max-width:none}
+.def b:first-child{display:block;font:600 11px var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--u);margin-bottom:2px}
+.ex{border:1px dashed color-mix(in srgb,var(--u) 55%,var(--line));border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px;max-width:none}
+.ex>b:first-child{font:600 11px var(--f-head);letter-spacing:.1em;text-transform:uppercase;color:var(--u);margin-right:8px}
+.exam{display:flex;gap:10px;align-items:baseline;background:var(--hl);color:#2a2200;padding:8px 12px;border-radius:8px;font-size:14px;margin:14px 0 0;max-width:none}
+:root[data-theme="dark"] .exam{color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .exam{color:var(--ink)}}
+.exam b{font:700 11px var(--f-head);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tip{display:flex;gap:10px;background:color-mix(in srgb,var(--c2) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--c2) 45%,var(--line));padding:9px 13px;border-radius:8px;font-size:14.5px;margin:12px 0;max-width:none}
+.tip b{white-space:nowrap}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:10px 0}
+.two>div{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.two h5{margin:0 0 4px;font:600 15px var(--f-head);color:var(--u)}
+.two .pro h5{color:var(--good)} .two .con h5{color:var(--bad)}
+.two ul{padding-left:1.1em;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:0;list-style:none}
+.chips li{margin:0;border:1px solid var(--line);background:color-mix(in srgb,var(--u) 7%,var(--surface));padding:4px 11px;border-radius:999px;font-size:14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0;max-width:none}
+.cgrid>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;background:color-mix(in srgb,var(--u) 5%,var(--surface))}
+.cgrid b{display:block;font:600 15px var(--f-head);color:var(--u);margin-bottom:2px}
+.cgrid em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:3px}
+
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:color-mix(in srgb,var(--u) 10%,var(--surface));font:600 13px var(--f-head);letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+
+/* flow steps */
+.flow{list-style:none;padding:0!important;margin:14px 0!important;display:flex;flex-wrap:wrap;gap:10px 30px;max-width:none!important;counter-reset:s}
+.flow li{margin:0!important;position:relative;counter-increment:s;background:color-mix(in srgb,var(--u) 10%,var(--surface));border:1.5px solid var(--u);border-radius:10px;padding:8px 12px 8px 34px;font-size:14px;font-weight:500;flex:1 1 130px;max-width:210px;line-height:1.35}
+.flow li::before{content:counter(s);position:absolute;left:9px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--u);color:var(--surface);font:700 11px/18px var(--f-head);text-align:center}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:14px;height:14px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg) scale(.7);transform-origin:center}
+@media (max-width:560px){.flow li{max-width:none;flex-basis:100%}.flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-17px;transform:rotate(135deg) scale(.7)}.flow{gap:24px}}
+
+/* figures */
+figure{margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 12px 8px;max-width:none}
+figure .sc{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:540px;max-width:760px;margin:0 auto}
+figure svg.s{min-width:480px;max-width:560px}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+svg text{fill:var(--ink);font:500 12.5px var(--f-body)}
+svg .tb{font:600 13px var(--f-head)} svg .tm{fill:var(--muted);font-size:11.5px} svg .tw{fill:var(--surface);font:600 13px var(--f-head)}
+svg .tc{font-family:var(--f-mono);font-size:26px;font-weight:500} svg .tu{fill:var(--u);font-weight:600}
+svg .mid{text-anchor:middle} svg .end{text-anchor:end}
+svg .n{fill:var(--surface);stroke:var(--ink);stroke-width:1.3}
+svg .na{fill:color-mix(in srgb,var(--u) 14%,var(--surface));stroke:var(--u);stroke-width:1.6}
+svg .nf{fill:var(--u);stroke:none}
+svg .ng{fill:var(--bg);stroke:var(--line);stroke-width:1.3}
+svg .ln{stroke:var(--muted);stroke-width:1.5;fill:none;marker-end:url(#arr)}
+svg .lp{stroke:var(--muted);stroke-width:1.3;fill:none}
+svg .ld{stroke:var(--u);stroke-width:1.6;fill:none;stroke-dasharray:5 4;marker-end:url(#arru)}
+svg .lu{stroke:var(--u);stroke-width:1.6;fill:none}
+svg .good{fill:color-mix(in srgb,var(--good) 28%,var(--surface))} svg .warn{fill:color-mix(in srgb,var(--warn) 28%,var(--surface))} svg .bad{fill:color-mix(in srgb,var(--bad) 26%,var(--surface))}
+svg .ca{fill:var(--u);fill-opacity:.2;stroke:var(--u);stroke-width:1.5} svg .cb{fill:var(--c2);fill-opacity:.22;stroke:var(--c2);stroke-width:1.5}
+.mk{fill:var(--muted)} .mku{fill:var(--u)}
+
+/* mockups */
+.mock{border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-width:360px;background:var(--bg);margin:12px 0}
+.mock h5{margin:0 0 10px;font:600 15px var(--f-head)}
+.mock label{display:block;font-size:13px;font-weight:600;margin:8px 0 3px}
+.mock .f{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:7px 10px;font-size:14px;color:var(--muted)}
+.mock .b{display:inline-block;margin-top:12px;background:var(--u);color:var(--surface);padding:7px 18px;border-radius:6px;font-weight:600;font-size:14px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sql{font-family:var(--f-mono);font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:pre;max-width:none}
+.sql b{color:var(--u)}
+.formula{font:500 1.2rem var(--f-mono);text-align:center;background:color-mix(in srgb,var(--u) 9%,var(--surface));border-radius:10px;padding:12px;margin:12px 0;max-width:none}
+.qbank{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.qbank h3{font:600 1.1rem var(--f-head);margin:0 0 8px;color:var(--u)}
+.qbank ol{margin:0;padding-left:1.4em;columns:2 300px;column-gap:32px}
+.qbank li{margin:4px 0;break-inside:avoid;font-size:15px}
+.empty{display:none;padding:30px;text-align:center;color:var(--muted)}
+.hide{display:none!important}
+footer{padding-block:24px 60px;color:var(--muted);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="arru" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mku" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>HCI Notes</a>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search topics…" aria-label="Search topics">
+      <span class="prog" id="prog">0 / 0 revised</span>
+      <button class="btn" id="theme" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
+    <nav class="pills" id="pills" aria-label="Units"></nav>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+
+<div class="wrap" id="top">
+  <section class="intro">
+    <h1>Human–Computer Interaction</h1>
+    <p>Exam notes for all six units of the syllabus, with the key terms highlighted, worked examples, comparison tables and diagrams. Tick a topic when you have revised it and the progress bar keeps count.</p>
+    <div class="legend"><span><mark>Highlighted</mark> = term to write in your answer</span><span>▍Blue box = definition</span><span>Dashed box = example</span><span>Yellow strip = likely 7-mark question</span></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <div class="grid">
+    <aside class="rail" id="rail" aria-label="Topics in this unit"></aside>
+    <main id="main">
+
+<!-- ===================== UNIT 1 ===================== -->
+<section class="unit" id="unit1" data-n="1" data-name="Usability of Interactive Systems" style="--c:var(--u1)">
+  <div class="uh"><div class="n">1</div><div><small>Unit 1</small><h2>Introduction: Usability of Interactive Systems</h2></div></div>
+
+  <article class="topic" id="u1-hci"><header><h3><em>1.1</em>Introduction to HCI</h3></header>
+    <p class="def"><b>Definition</b><mark>Human–Computer Interaction (HCI)</mark> is the study of how people interact with computers, and how systems can be designed so that this interaction is <mark>effective, efficient and user-friendly</mark>.</p>
+    <figure><div class="sc"><svg viewBox="0 0 640 230" role="img" aria-label="Five fields feed into HCI">
+      <g class="mid"><rect class="n" x="10" y="8" width="170" height="32" rx="8"/><text class="mid" x="95" y="29">Computer Science</text>
+      <rect class="n" x="10" y="53" width="170" height="32" rx="8"/><text class="mid" x="95" y="74">Psychology</text>
+      <rect class="n" x="10" y="98" width="170" height="32" rx="8"/><text class="mid" x="95" y="119">Design</text>
+      <rect class="n" x="10" y="143" width="170" height="32" rx="8"/><text class="mid" x="95" y="164">Human behaviour</text>
+      <rect class="n" x="10" y="188" width="170" height="32" rx="8"/><text class="mid" x="95" y="209">Ergonomics</text></g>
+      <path class="ln" d="M180 24 L440 100"/><path class="ln" d="M180 69 L440 108"/><path class="ln" d="M180 114 L440 115"/><path class="ln" d="M180 159 L440 123"/><path class="ln" d="M180 204 L440 130"/>
+      <rect class="nf" x="442" y="80" width="190" height="70" rx="12"/><text class="tw mid" x="537" y="110" style="font-size:20px">HCI</text><text class="mid" x="537" y="132" style="fill:var(--surface);font-size:12px">usable, effective systems</text>
+    </svg></div><figcaption>HCI borrows knowledge from five fields to design better interaction.</figcaption></figure>
+    <h4>Why it matters</h4>
+    <p>Without proper HCI users find software hard to use, make more errors, need extra training, work more slowly and may stop using the application.</p>
+    <h4>Main objectives</h4>
+    <ol><li>Make systems <mark>easy to learn</mark>.</li><li>Improve <mark>user productivity</mark>.</li><li>Reduce <mark>user errors</mark>.</li><li>Provide clear <mark>feedback</mark>.</li><li>Improve <mark>user satisfaction</mark>.</li><li>Design interfaces according to <mark>user needs</mark>.</li></ol>
+    <div class="ex"><b>Example</b>An online shop with clear product images, easy navigation, simple search, a visible Add to Cart button and clear payment instructions.</div>
+    <p class="exam"><b>7 marks</b>Explain HCI and its objectives.</p></article>
+
+  <article class="topic" id="u1-usab"><header><h3><em>1.2</em>Usability of Interactive Systems</h3></header>
+    <p class="def"><b>Definition</b><mark>Usability</mark> is the degree to which a system can be used by specified users to achieve specified goals <mark>effectively, efficiently and satisfactorily</mark> in a particular environment.</p>
+    <p>An <mark>interactive system</mark> lets users give input and receive responses. Examples: ATMs, websites, mobile apps, online banking, ticket booking.</p>
+    <h4>Usability goals</h4>
+    <figure><div class="sc"><svg viewBox="0 0 640 280" role="img" aria-label="Five usability goals around Usability">
+      <path class="lp" d="M320 140 L320 38"/><path class="lp" d="M320 140 L510 95"/><path class="lp" d="M320 140 L450 235"/><path class="lp" d="M320 140 L190 235"/><path class="lp" d="M320 140 L130 95"/>
+      <circle class="nf" cx="320" cy="140" r="50"/><text class="tw mid" x="320" y="145" style="font-size:15px">Usability</text>
+      <g><rect class="na" x="240" y="14" width="160" height="46" rx="9"/><text class="tb mid" x="320" y="34">Effectiveness</text><text class="tm mid" x="320" y="51">tasks done correctly</text>
+      <rect class="na" x="430" y="72" width="160" height="46" rx="9"/><text class="tb mid" x="510" y="92">Efficiency</text><text class="tm mid" x="510" y="109">minimum time and effort</text>
+      <rect class="na" x="370" y="212" width="160" height="46" rx="9"/><text class="tb mid" x="450" y="232">Satisfaction</text><text class="tm mid" x="450" y="249">comfortable to use</text>
+      <rect class="na" x="110" y="212" width="160" height="46" rx="9"/><text class="tb mid" x="190" y="232">Learnability</text><text class="tm mid" x="190" y="249">quick for new users</text>
+      <rect class="na" x="50" y="72" width="160" height="46" rx="9"/><text class="tb mid" x="130" y="92">Memorability</text><text class="tm mid" x="130" y="109">easy to recall later</text></g>
+    </svg></div><figcaption>The five usability goals.</figcaption></figure>
+    <h4>Usability measures</h4>
+    <div class="tw"><table><tr><th>Measure</th><th>Meaning</th></tr>
+      <tr><td>Task completion rate</td><td>Percentage of tasks completed successfully</td></tr>
+      <tr><td>Time on task</td><td>Time needed to complete a task</td></tr>
+      <tr><td>Error rate</td><td>Number of errors users make</td></tr>
+      <tr><td>Learnability</td><td>Time needed to learn the system</td></tr>
+      <tr><td>User satisfaction</td><td>User's opinion about the system</td></tr></table></div>
+    <div class="ex"><b>Example</b>At an ATM a user should withdraw ₹2,000 correctly, quickly, without errors and without confusion.</div>
+    <p class="exam"><b>7 marks</b>Explain usability goals and usability measures.</p></article>
+
+  <article class="topic" id="u1-motiv"><header><h3><em>1.3</em>Usability Motivations</h3></header>
+    <p>Usability motivations explain <mark>why organisations should invest</mark> in user-friendly systems.</p>
+    <div class="cgrid"><div><b>Increased productivity</b>Tasks finish faster, more work gets done.</div><div><b>Reduced training costs</b>Easy systems need less training.</div><div><b>Reduced errors</b>Clear instructions and feedback prevent mistakes.</div><div><b>Customer satisfaction</b>Users keep using easy systems.</div><div><b>Reduced support costs</b>Fewer calls to customer support.</div><div><b>Competitive advantage</b>A friendlier product wins customers.</div></div>
+    <div class="ex"><b>Example</b>Two banking apps offer the same services. App A needs 8 steps to transfer money, App B needs 4. Users prefer B because it saves time and effort.</div>
+    <p class="exam"><b>7 marks</b>Explain the motivations for usability in interactive system design.</p></article>
+
+  <article class="topic" id="u1-univ"><header><h3><em>1.4</em>Universal Usability</h3></header>
+    <p class="def"><b>Definition</b><mark>Universal usability</mark> means designing interactive systems that can be used successfully by people of <mark>different abilities, skills, ages, experience and technology</mark>.</p>
+    <h4>Three challenges</h4>
+    <div class="two"><div><h5>1. Technology variety</h5>Desktops, laptops, phones, tablets and assistive devices. The interface must work across all of them.</div><div><h5>2. User diversity</h5>Age, language, experience, physical ability, vision, hearing and computer knowledge all differ.</div><div><h5>3. Knowledge gaps</h5>Easy for beginners yet still useful and fast for experts.</div></div>
+    <h4>How to achieve it</h4>
+    <ul class="chips"><li>Readable fonts</li><li>Keyboard navigation</li><li>Screen-reader support</li><li>Good colour contrast</li><li>Alt text for images</li><li>Responsive layout</li><li>Simple instructions</li><li>Multiple languages</li></ul>
+    <div class="ex"><b>Example</b>A banking website that works on mobile, supports visually impaired users, guides beginners and offers shortcuts to experts.</div></article>
+
+  <article class="topic" id="u1-design"><header><h3><em>1.5</em>Managing Design Processes</h3></header>
+    <p>Planning, organising, developing, testing and improving a user interface <mark>systematically</mark>. The process is <mark>iterative</mark>: testing may send you back to an earlier stage.</p>
+    <figure><div class="sc"><svg viewBox="0 0 700 175" role="img" aria-label="Five stage design process with a loop back from evaluation">
+      <g><rect class="na" x="8" y="28" width="118" height="56" rx="9"/><text class="tb mid" x="67" y="53">Understand</text><text class="tm mid" x="67" y="70">users and needs</text>
+      <rect class="na" x="146" y="28" width="118" height="56" rx="9"/><text class="tb mid" x="205" y="53">Develop</text><text class="tm mid" x="205" y="70">design ideas</text>
+      <rect class="na" x="284" y="28" width="118" height="56" rx="9"/><text class="tb mid" x="343" y="53">Create</text><text class="tm mid" x="343" y="70">prototype</text>
+      <rect class="na" x="422" y="28" width="118" height="56" rx="9"/><text class="tb mid" x="481" y="53">Evaluate</text><text class="tm mid" x="481" y="70">with users</text>
+      <rect class="nf" x="560" y="28" width="132" height="56" rx="9"/><text class="tw mid" x="626" y="53">Improve and</text><text class="tw mid" x="626" y="70">finalise</text></g>
+      <path class="ln" d="M126 56 H146"/><path class="ln" d="M264 56 H284"/><path class="ln" d="M402 56 H422"/><path class="ln" d="M540 56 H560"/>
+      <path class="ld" d="M481 84 V138 H205 V88"/><text class="mid tu" x="343" y="158">testing may lead back to earlier stages</text>
+    </svg></div><figcaption>The design process loops until the interface works for users.</figcaption></figure>
+    <h4>Importance</h4><ul><li>Reveals user requirements and design problems early.</li><li>Reduces development cost and improves quality.</li><li>Encourages user participation and continuous improvement.</li></ul>
+    <div class="ex"><b>Example</b>Before building a college management app, developers interview students and faculty, build a prototype, test it and improve it from feedback.</div></article>
+
+  <article class="topic" id="u1-org"><header><h3><em>1.6</em>Organisational Design to Support Usability</h3></header>
+    <p class="def"><b>Definition</b>Creating the right <mark>team structure, responsibilities and working environment</mark> so usability is considered throughout development.</p>
+    <div class="cgrid"><div><b>User-centred culture</b>User needs come first.</div><div><b>Usability specialists</b>Experts find interface problems.</div><div><b>Cross-functional teams</b>Developers, designers, testers and usability experts work together.</div><div><b>Management support</b>Time, budget and resources.</div><div><b>User involvement</b>Real users in requirements and testing.</div><div><b>Continuous evaluation</b>Check usability throughout, not only at the end.</div></div>
+    <div class="ex"><b>Example</b>In an online shop, designers build the interface, developers implement it, testers check it and usability experts watch customers use it.</div></article>
+
+  <article class="topic" id="u1-pillars"><header><h3><em>1.7</em>Four Pillars of Design</h3></header>
+    <figure><div class="sc"><svg viewBox="0 0 640 250" role="img" aria-label="Four pillars holding up a usable user interface">
+      <polygon class="nf" points="20,62 320,10 620,62"/><text class="tw mid" x="320" y="50" style="font-size:15px">Usable user interface</text>
+      <g><rect class="na" x="30" y="72" width="140" height="128" rx="4"/><text class="tb mid" x="100" y="100">User interface</text><text class="tb mid" x="100" y="117">requirements</text><text class="tm mid" x="100" y="148">Understand users</text><text class="tm mid" x="100" y="164">and their needs</text>
+      <rect class="na" x="176" y="72" width="140" height="128" rx="4"/><text class="tb mid" x="246" y="100">Guidelines and</text><text class="tb mid" x="246" y="117">processes</text><text class="tm mid" x="246" y="148">Standards and</text><text class="tm mid" x="246" y="164">design rules</text>
+      <rect class="na" x="324" y="72" width="140" height="128" rx="4"/><text class="tb mid" x="394" y="100">Software</text><text class="tb mid" x="394" y="117">tools</text><text class="tm mid" x="394" y="148">Prototyping and</text><text class="tm mid" x="394" y="164">build tools</text>
+      <rect class="na" x="470" y="72" width="140" height="128" rx="4"/><text class="tb mid" x="540" y="100">Evaluation</text><text class="tm mid" x="540" y="148">Test whether the</text><text class="tm mid" x="540" y="164">design works</text></g>
+      <rect class="nf" x="14" y="204" width="612" height="18" rx="3"/>
+    </svg></div><figcaption>Each pillar supports the final interface.</figcaption></figure>
+    <div class="ex"><b>Example</b>Hospital app: identify doctor and patient needs, follow interface guidelines, use design tools, test with users.</div>
+    <p class="exam"><b>7 marks</b>Explain the four pillars of user interface design.</p></article>
+
+  <article class="topic" id="u1-meth"><header><h3><em>1.8</em>Development Methodologies</h3></header>
+    <p class="def"><b>Definition</b>A systematic approach to <mark>plan, design, develop, test and maintain</mark> software.</p>
+    <figure><div class="sc"><svg viewBox="0 0 640 226" role="img" aria-label="Waterfall runs once in a line; iterative design repeats in a cycle">
+      <g><rect class="na" x="10" y="8" width="112" height="30" rx="6"/><text class="mid" x="66" y="28">Requirements</text>
+      <rect class="na" x="32" y="48" width="112" height="30" rx="6"/><text class="mid" x="88" y="68">Design</text>
+      <rect class="na" x="54" y="88" width="112" height="30" rx="6"/><text class="mid" x="110" y="108">Coding</text>
+      <rect class="na" x="76" y="128" width="112" height="30" rx="6"/><text class="mid" x="132" y="148">Testing</text>
+      <rect class="nf" x="98" y="168" width="112" height="30" rx="6"/><text class="tw mid" x="154" y="188">Deployment</text></g>
+      <path class="ln" d="M50 38 V47"/><path class="ln" d="M72 78 V87"/><path class="ln" d="M94 118 V127"/><path class="ln" d="M116 158 V167"/>
+      <text class="tb" x="10" y="220">Waterfall: one pass, one direction</text>
+      <g><rect class="na" x="434" y="20" width="92" height="34" rx="8"/><text class="mid" x="480" y="42">Design</text>
+      <rect class="na" x="524" y="83" width="92" height="34" rx="8"/><text class="mid" x="570" y="105">Test</text>
+      <rect class="na" x="434" y="146" width="92" height="34" rx="8"/><text class="mid" x="480" y="168">Feedback</text>
+      <rect class="na" x="344" y="83" width="92" height="34" rx="8"/><text class="mid" x="390" y="105">Improve</text></g>
+      <path class="ld" d="M526 37 Q570 37 570 82"/><path class="ld" d="M570 118 Q570 163 527 163"/><path class="ld" d="M433 163 Q390 163 390 118"/><path class="ld" d="M390 82 Q390 37 433 37"/>
+      <text class="tm mid" x="480" y="104">repeat</text><text class="tb mid" x="480" y="216">Iterative design: repeat until it works</text>
+    </svg></div><figcaption>Waterfall is hard to change once a stage is done; iterative design loops on feedback.</figcaption></figure>
+    <div class="two">
+      <div><h5>Waterfall model</h5>Requirements → Design → Coding → Testing → Deployment.<ul><li>Simple and easy to manage</li><li>Suits stable requirements</li></ul><b>Limit:</b> changes are hard after a stage ends.</div>
+      <div><h5>Iterative design</h5>Design → Test → Feedback → Improve → Repeat.<ul><li>Finds problems early</li><li>Continuous improvement from user feedback</li></ul></div>
+      <div><h5>Prototyping</h5>An early model of the interface used to test ideas.<ul><li>Helps visualise the interface</li><li>Users give feedback</li><li>Reduces misunderstanding of requirements</li></ul></div></div>
+    <div class="ex"><b>Example</b>A food-delivery app prototype is tested, the checkout screen is changed, then tested again.</div></article>
+
+  <article class="topic" id="u1-ethno"><header><h3><em>1.9</em>Ethnographic Observation</h3></header>
+    <p class="def"><b>Definition</b>Studying users by <mark>observing them in their real working or living environment</mark> to see how they actually perform tasks.</p>
+    <ol class="flow"><li>Select users and environment</li><li>Observe normal tasks</li><li>Record activities and difficulties</li><li>Ask questions when suitable</li><li>Identify needs and improvements</li></ol>
+    <h4>Features</h4><ul><li>Takes place in a <mark>real environment</mark>, focusing on actual behaviour.</li><li>Finds <mark>hidden requirements</mark> that users never mention in interviews.</li></ul>
+    <div class="ex"><b>Example</b>Observing hospital staff shows nurses switching between several screens, so a single screen with the most used information is designed.</div>
+    <p class="exam"><b>7 marks</b>Explain ethnographic observation and its importance in HCI.</p></article>
+
+  <article class="topic" id="u1-part"><header><h3><em>1.10</em>Participatory Design</h3></header>
+    <p class="def"><b>Definition</b>Users <mark>actively take part</mark> in designing the system. They are design partners, not only final customers.</p>
+    <ol class="flow"><li>Identify target users</li><li>Collect requirements</li><li>Hold design workshops</li><li>Users suggest ideas</li><li>Create prototypes</li><li>Collect feedback, improve</li></ol>
+    <p><b>Advantages:</b> better understanding of needs, higher satisfaction, fewer design mistakes, greater acceptance, better communication.</p>
+    <div class="ex"><b>Example</b>Students suggest attendance percentage, timetable and notifications for a college attendance app.</div>
+    <h4>Ethnographic observation vs participatory design</h4>
+    <div class="tw"><table><tr><th>Ethnographic observation</th><th>Participatory design</th></tr>
+      <tr><td>Users are mainly observed</td><td>Users actively participate</td></tr>
+      <tr><td>Focus on actual behaviour</td><td>Focus on user involvement in design</td></tr>
+      <tr><td>Done in real environments</td><td>Workshops and design sessions</td></tr>
+      <tr><td>Finds hidden requirements</td><td>Creates user-approved designs</td></tr></table></div></article>
+
+  <article class="topic" id="u1-scen"><header><h3><em>1.11</em>Scenario Development</h3></header>
+    <p class="def"><b>Definition</b>Describing <mark>how a user interacts with a system to complete a task</mark>: a simple story about a goal and the steps to reach it.</p>
+    <h4>Elements</h4><ul class="chips"><li>User</li><li>Goal</li><li>Situation</li><li>Actions</li><li>System response</li><li>Final result</li></ul>
+    <h4>Example scenario: pay college fees online</h4>
+    <ol class="flow"><li>Log in to portal</li><li>Open fee payment</li><li>Select semester</li><li>Enter payment details</li><li>Confirm payment</li><li>Receive receipt</li></ol>
+    <p><b>Importance:</b> shows user tasks, exposes missing features, supports prototypes, lets you evaluate before implementation.</p></article>
+
+  <article class="topic" id="u1-social"><header><h3><em>1.12</em>Social Impact Statement for Early Design Review</h3></header>
+    <p class="def"><b>Definition</b>A description of the possible effects of a proposed system on <mark>individuals, organisations and society</mark>, prepared early to spot positive and negative consequences.</p>
+    <div class="cgrid"><div><b>Privacy</b>Is personal data collected and protected?</div><div><b>Accessibility</b>Can people with disabilities use it?</div><div><b>Employment</b>Will jobs or tasks change?</div><div><b>Social interaction</b>Does it improve or reduce communication?</div><div><b>Safety and security</b>Can misuse cause harm?</div><div><b>Environment</b>Energy use and e-waste.</div></div>
+    <div class="ex"><b>Example</b>Before an automated attendance system: check student privacy, record accuracy, accessibility and misuse of biometric data.</div></article>
+
+  <article class="topic" id="u1-legal"><header><h3><em>1.13</em>Legal Issues in HCI</h3></header>
+    <p>Laws and regulations to consider while designing and building interactive systems.</p>
+    <div class="cgrid"><div><b>Privacy and data protection</b>Handle personal information properly.</div><div><b>Copyright</b>No images, video or software without permission.</div><div><b>Intellectual property</b>Respect others' designs and original work.</div><div><b>Accessibility</b>Meet applicable accessibility requirements.</div><div><b>Software licensing</b>Use tools within their licences.</div><div><b>Security</b>Prevent unauthorised access and data misuse.</div></div>
+    <div class="ex"><b>Example</b>An online shop must protect customer address, phone number and payment details.</div></article>
+
+  <article class="topic" id="u1-test"><header><h3><em>1.14</em>Usability Testing and Laboratories</h3></header>
+    <p class="def"><b>Definition</b><mark>Usability testing</mark> evaluates a system by asking <mark>representative users to perform specific tasks</mark> while observing them, to find problems and improve the interface.</p>
+    <ol class="flow"><li>Select representative users</li><li>Prepare tasks and test environment</li><li>Users perform tasks</li><li>Observe and record results</li><li>Identify problems, improve design</li></ol>
+    <p class="def"><b>Usability laboratory</b>A <mark>controlled environment</mark> for studying how users interact with a system. It holds computers and test devices, cameras, screen-recording software, microphones, observation equipment and user-testing software.</p>
+    <div class="tw"><table><tr><th>Type</th><th>Explanation</th></tr>
+      <tr><td>Laboratory testing</td><td>In a controlled environment</td></tr><tr><td>Field testing</td><td>In the user's real environment</td></tr><tr><td>Remote testing</td><td>Users test from different locations</td></tr><tr><td>Moderated testing</td><td>A researcher guides the user</td></tr><tr><td>Unmoderated testing</td><td>Users work independently</td></tr></table></div>
+    <div class="ex"><b>Example</b>Five users book a train ticket; the researcher records time, errors, task completion and feedback.</div>
+    <p class="exam"><b>7 marks</b>Explain usability testing and the role of usability laboratories.</p></article>
+
+  <div class="qbank"><h3>Unit 1 exam bank</h3><ol>
+    <li>Define HCI and explain its objectives.</li><li>Explain usability goals and usability measures.</li><li>Explain the motivations for usability.</li><li>What is universal usability? Explain its challenges.</li><li>Explain the four pillars of user interface design.</li><li>Explain the development methodologies used in HCI.</li><li>Explain ethnographic observation and participatory design.</li><li>Explain scenario development and its importance.</li><li>Explain the social impact statement in early design review.</li><li>Explain usability testing and usability laboratories.</li></ol></div>
+</section>
+
+<!-- ===================== UNIT 2 ===================== -->
+<section class="unit" id="unit2" data-n="2" data-name="Menus, Forms and Dialogs" style="--c:var(--u2)">
+  <div class="uh"><div class="n">2</div><div><small>Unit 2</small><h2>Menu Selection, Form Fill-In and Dialog Boxes</h2></div></div>
+
+  <article class="topic" id="u2-menu"><header><h3><em>2.1</em>Introduction to Menu Selection</h3></header>
+    <p class="def"><b>Definition</b><mark>Menu selection</mark> lets users choose an option from a list of commands or actions instead of remembering commands.</p>
+    <p>Examples: File menu in an editor, settings menu in an app, ATM transaction menu.</p>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Easy for beginners</li><li>No need to memorise commands</li><li>Shows available options</li><li>Fewer typing errors</li><li>Consistent interaction</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Large menus confuse users</li><li>Too many options slow selection</li><li>Poor organisation hides options</li></ul></div></div>
+    <div class="ex"><b>Example</b>A banking app menu: Check Balance, Transfer Money, Withdraw Cash, Mini Statement.</div></article>
+
+  <article class="topic" id="u2-task"><header><h3><em>2.2</em>Task-Related Menu Organisation</h3></header>
+    <p class="def"><b>Definition</b>Arranging menu options <mark>according to the tasks users want to perform</mark> so commands are found quickly.</p>
+    <ol><li><mark>Group related options</mark> together.</li><li>Use <mark>meaningful headings</mark>.</li><li>Follow a <mark>logical order</mark> (task sequence or importance).</li><li>Use <mark>familiar terminology</mark>.</li><li><mark>Avoid excessive depth</mark>.</li></ol>
+    <figure><div class="sc"><svg viewBox="0 0 640 214" role="img" aria-label="Shopping menu grouped into four task headings">
+      <rect class="nf" x="10" y="87" width="120" height="40" rx="9"/><text class="tw mid" x="70" y="112">Shopping menu</text>
+      <g class="lp"><path d="M130 107 H160 V29 H190"/><path d="M130 107 H160 V81 H190"/><path d="M130 107 H160 V133 H190"/><path d="M130 107 H160 V185 H190"/></g>
+      <g><rect class="na" x="190" y="12" width="120" height="34" rx="8"/><text class="tb mid" x="250" y="34">Products</text>
+      <rect class="na" x="190" y="64" width="120" height="34" rx="8"/><text class="tb mid" x="250" y="86">Orders</text>
+      <rect class="na" x="190" y="116" width="120" height="34" rx="8"/><text class="tb mid" x="250" y="138">Account</text>
+      <rect class="na" x="190" y="168" width="120" height="34" rx="8"/><text class="tb mid" x="250" y="190">Support</text></g>
+      <path class="ln" d="M310 29 H380"/><path class="ln" d="M310 81 H380"/><path class="ln" d="M310 133 H380"/><path class="ln" d="M310 185 H380"/>
+      <g><rect class="n" x="382" y="12" width="230" height="34" rx="8"/><text class="mid" x="497" y="34">Electronics · Clothing</text>
+      <rect class="n" x="382" y="64" width="230" height="34" rx="8"/><text class="mid" x="497" y="86">Track · Cancel</text>
+      <rect class="n" x="382" y="116" width="230" height="34" rx="8"/><text class="mid" x="497" y="138">Profile · Address</text>
+      <rect class="n" x="382" y="168" width="230" height="34" rx="8"/><text class="mid" x="497" y="190">Help · Contact</text></g>
+    </svg></div><figcaption>Four small groups are easier to scan than one long list.</figcaption></figure></article>
+
+  <article class="topic" id="u2-single"><header><h3><em>2.3</em>Single Menus</h3></header>
+    <p class="def"><b>Definition</b>A <mark>single menu</mark> is a list from which the user selects <mark>one option</mark>, used when one action is needed at a time.</p>
+    <div class="cgrid"><div><b>Pull-down menu</b>Opens when a menu heading is clicked.<em>File → Save</em></div><div><b>Pop-up menu</b>Appears near the pointer, often on right-click.<em>Copy, Paste, Delete</em></div><div><b>Drop-down menu</b>List opens when a field is clicked.<em>Select a country</em></div><div><b>Context menu</b>Commands for the selected object.<em>Right-click a file: Rename, Copy, Delete</em></div></div>
+    <p><b>Advantages:</b> easy to understand, saves screen space, reduces memorisation, commands stay visible.</p></article>
+
+  <article class="topic" id="u2-multi"><header><h3><em>2.4</em>Combinations of Multiple Menus</h3></header>
+    <p>Two or more menus used together to handle a large number of options, arranged <mark>hierarchically or sequentially</mark>.</p>
+    <div class="cgrid"><div><b>Hierarchical</b>Menus contain submenus.<em>Electronics → Mobiles → Smartphones</em></div><div><b>Sequential</b>Step by step through menus.<em>Country → State → City</em></div><div><b>Cascading</b>Submenu appears when you point at or select an option.</div></div>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Organises many options</li><li>Reduces clutter</li><li>Logical grouping</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Many levels slow navigation</li><li>Users forget where they are</li><li>Deep menus confuse</li></ul></div></div>
+    <div class="ex"><b>Example</b>College portal: Academics → Courses → Semester → Subject.</div></article>
+
+  <article class="topic" id="u2-content"><header><h3><em>2.5</em>Content Organisation</h3></header>
+    <p class="def"><b>Definition</b>Arranging information and menu options in a meaningful structure so users <mark>find what they need easily</mark>.</p>
+    <p><b>Principles:</b> group related information · clear labels · frequently used options prominent · consistent structure · no unnecessary options · logical order.</p>
+    <div class="tw"><table><tr><th>Method</th><th>Example</th></tr><tr><td>Alphabetical</td><td>List of student names</td></tr><tr><td>Chronological</td><td>Recent transactions</td></tr><tr><td>Frequency-based</td><td>Most-used applications</td></tr><tr><td>Category-based</td><td>Products grouped by type</td></tr><tr><td>Task-based</td><td>Options grouped by user activity</td></tr></table></div>
+    <div class="ex"><b>Example</b>A library app groups books into Computer Science, Mathematics, Electronics and Management.</div></article>
+
+  <article class="topic" id="u2-fast"><header><h3><em>2.6</em>Fast Movement Through Menus</h3></header>
+    <p>Techniques that let users <mark>navigate and select quickly</mark>.</p>
+    <div class="cgrid"><div><b>Keyboard shortcuts</b><span class="mono">Ctrl + S</span> saves a file.</div><div><b>Mnemonics</b>Underlined letter used with the keyboard.</div><div><b>Type-ahead</b>Type the first letters to jump to an option.</div><div><b>Searchable menus</b>Search for a command instead of browsing.</div><div><b>Direct access</b>Frequent options in toolbars and quick-access areas.</div></div>
+    <div class="ex"><b>Example</b>In a big application, searching for "Export" is quicker than opening many menus.</div></article>
+
+  <article class="topic" id="u2-data"><header><h3><em>2.7</em>Data Entry with Menus</h3></header>
+    <p class="def"><b>Definition</b>Entering information by <mark>selecting predefined options</mark> instead of typing everything. Examples: gender, country, payment method, date from a calendar.</p>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Less typing</li><li>No spelling mistakes</li><li>Consistent data</li><li>Restricts invalid choices</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Required option may be missing</li><li>Long lists are hard to navigate</li><li>Presets may not cover every case</li></ul></div></div>
+    <div class="ex"><b>Example</b>A state drop-down avoids "Andhra Pradesh" vs "Andhra pradesh" differences.</div></article>
+
+  <article class="topic" id="u2-form"><header><h3><em>2.8</em>Form Fill-In</h3></header>
+    <p class="def"><b>Definition</b><mark>Form fill-in</mark> means users enter information into <mark>predefined fields</mark> on the screen. Used for registration, login, payment, feedback and job applications.</p>
+    <div class="mock"><h5>Student Registration Form</h5><label>Student Name</label><div class="f">Enter your name</div><label>Email</label><div class="f">Enter your email</div><label>Course</label><div class="f">Select course ⌄</div><span class="b">Submit</span></div>
+    <p><b>Components:</b> labels · text fields · radio buttons · checkboxes · drop-down lists · Submit · Reset/Cancel.</p>
+    <h4>Principles of good form design</h4>
+    <ol><li><mark>Clear labels</mark> on every field.</li><li><mark>Logical grouping</mark> of related fields.</li><li><mark>Mark required fields</mark>.</li><li>Proper <mark>validation</mark>.</li><li><mark>Helpful error messages</mark> that say what went wrong and how to fix it.</li><li><mark>Minimum data entry</mark>: ask only what is needed.</li></ol>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Easy to understand</li><li>Suits structured data</li><li>Supports validation</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Long forms take effort</li><li>Poor forms cause errors</li><li>Users abandon long forms</li></ul></div></div>
+    <p class="exam"><b>7 marks</b>Explain form fill-in and the principles of good form design.</p></article>
+
+  <article class="topic" id="u2-dialog"><header><h3><em>2.9</em>Dialog Boxes</h3></header>
+    <p class="def"><b>Definition</b>A small window that appears to <mark>communicate with the user</mark>: request information, show a message or get confirmation.</p>
+    <figure><div class="sc"><svg viewBox="0 0 640 230" role="img" aria-label="Modal dialog blocks the main window; modeless dialog leaves it usable">
+      <rect class="ng" x="10" y="10" width="290" height="180" rx="8"/><rect class="ng" x="10" y="10" width="290" height="24" rx="8"/><text class="tm" x="22" y="27">Main application</text>
+      <rect x="10" y="34" width="290" height="156" fill="var(--ink)" fill-opacity=".12"/>
+      <rect class="na" x="60" y="70" width="190" height="90" rx="8"/><text class="tb mid" x="155" y="98">Delete this file?</text><rect class="nf" x="78" y="120" width="64" height="26" rx="5"/><text class="tw mid" x="110" y="138" style="font-size:12px">Yes</text><rect class="n" x="166" y="120" width="64" height="26" rx="5"/><text class="mid" x="198" y="138">Cancel</text>
+      <text class="tb" x="10" y="216">Modal: main window is blocked</text>
+      <rect class="ng" x="340" y="10" width="290" height="180" rx="8"/><rect class="ng" x="340" y="10" width="290" height="24" rx="8"/><text class="tm" x="352" y="27">Main application</text>
+      <text class="tm" x="356" y="62">Text keeps being editable…</text><path class="lp" d="M356 78 H470"/><path class="lp" d="M356 94 H450"/><path class="lp" d="M356 110 H480"/>
+      <rect class="na" x="500" y="60" width="120" height="100" rx="8"/><text class="tb mid" x="560" y="84">Find and Replace</text><rect class="n" x="512" y="96" width="96" height="20" rx="4"/><rect class="nf" x="512" y="126" width="96" height="22" rx="5"/><text class="tw mid" x="560" y="141" style="font-size:12px">Find next</text>
+      <text class="tb" x="340" y="216">Modeless: both stay usable</text>
+    </svg></div><figcaption>The difference is whether the user can keep working in the main window.</figcaption></figure>
+    <div class="cgrid"><div><b>Modal</b>Blocks the main application until handled.<em>Confirm before deleting a file</em></div><div><b>Modeless</b>Main application stays usable.<em>Find and Replace window</em></div><div><b>Message</b>Shows information, warnings or errors.<em>"File saved successfully."</em></div><div><b>Confirmation</b>Asks the user to confirm an action.<em>"Are you sure you want to delete?"</em></div></div>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Immediate feedback</li><li>Prevents accidental actions</li><li>Collects extra information</li><li>Communicates errors</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Too many dialogs interrupt</li><li>Modal dialogs block work</li><li>Poor messages confuse</li></ul></div></div>
+    <p><b>Good design:</b> clear messages, meaningful buttons, avoid unnecessary dialogs, simple error language, allow cancel.</p></article>
+
+  <article class="topic" id="u2-alt"><header><h3><em>2.10</em>Alternatives to Dialog Boxes</h3></header>
+    <div class="cgrid"><div><b>Inline messages</b>Beside the relevant field.<em>"Enter a valid email address."</em></div><div><b>Status-bar messages</b>At the bottom of the app.<em>"Document saved."</em></div><div><b>Tooltips</b>Brief info on hover.</div><div><b>Notifications</b>Temporary, non-blocking messages.</div><div><b>Inline confirmation</b>Confirmation within the current page.</div></div>
+    <div class="tw"><table><tr><th>Dialog box</th><th>Inline message</th></tr><tr><td>Separate window</td><td>Inside the current interface</td></tr><tr><td>May interrupt the user</td><td>Usually no interruption</td></tr><tr><td>For important warnings</td><td>For routine feedback</td></tr><tr><td>Often needs interaction</td><td>Stays near the field or disappears</td></tr></table></div>
+    <div class="ex"><b>Example</b>Instead of a dialog for a bad password, show "Password must contain at least 8 characters." on the login page.</div></article>
+
+  <article class="topic" id="u2-audio"><header><h3><em>2.11</em>Audio Menus</h3></header>
+    <p class="def"><b>Definition</b>A menu whose options are presented through <mark>spoken instructions or audio signals</mark>. Users select with a keypad, voice or another input device.</p>
+    <ol class="flow"><li>System plays audio options</li><li>User listens</li><li>User selects an option</li><li>System performs the action</li></ol>
+    <p>Examples: telephone banking, IVR systems, customer-care lines, voice-controlled apps.</p>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Works without a display</li><li>Hands-free</li><li>Helps visually impaired users</li><li>Suits phone services</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Must listen to every option</li><li>Long menus are hard to remember</li><li>Background noise interferes</li><li>Repetition frustrates</li></ul></div></div>
+    <div class="ex"><b>Example</b>"Press 1 for balance, press 2 for transactions, press 3 for customer support."</div></article>
+
+  <article class="topic" id="u2-small"><header><h3><em>2.12</em>Menus for Small Displays</h3></header>
+    <p>Designed for devices with limited screen space: smartphones, smartwatches and small embedded systems.</p>
+    <p><b>Challenges:</b> limited area, small text, difficult navigation, limited input, important information must stay clear.</p>
+    <div class="cgrid"><div><b>Keep menus short</b>Only important options.</div><div><b>Simple labels</b>No lengthy descriptions.</div><div><b>Touch-friendly controls</b>Buttons large enough to tap.</div><div><b>Icons carefully</b>Familiar, understandable icons.</div><div><b>Clear navigation</b>Know where you are and how to go back.</div><div><b>Prioritise frequent options</b>Quick access to important functions.</div></div>
+    <div class="ex"><b>Example</b>A smartwatch menu: Heart Rate, Workout, Messages, Settings.</div></article>
+
+  <div class="qbank"><h3>Unit 2 exam bank</h3><ol>
+    <li>Explain task-related menu organisation.</li><li>Explain single menus and their types.</li><li>Explain combinations of multiple menus.</li><li>Explain content organisation and its methods.</li><li>Explain techniques for fast movement through menus.</li><li>Explain data entry with menus.</li><li>Explain form fill-in and the principles of good form design.</li><li>Explain dialog boxes and their types.</li><li>Explain alternatives to dialog boxes.</li><li>Explain audio menus and their applications.</li><li>Explain the design of menus for small displays.</li></ol></div>
+</section>
+
+<!-- ===================== UNIT 3 ===================== -->
+<section class="unit" id="unit3" data-n="3" data-name="Command and Natural Languages" style="--c:var(--u3)">
+  <div class="uh"><div class="n">3</div><div><small>Unit 3</small><h2>Command and Natural Languages; Interaction Devices</h2></div></div>
+
+  <article class="topic" id="u3-cmd"><header><h3><em>3.1</em>Introduction to Command Languages</h3></header>
+    <p class="def"><b>Definition</b>Users communicate with the computer by <mark>entering commands</mark> with a keyboard or other input device. They must know the commands and their <mark>syntax</mark>.</p>
+    <p>Examples: Command Prompt, Linux terminal, SQL, Git. Example: <code>mkdir projects</code> creates a directory called projects; <code>cp report.txt backup.txt</code> copies a file.</p>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Fast for experienced users</li><li>Supports complex operations</li><li>Needs little screen space</li><li>Commands can be saved and reused</li><li>Suits automation</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Hard for beginners</li><li>Users must remember commands</li><li>Wrong syntax causes errors</li><li>Hard to discover commands</li></ul></div></div>
+    <p class="exam"><b>7 marks</b>Explain command languages, their advantages and limitations.</p></article>
+
+  <article class="topic" id="u3-org"><header><h3><em>3.2</em>Command Organisation and Functionality</h3></header>
+    <p><mark>Organisation</mark> is how commands are arranged. <mark>Functionality</mark> is what operations users can perform: create, open, close, copy, move, delete, search files, change settings, run programs.</p>
+    <ol><li><mark>Logical grouping</mark> (Open, Save, Copy, Delete).</li><li><mark>Consistent structure</mark>.</li><li><mark>Meaningful names</mark>.</li><li><mark>Discoverability</mark> through help and docs.</li><li><mark>Error prevention</mark> for dangerous operations.</li></ol>
+    <div class="tw"><table><tr><th>Command</th><th>Function</th></tr><tr><td><code>mkdir</code></td><td>Create a directory</td></tr><tr><td><code>cd</code></td><td>Change directory</td></tr><tr><td><code>ls</code></td><td>List files</td></tr><tr><td><code>cp</code></td><td>Copy files</td></tr><tr><td><code>rm</code></td><td>Remove files</td></tr></table></div></article>
+
+  <article class="topic" id="u3-struct"><header><h3><em>3.3</em>Command Strategies and Structure</h3></header>
+    <p><mark>Strategy</mark> is how users enter commands. <mark>Structure</mark> is the arrangement of command name, arguments and options.</p>
+    <figure><div class="sc"><svg viewBox="0 0 640 160" role="img" aria-label="Anatomy of the command cp -r folder backup">
+      <text class="tm" x="40" y="24" style="font-family:var(--f-mono)">command  [options]  [arguments]</text>
+      <text class="tc" x="40" y="66">cp</text><text class="tc" x="130" y="66">-r</text><text class="tc" x="230" y="66">folder</text><text class="tc" x="400" y="66">backup</text>
+      <rect class="nf" x="40" y="76" width="34" height="3"/><rect class="nf" x="130" y="76" width="34" height="3"/><rect class="nf" x="230" y="76" width="101" height="3"/><rect class="nf" x="400" y="76" width="101" height="3"/>
+      <text class="tb mid tu" x="57" y="102">command</text><text class="tb mid tu" x="147" y="102">option</text><text class="tb mid tu" x="280" y="102">source</text><text class="tb mid tu" x="450" y="102">destination</text>
+      <text class="tm mid" x="57" y="120">what to do</text><text class="tm mid" x="147" y="120">changes behaviour</text><text class="tm mid" x="280" y="120">what to copy</text><text class="tm mid" x="450" y="120">where to put it</text>
+    </svg></div><figcaption><code>command [options] [arguments]</code> applied to <code>cp -r folder backup</code>.</figcaption></figure>
+    <div class="cgrid"><div><b>Keyword commands</b><code>save</code></div><div><b>Command + arguments</b><code>delete report.txt</code></div><div><b>Command with options</b><code>ls -l</code></div><div><b>Command chaining</b><code>mkdir test &amp;&amp; cd test</code></div></div>
+    <p><b>Advantage:</b> a clear structure improves learnability, consistency and efficiency, and commands can be combined and automated.</p></article>
+
+  <article class="topic" id="u3-name"><header><h3><em>3.4</em>Naming and Abbreviations</h3></header>
+    <p>Naming = choosing <mark>meaningful names</mark> for commands and options. Abbreviations = shortened forms that reduce typing.</p>
+    <ol><li><mark>Meaningful names</mark>: <code>delete</code> is clearer than <code>x</code>.</li><li><mark>Consistency</mark> across similar commands.</li><li><mark>Familiar terminology</mark>.</li><li><mark>Avoid ambiguity</mark>.</li><li>Use abbreviations <mark>carefully</mark>.</li></ol>
+    <div class="tw"><table><tr><th>Full command</th><th>Abbreviation</th></tr><tr><td>copy</td><td><code>cp</code></td></tr><tr><td>remove</td><td><code>rm</code></td></tr><tr><td>change directory</td><td><code>cd</code></td></tr><tr><td>list</td><td><code>ls</code></td></tr></table></div>
+    <div class="two"><div class="pro"><h5>Abbreviation benefits</h5><ul><li>Less typing</li><li>Faster</li><li>Useful for repeated work</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Beginners don't understand them</li><li>Differ between systems</li><li>Ambiguous ones cause errors</li></ul></div></div>
+    <p class="tip"><b>Exam point</b>Good command names are meaningful, consistent, memorable and easy to understand.</p></article>
+
+  <article class="topic" id="u3-nl"><header><h3><em>3.5</em>Natural Language in Computing</h3></header>
+    <p class="def"><b>Definition</b>Users talk to the computer in <mark>ordinary human language</mark> (typed or spoken) instead of special commands.</p>
+    <p>Examples: voice assistants, chatbots, AI customer support, natural-language search.</p>
+    <ol class="flow"><li>User makes a request</li><li>System interprets it</li><li>System identifies the action</li><li>Performs action, responds</li></ol>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Easy for beginners</li><li>No commands to memorise</li><li>Conversational and accessible</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Ambiguous</li><li>Same request phrased many ways</li><li>May misunderstand context</li><li>May need clarification</li></ul></div></div>
+    <div class="ex"><b>Example</b>"Show me all orders placed last week."</div>
+    <h4>Command language vs natural language</h4>
+    <div class="tw"><table><tr><th>Command language</th><th>Natural language</th></tr><tr><td>Predefined commands</td><td>Ordinary human language</td></tr><tr><td>Needs command knowledge</td><td>Less technical knowledge</td></tr><tr><td>Strict syntax</td><td>Flexible expression</td></tr><tr><td>Precise when correct</td><td>May be ambiguous</td></tr><tr><td><code>ls -l</code></td><td>"Show my files."</td></tr></table></div></article>
+
+  <article class="topic" id="u3-dev"><header><h3><em>3.6</em>Introduction to Interaction Devices</h3></header>
+    <p class="def"><b>Definition</b>Hardware that lets users <mark>give input</mark> to a computer and <mark>receive information</mark> from it.</p>
+    <figure><div class="sc"><svg viewBox="0 0 640 200" role="img" aria-label="User sends input through input devices to the computer, which returns output through output devices">
+      <rect class="na" x="10" y="72" width="110" height="56" rx="10"/><text class="tb mid" x="65" y="105">User</text>
+      <rect class="nf" x="260" y="72" width="120" height="56" rx="10"/><text class="tw mid" x="320" y="105">Computer</text>
+      <rect class="n" x="190" y="6" width="260" height="42" rx="9"/><text class="tb mid" x="320" y="24">Input devices</text><text class="tm mid" x="320" y="40">keyboard · keypad · mouse · speech</text>
+      <rect class="n" x="190" y="152" width="260" height="42" rx="9"/><text class="tb mid" x="320" y="170">Output devices</text><text class="tm mid" x="320" y="186">displays · speakers · audio</text>
+      <path class="ln" d="M65 72 V27 H190"/><path class="ln" d="M320 48 V72"/><path class="ln" d="M320 128 V152"/><path class="ln" d="M190 173 H65 V128"/>
+      <text class="tm" x="82" y="20">gives input</text><text class="tm" x="76" y="190">sees / hears result</text>
+    </svg></div><figcaption>Interaction devices connect the user and the computer in both directions.</figcaption></figure>
+    <p><b>Importance:</b> enable communication, support different interaction methods, improve accessibility and productivity.</p>
+    <div class="ex"><b>Example</b>ATM: keypad for the PIN, display for transaction information, speaker for audio instructions.</div></article>
+
+  <article class="topic" id="u3-key"><header><h3><em>3.7</em>Keyboards and Keypads</h3></header>
+    <p class="def"><b>Definition</b>A <mark>keyboard</mark> has keys for text, numbers and commands. A <mark>keypad</mark> is a smaller key arrangement for numeric or limited input.</p>
+    <div class="cgrid"><div><b>Standard keyboard</b>Letters, numbers, function and control keys.</div><div><b>Numeric keypad</b>Numbers and maths operations.</div><div><b>Ergonomic keyboard</b>Reduces discomfort in long use.</div><div><b>Virtual keyboard</b>Shown on screen, used by touch or pointer.</div></div>
+    <div class="tw"><table><tr><th>Key group</th><th>Purpose</th></tr><tr><td>Alphanumeric</td><td>Letters and numbers</td></tr><tr><td>Function</td><td>Specific functions</td></tr><tr><td>Control</td><td>Modify or control operations</td></tr><tr><td>Navigation</td><td>Move through documents or interfaces</td></tr><tr><td>Numeric</td><td>Numbers</td></tr></table></div>
+    <p><b>Design considerations:</b> key size and spacing, arrangement, feedback on press, comfort/ergonomics, accessibility, error prevention.</p>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Fast, accurate text entry</li><li>Good for long documents</li><li>Supports shortcuts</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Needs typing skill</li><li>Discomfort in long use</li><li>Not ideal for some disabilities</li></ul></div></div></article>
+
+  <article class="topic" id="u3-point"><header><h3><em>3.8</em>Pointing Devices</h3></header>
+    <p class="def"><b>Definition</b>Input devices that control the <mark>position of a pointer or cursor</mark> to select, move, drag and interact with on-screen objects.</p>
+    <div class="cgrid"><div><b>Mouse</b>Hand-operated pointer control.</div><div><b>Touchpad</b>Touch-sensitive surface.</div><div><b>Trackball</b>Stationary; roll the ball to move the pointer.</div><div><b>Stylus</b>Pen-like; precise pointing, drawing, writing.</div></div>
+    <p><b>Operations:</b> pointing · clicking · double-clicking · dragging · dropping · scrolling.</p>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Easy with graphical interfaces</li><li>Supports direct manipulation</li><li>Less typing of commands</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Needs hand movement</li><li>Hard with motor disabilities</li><li>Weak for text-heavy tasks</li></ul></div></div>
+    <div class="ex"><b>Example</b>A designer selects an image with a mouse and drags it elsewhere.</div></article>
+
+  <article class="topic" id="u3-speech"><header><h3><em>3.9</em>Speech and Auditory Interfaces</h3></header>
+    <p><mark>Speech interface</mark>: interact by speaking. <mark>Auditory interface</mark>: sound communicates information.</p>
+    <ol class="flow"><li>User speaks</li><li>Microphone captures sound</li><li>System processes speech</li><li>Identifies the command</li><li>Operation performed</li><li>Responds by speech or sound</li></ol>
+    <div class="cgrid"><div><b>Spoken messages</b>"Your payment was successful."</div><div><b>Warning sounds</b>Low-battery alert.</div><div><b>Confirmation sounds</b>Task completed.</div><div><b>Audio cues</b>New message arrived.</div></div>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Hands-free</li><li>Works when eyes are busy</li><li>Improves accessibility</li><li>Natural communication</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Noise affects accuracy</li><li>May misunderstand commands</li><li>Disturbs others</li><li>Poor for private information</li></ul></div></div>
+    <div class="ex"><b>Example</b>A driver asks for directions without touching the phone.</div></article>
+
+  <article class="topic" id="u3-disp"><header><h3><em>3.10</em>Displays: Small and Large</h3></header>
+    <p class="def"><b>Definition</b>An output device that presents text, images and graphics so users understand system responses.</p>
+    <div class="tw"><table><tr><th>Small displays</th><th>Large displays</th></tr><tr><td>Limited screen area</td><td>More screen area</td></tr><tr><td>Compact content</td><td>Can show more information</td></tr><tr><td>Simplified navigation</td><td>Can support multiple panels</td></tr><tr><td>Mobile tasks</td><td>Complex tasks</td></tr><tr><td>Smartwatch, phone</td><td>Desktop monitor, wall display</td></tr></table></div>
+    <p><b>Small:</b> readable text, simple navigation, touch-friendly, prioritise information. <b>Large:</b> good arrangement, suitable viewing distance, readable graphics, use space well, avoid overload.</p>
+    <p class="tip"><b>Conclusion</b>Consider screen size, viewing distance, readability, user tasks and available space.</p></article>
+
+  <div class="qbank"><h3>Unit 3 practice questions</h3><ol>
+    <li>Explain command languages, their advantages and limitations.</li><li>Explain command organisation and functionality.</li><li>Explain command strategies and structure.</li><li>Explain naming and abbreviations.</li><li>Compare command language and natural language.</li><li>Describe keyboards and keypads.</li><li>Explain pointing devices.</li><li>Explain speech and auditory interfaces.</li><li>Compare small and large displays.</li></ol></div>
+</section>
+
+<!-- ===================== UNIT 4 ===================== -->
+<section class="unit" id="unit4" data-n="4" data-name="Quality of Service, Function and Fashion" style="--c:var(--u4)">
+  <div class="uh"><div class="n">4</div><div><small>Unit 4</small><h2>Quality of Service; Balancing Function and Fashion</h2></div></div>
+
+  <article class="topic" id="u4-qos"><header><h3><em>4.1</em>Introduction to Quality of Service</h3></header>
+    <p class="def"><b>Definition</b><mark>Quality of Service (QoS)</mark> in HCI is the quality of interaction, especially how <mark>quickly, reliably and comfortably</mark> the system responds to user actions.</p>
+    <ul class="chips"><li>Response time</li><li>System reliability</li><li>Consistency</li><li>User expectations</li><li>User productivity</li><li>User satisfaction</li></ul>
+    <p><b>Importance:</b> better experience, less waiting, higher productivity, less frustration, more confidence, continued use.</p>
+    <div class="ex"><b>Example</b>After clicking Submit in a banking app the system should respond quickly and clearly say whether the transaction succeeded.</div>
+    <p class="exam"><b>7 marks</b>Explain QoS in HCI and its important factors.</p></article>
+
+  <article class="topic" id="u4-resp"><header><h3><em>4.2</em>Models of Response Time</h3></header>
+    <p class="def"><b>Definition</b><mark>Response time</mark> is the time between a user's action and the system's response.</p>
+    <p class="formula">T<sub>r</sub> = T<sub>p</sub> + T<sub>d</sub></p>
+    <p><b>T<sub>r</sub></b> total response time · <b>T<sub>p</sub></b> processing time · <b>T<sub>d</sub></b> delay or waiting time. A simple conceptual model; real systems add network and rendering stages.</p>
+    <figure><div class="sc"><svg viewBox="0 0 640 160" role="img" aria-label="Response time guideline on a logarithmic axis: 0.1 s feels instant, 1 s is noticed, 10 s loses attention">
+      <rect class="good" x="40" y="56" width="80" height="34"/><rect class="good" x="120" y="56" width="180" height="34" style="fill-opacity:.6"/><rect class="warn" x="300" y="56" width="180" height="34"/><rect class="bad" x="480" y="56" width="120" height="34"/>
+      <path class="lp" d="M40 90 H600"/>
+      <path class="lu" d="M120 50 V96"/><path class="lu" d="M300 50 V96"/><path class="lu" d="M480 50 V96"/>
+      <text class="tb mid" x="120" y="42">0.1 s</text><text class="tb mid" x="300" y="42">1 s</text><text class="tb mid" x="480" y="42">10 s</text>
+      <text class="tm mid" x="120" y="116">feels instant</text><text class="tm mid" x="300" y="116">delay noticed,</text><text class="tm mid" x="300" y="131">flow kept</text><text class="tm mid" x="480" y="116">attention lost,</text><text class="tm mid" x="480" y="131">show feedback</text>
+    </svg></div><figcaption>Guideline values only, on a logarithmic time axis.</figcaption></figure>
+    <div class="tw"><table><tr><th>Type</th><th>Meaning</th></tr><tr><td>Immediate</td><td>Almost instant</td></tr><tr><td>Short</td><td>Small delay users tolerate</td></tr><tr><td>Long</td><td>Noticeable delay needing user attention</td></tr></table></div>
+    <div class="ex"><b>Example</b>A search showing results in 1 s feels smoother than one taking 10 s with no feedback.</div></article>
+
+  <article class="topic" id="u4-exp"><header><h3><em>4.3</em>Expectations and Attitudes</h3></header>
+    <p>Users form expectations from <mark>previous experience, knowledge and interface design</mark>. These shape how they judge response time and behaviour.</p>
+    <div class="cgrid"><div><b>Previous experience</b>Familiar apps should behave similarly.</div><div><b>Task complexity</b>Longer waits tolerated for complex work.</div><div><b>System feedback</b>A progress indicator makes waiting understandable.</div><div><b>User knowledge</b>Experts and beginners differ.</div><div><b>Consistency</b>Similar operations give similar responses.</div></div>
+    <div class="two"><div class="pro"><h5>Expectations met</h5><ul><li>Confidence</li><li>Satisfaction</li><li>Trust</li></ul></div><div class="con"><h5>Expectations not met</h5><ul><li>Frustration</li><li>Lower confidence</li><li>Users abandon system</li></ul></div></div>
+    <div class="ex"><b>Example</b>A large download feels acceptable with a progress bar and frustrating without one.</div></article>
+
+  <article class="topic" id="u4-prod"><header><h3><em>4.4</em>User Productivity</h3></header>
+    <p class="def"><b>Definition</b>The amount of <mark>useful work</mark> a user completes in a given time using a computer system.</p>
+    <p><b>Factors:</b> response time · number of steps · interface complexity · error frequency · user experience · shortcuts · reliability.</p>
+    <ol><li><mark>Reduce unnecessary steps</mark>.</li><li><mark>Provide shortcuts</mark>.</li><li><mark>Reduce errors</mark> with validation.</li><li><mark>Improve response time</mark>.</li><li><mark>Give clear feedback</mark>.</li></ol>
+    <div class="ex"><b>Example</b>A billing app that auto-fills stored customer information saves repeated data entry.</div></article>
+
+  <article class="topic" id="u4-var"><header><h3><em>4.5</em>Variability in Response Time</h3></header>
+    <p class="def"><b>Definition</b>Changes in the time the system takes to respond to <mark>similar user actions</mark>: sometimes fast, sometimes slow.</p>
+    <div class="two"><div><h5>Causes</h5><ul><li>Network congestion</li><li>Heavy server load</li><li>Background processing</li><li>Database delays</li><li>Resource limits</li><li>Different task complexity</li></ul></div><div><h5>Effects on users</h5><ul><li>Uncertainty</li><li>Reduced confidence</li><li>Hard to plan tasks</li><li>Broken concentration</li><li>Frustration</li></ul></div></div>
+    <h4>Reducing variability</h4><ul><li>Optimise performance and manage resources.</li><li>Show <mark>progress indicators</mark> and consistent feedback.</li><li>Avoid unnecessary background tasks.</li></ul>
+    <div class="ex"><b>Example</b>A payment that takes 1 s once and 15 s the next leaves users unsure it completed. Show a clear transaction status.</div></article>
+
+  <article class="topic" id="u4-frus"><header><h3><em>4.6</em>Frustrating Experiences</h3></header>
+    <p class="def"><b>Definition</b>Unnecessary difficulties, delays, errors or confusing interactions that get in the way of a task.</p>
+    <div class="two"><div><h5>Common causes</h5><ol><li>Slow response</li><li>Unexpected behaviour</li><li>Poor error messages</li><li>Difficult navigation</li><li>Repeated data entry</li><li>Lack of feedback</li><li>Unnecessary confirmations</li><li>Lost user information</li></ol></div><div><h5>Prevention</h5><ul><li>Keep interfaces simple</li><li>Clear instructions</li><li>Fewer steps</li><li><mark>Preserve user input</mark> after errors</li><li>Useful feedback</li><li>Consistent behaviour</li><li>Avoid interruptions</li></ul></div></div>
+    <div class="ex"><b>Example</b>A long registration form shows an error and clears everything. Better: keep the data and highlight only the wrong field.</div>
+    <p class="exam"><b>7 marks</b>Explain causes of frustrating experiences and methods to prevent them.</p></article>
+
+  <article class="topic" id="u4-ff"><header><h3><em>4.7</em>Balancing Function and Fashion</h3></header>
+    <p><mark>Function</mark> is how well an interface does its tasks. <mark>Fashion</mark> is its visual appearance and attractiveness. A successful interface balances both.</p>
+    <figure><div class="sc"><svg class="s" viewBox="0 0 520 240" role="img" aria-label="Function and fashion overlap in a good interface">
+      <circle class="ca" cx="205" cy="120" r="95"/><circle class="cb" cx="315" cy="120" r="95"/>
+      <text class="tb mid tu" x="150" y="80">FUNCTION</text><text class="tm mid" x="150" y="108">usability</text><text class="tm mid" x="150" y="124">performance</text><text class="tm mid" x="150" y="140">accuracy</text><text class="tm mid" x="150" y="156">task completion</text>
+      <text class="tb mid" x="370" y="80" style="fill:var(--c2)">FASHION</text><text class="tm mid" x="370" y="108">colour</text><text class="tm mid" x="370" y="124">typography</text><text class="tm mid" x="370" y="140">layout, icons</text><text class="tm mid" x="370" y="156">animation</text>
+      <text class="tb mid" x="260" y="115">Good</text><text class="tb mid" x="260" y="132">interface</text>
+    </svg></div><figcaption>Beautiful but confusing, or correct but dated: neither is a good interface.</figcaption></figure>
+    <div class="ex"><b>Example</b>A banking app with attractive animations but confusing payment buttons has poor function. A simple, clear, attractive layout gives a better experience.</div></article>
+
+  <article class="topic" id="u4-err"><header><h3><em>4.8</em>Error Messages</h3></header>
+    <p class="def"><b>Definition</b>A message shown when an operation fails or the user gives incorrect information. It informs the user and <mark>helps them correct it</mark>.</p>
+    <div class="cgrid"><div><b>Input errors</b>Wrong information entered.<em>Invalid email address</em></div><div><b>System errors</b>Caused by the computer system.<em>Server unavailable</em></div><div><b>Operation errors</b>Invalid operation.<em>Divide by zero</em></div></div>
+    <ol><li><mark>Simple language</mark>, no technical codes.</li><li><mark>Explain the problem</mark>.</li><li><mark>Provide a solution</mark>.</li><li>Be <mark>polite</mark>; never blame the user.</li><li><mark>Preserve user information</mark>.</li><li>Place the message <mark>near the error</mark>.</li></ol>
+    <div class="tw"><table><tr><th>Poor message</th><th>Good message</th></tr><tr><td>Error 404</td><td>Page not found. Check the URL.</td></tr><tr><td>Invalid input</td><td>Enter a valid phone number.</td></tr><tr><td>Operation failed</td><td>Payment could not be completed. Please try again.</td></tr></table></div></article>
+
+  <article class="topic" id="u4-anth"><header><h3><em>4.9</em>Nonanthropomorphic Design</h3></header>
+    <p class="def"><b>Definition</b>Designing interfaces <mark>without unnecessarily giving computers human traits</mark>, emotions or personalities. The system communicates clearly without pretending to be human.</p>
+    <div class="two"><div class="con"><h5>Anthropomorphic</h5>"Oops! I'm feeling sad because I couldn't save your file."</div><div class="pro"><h5>Nonanthropomorphic</h5>"File could not be saved. Check your storage space and try again."</div></div>
+    <p><b>Characteristics:</b> clear neutral language, no pretend emotions, focus on the task, accurate information. <b>Advantages:</b> clear, not misleading, professional, fewer distractions.</p>
+    <p><b>Limitation:</b> conversational interfaces may benefit from a friendly personality, but it must not reduce clarity or mislead.</p></article>
+
+  <article class="topic" id="u4-display"><header><h3><em>4.10</em>Display Design</h3></header>
+    <p class="def"><b>Definition</b>Arranging information, text, graphics and controls on a screen so users can understand and interact effectively.</p>
+    <div class="cgrid"><div><b>Clarity</b>Easy to read and understand.</div><div><b>Consistency</b>Similar elements look and act alike.</div><div><b>Proper grouping</b>Related items together.</div><div><b>Visual hierarchy</b>Important items more prominent.</div><div><b>Readability</b>Font size, spacing, contrast.</div><div><b>Avoid clutter</b>No unnecessary information.</div><div><b>Feedback</b>Show the result of actions.</div></div>
+    <div class="ex"><b>Example</b>A dashboard shows total sales, revenue and orders prominently; minor details go in secondary sections.</div></article>
+
+  <article class="topic" id="u4-web"><header><h3><em>4.11</em>Web Page Design</h3></header>
+    <p class="def"><b>Definition</b>Creating the layout, appearance and structure of web pages for effective interaction and information presentation.</p>
+    <ul class="chips"><li>Clear navigation</li><li>Simple layout</li><li>Readable content</li><li>Consistency</li><li>Responsive design</li><li>Fast loading</li><li>Accessibility</li></ul>
+    <div class="ex"><b>Example</b>An e-commerce site with clear categories, search, product images, prices, an Add to Cart button and a simple checkout.</div>
+    <p><b>Advantages:</b> better experience, easier finding, more engagement, fewer navigation problems, supports many devices.</p></article>
+
+  <article class="topic" id="u4-win"><header><h3><em>4.12</em>Window Design</h3></header>
+    <p class="def"><b>Definition</b>The arrangement and management of <mark>windows</mark> on a screen to support interaction. A window is a rectangular area that shows information or lets users do tasks.</p>
+    <figure><div class="sc"><svg class="s" viewBox="0 0 520 250" role="img" aria-label="Parts of a window: title bar, menus, toolbar, content area, scroll bar">
+      <rect class="n" x="10" y="10" width="380" height="230" rx="8"/>
+      <rect class="na" x="10" y="10" width="380" height="30" rx="8"/><text x="22" y="30">Report.docx - Editor</text>
+      <rect class="n" x="334" y="17" width="14" height="14" rx="3"/><rect class="n" x="354" y="17" width="14" height="14" rx="3"/><rect class="nf" x="372" y="17" width="14" height="14" rx="3"/>
+      <rect class="ng" x="10" y="40" width="380" height="24"/><text class="tm" x="22" y="56">File    Edit    View    Help</text>
+      <rect class="ng" x="10" y="64" width="380" height="28"/><rect class="n" x="22" y="70" width="16" height="16" rx="3"/><rect class="n" x="44" y="70" width="16" height="16" rx="3"/><rect class="n" x="66" y="70" width="16" height="16" rx="3"/>
+      <path class="lp" d="M26 118 H320"/><path class="lp" d="M26 138 H280"/><path class="lp" d="M26 158 H310"/><path class="lp" d="M26 178 H240"/>
+      <rect class="ng" x="368" y="92" width="22" height="148"/><rect class="na" x="371" y="104" width="16" height="44" rx="4"/>
+      <g class="lu"><path d="M390 25 H404"/><path d="M390 52 H404"/><path d="M390 78 H404"/><path d="M320 148 H404"/><path d="M390 190 H404"/></g>
+      <text x="408" y="29">Title bar, buttons</text><text x="408" y="56">Menus</text><text x="408" y="82">Toolbar</text><text x="408" y="152">Content area</text><text x="408" y="194">Scroll bar</text>
+    </svg></div><figcaption>Common window elements.</figcaption></figure>
+    <p><b>Principles:</b> consistency · proper size · clear titles · easy navigation · avoid excessive windows · support resize, minimise, maximise, close.</p>
+    <div class="tw"><table><tr><th>Type</th><th>Explanation</th></tr><tr><td>Primary window</td><td>Main application window</td></tr><tr><td>Secondary window</td><td>Additional window for related tasks</td></tr><tr><td>Dialog window</td><td>Requests information or confirmation</td></tr><tr><td>Pop-up window</td><td>Appears temporarily to show information</td></tr></table></div></article>
+
+  <article class="topic" id="u4-color"><header><h3><em>4.13</em>Color in Interface Design</h3></header>
+    <p class="def"><b>Definition</b>A visual element used to <mark>communicate information, highlight important elements</mark> and improve appearance.</p>
+    <p><b>Importance:</b> attracts attention, creates hierarchy, groups information, communicates status, helps identify controls.</p>
+    <div class="cgrid">
+      <div><b><span class="sw" style="background:var(--bad)"></span>Red</b>Error, danger, warning</div>
+      <div><b><span class="sw" style="background:var(--good)"></span>Green</b>Success, completion</div>
+      <div><b><span class="sw" style="background:var(--warn)"></span>Yellow</b>Caution, attention</div>
+      <div><b><span class="sw" style="background:var(--u1)"></span>Blue</b>Information, links</div>
+      <div><b><span class="sw" style="background:var(--muted)"></span>Grey</b>Disabled or secondary<em>Meanings are conventions and vary by culture.</em></div></div>
+    <ol><li><mark>Use limited colours</mark>.</li><li><mark>Maintain contrast</mark>.</li><li><mark>Be consistent</mark>.</li><li><mark>Do not depend only on colour</mark>; add text or icons.</li><li><mark>Consider accessibility</mark> for colour-vision deficiency.</li></ol>
+    <div class="ex"><b>Example</b>Payment app: green = success, red = failure, yellow = processing, and always the text "Payment successful", not colour alone.</div></article>
+
+  <div class="qbank"><h3>Unit 4 practice questions</h3><ol>
+    <li>Explain QoS in HCI and its important factors.</li><li>Explain models of response time.</li><li>Explain user expectations and attitudes.</li><li>Explain variability in response time.</li><li>Explain causes of frustrating experiences and how to prevent them.</li><li>Explain balancing function and fashion.</li><li>Explain principles of good error messages.</li><li>Explain nonanthropomorphic design.</li><li>Explain display design, web page design and window design.</li><li>Explain the use of colour in interface design.</li></ol></div>
+</section>
+
+<!-- ===================== UNIT 5 ===================== -->
+<section class="unit" id="unit5" data-n="5" data-name="User Documentation and Online Help" style="--c:var(--u5)">
+  <div class="uh"><div class="n">5</div><div><small>Unit 5</small><h2>User Documentation and Online Help</h2></div></div>
+
+  <article class="topic" id="u5-doc"><header><h3><em>5.1</em>Introduction to User Documentation</h3></header>
+    <p class="def"><b>Definition</b><mark>User documentation</mark> is a collection of instructions, explanations and reference information that helps users understand and operate a system.</p>
+    <div class="tw"><table><tr><th>Type</th><th>Purpose</th></tr><tr><td>User manual</td><td>Explains the complete system</td></tr><tr><td>Quick-start guide</td><td>Helps users begin</td></tr><tr><td>Tutorial</td><td>Teaches through examples</td></tr><tr><td>Reference guide</td><td>Detailed information on features</td></tr><tr><td>Online help</td><td>Assistance inside the application</td></tr><tr><td>FAQ</td><td>Answers common questions</td></tr></table></div>
+    <p><b>Importance:</b> helps users learn, reduces training, lets users solve problems alone, improves productivity, reduces support workload, explains non-obvious features.</p>
+    <p><b>Good documentation:</b> <mark>simple language</mark> · clear organisation · accurate · step-by-step · relevant examples · easy navigation · updated.</p>
+    <div class="ex"><b>Example</b>A banking app's documentation: register an account, transfer money, download statements, reset a password.</div>
+    <p class="exam"><b>7 marks</b>Define user documentation; explain its types and importance.</p></article>
+
+  <article class="topic" id="u5-online"><header><h3><em>5.2</em>Online vs Paper Documentation</h3></header>
+    <p><mark>Online documentation</mark> is electronic (websites, apps, files). <mark>Paper documentation</mark> is printed (books, manuals, sheets).</p>
+    <div class="tw"><table><tr><th>Online</th><th>Paper</th></tr><tr><td>Viewed on computer or mobile</td><td>Read from printed material</td></tr><tr><td>Easy to update</td><td>Hard to update once printed</td></tr><tr><td>Searchable</td><td>Manual searching</td></tr><tr><td>Videos and animations</td><td>Mainly text and images</td></tr><tr><td>Hyperlinks</td><td>Read mostly in sequence</td></tr><tr><td>Needs an electronic device</td><td>No device needed</td></tr><tr><td>Easy electronic distribution</td><td>Needs printing and delivery</td></tr></table></div>
+    <div class="two"><div class="pro"><h5>Online advantages</h5><ul><li>Easy to update, searchable</li><li>Multimedia, interactive tutorials</li><li>Accessible from anywhere</li><li>Lower printing cost</li></ul></div><div class="pro"><h5>Paper advantages</h5><ul><li>No electricity or internet needed</li><li>Comfortable for some readers</li><li>Handwritten notes possible</li><li>Quick reference</li></ul></div></div>
+    <p class="tip"><b>Conclusion</b>Online suits frequently updated, interactive information. Paper suits offline reading and physical reference.</p></article>
+
+  <article class="topic" id="u5-read"><header><h3><em>5.3</em>Reading from Paper vs Reading from Displays</h3></header>
+    <div class="tw"><table><tr><th>Paper</th><th>Display</th></tr><tr><td>Physical pages give clear location</td><td>Content moves by scrolling</td></tr><tr><td>Easy to flip between pages</td><td>Navigate between screens</td></tr><tr><td>Handwritten notes</td><td>Digital highlighting and annotation</td></tr><tr><td>Stable layout</td><td>Layout changes with screen size</td></tr><tr><td>Good for long continuous reading</td><td>Good for search and interaction</td></tr></table></div>
+    <h4>Designing for display reading</h4>
+    <ul class="chips"><li>Readability</li><li>Short sections</li><li>Scannability (bullets, headings)</li><li>Navigation (links, contents, search)</li><li>Avoid excessive scrolling</li></ul>
+    <div class="ex"><b>Example</b>A long printed installation chapter becomes four short sections online: Download, Install, Configure, Verify.</div></article>
+
+  <article class="topic" id="u5-shape"><header><h3><em>5.4</em>Shaping the Content of Documentation</h3></header>
+    <p class="def"><b>Definition</b>Selecting, organising and presenting information so users understand it and <mark>complete their tasks</mark>.</p>
+    <ol><li><mark>Understand the audience</mark>.</li><li><mark>Focus on user tasks</mark>, not only features.</li><li>Use <mark>simple language</mark>.</li><li>Organise <mark>logically</mark>.</li><li>Use <mark>examples</mark>.</li><li><mark>Avoid unnecessary information</mark>.</li><li>Keep terminology <mark>consistent</mark>.</li></ol>
+    <div class="two"><div class="con"><h5>Feature-focused</h5>"The application provides account management functionality."</div><div class="pro"><h5>Task-focused</h5>"To update your account details, open Settings, select Profile, edit your information and click Save."</div></div>
+    <p class="exam"><b>7 marks</b>Explain the principles of shaping the content of user documentation.</p></article>
+
+  <article class="topic" id="u5-access"><header><h3><em>5.5</em>Accessing the Documentation</h3></header>
+    <p>How users <mark>locate and open help</mark>. It should be easy to find exactly where the problem occurs.</p>
+    <div class="cgrid"><div><b>Help menu</b>Open Help from the menu.</div><div><b>Search box</b>Keywords find instructions.</div><div><b>Context-sensitive help</b>Help matched to the current screen or task.</div><div><b>Tooltips</b>Short explanation on hover.</div><div><b>Help buttons</b>Open help for one feature.</div><div><b>Online help website</b>Documentation in a browser.</div></div>
+    <p class="tip"><b>Example</b>On the payment settings page, the Help button shows payment configuration instructions.</p>
+    <p><b>Advantages:</b> saves time, reduces frustration, supports independent learning, fewer support requests.</p></article>
+
+  <article class="topic" id="u5-tut"><header><h3><em>5.6</em>Online Tutorials and Animated Documentation</h3></header>
+    <p><mark>Online tutorial</mark>: electronic resource that teaches tasks through instructions, examples and practice. <mark>Animated documentation</mark>: animation shows a process.</p>
+    <p><b>Types:</b> text-based · video · interactive · step-by-step guided · animated demonstrations.</p>
+    <ol class="flow"><li>Introduce the task</li><li>Demonstrate the steps</li><li>User practises</li><li>Feedback and completion</li></ol>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Visual learning</li><li>Shows complex operations</li><li>Self-paced</li><li>Less training needed</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Videos load slowly</li><li>May need replaying</li><li>Animations distract if overused</li><li>Go out of date</li></ul></div></div>
+    <p><b>Good design:</b> small lessons, one task at a time, clear instructions, pause and replay, practice activities, kept updated.</p></article>
+
+  <article class="topic" id="u5-comm"><header><h3><em>5.7</em>Online Communities for User Assistance</h3></header>
+    <p class="def"><b>Definition</b>A digital platform where users <mark>ask questions, share knowledge and help each other</mark> with a product. Examples: forums, Q&amp;A sites, user groups, developer communities.</p>
+    <ol class="flow"><li>User hits a problem</li><li>Posts a question</li><li>Members suggest solutions</li><li>User tries them</li><li>Working answer marked or shared</li></ol>
+    <div class="two"><div class="pro"><h5>Advantages</h5><ul><li>Peer support</li><li>Knowledge sharing</li><li>Faster problem solving</li><li>Community learning</li><li>Feedback for developers (repeat questions reveal usability gaps)</li></ul></div><div class="con"><h5>Limitations</h5><ul><li>Some answers are wrong</li><li>Replies take time</li><li>Information becomes outdated</li><li>Users may share sensitive data</li></ul></div></div></article>
+
+  <article class="topic" id="u5-process"><header><h3><em>5.8</em>The Development Process of User Documentation</h3></header>
+    <p class="def"><b>Definition</b>The systematic method of <mark>planning, creating, reviewing, publishing and maintaining</mark> documentation.</p>
+    <ol class="flow"><li>Identify users and needs</li><li>Plan the content</li><li>Write and organise</li><li>Review and test</li><li>Publish</li><li>Update and maintain</li></ol>
+    <ul><li><b>Identify users:</b> experience, knowledge, requirements.</li><li><b>Plan:</b> decide what to include.</li><li><b>Write:</b> instructions, examples, screenshots.</li><li><b>Review and test:</b> check accuracy, clarity, completeness; ask users to follow the instructions.</li><li><b>Publish:</b> online or in print.</li><li><b>Maintain:</b> update whenever the software changes.</li></ul>
+    <div class="ex"><b>Example</b>A new version of a banking app means the user guide is updated for new features and changed screens.</div></article>
+
+  <div class="qbank"><h3>Unit 5 exam bank</h3><ol>
+    <li>Define user documentation and explain its importance.</li><li>Compare online and paper documentation.</li><li>Explain the differences between reading from paper and displays.</li><li>Explain the principles of shaping documentation content.</li><li>Explain methods of accessing documentation.</li><li>Explain online tutorials and animated documentation.</li><li>Explain online communities for user assistance.</li><li>Describe the development process of user documentation.</li></ol></div>
+</section>
+
+<!-- ===================== UNIT 6 ===================== -->
+<section class="unit" id="unit6" data-n="6" data-name="Information Search and Visualization" style="--c:var(--u6)">
+  <div class="uh"><div class="n">6</div><div><small>Unit 6</small><h2>Information Search and Information Visualization</h2></div></div>
+  <div class="part">Part A · Information search</div>
+
+  <article class="topic" id="u6-search"><header><h3><em>6.1</em>Introduction to Information Search</h3></header>
+    <p class="def"><b>Definition</b>Finding <mark>relevant information</mark> from documents, databases, websites or multimedia, quickly and accurately.</p>
+    <ol class="flow"><li>Define the information need</li><li>Enter a search query</li><li>System searches the collection</li><li>Relevant results retrieved</li><li>Review and refine results</li></ol>
+    <p><b>Concepts:</b> <mark>query</mark> (terms entered) · <mark>results</mark> (what is returned) · <mark>relevance</mark> (how well a result matches the need).</p>
+    <p class="formula">Precision = relevant retrieved ÷ total retrieved</p>
+    <p class="formula">Recall = relevant retrieved ÷ total relevant</p>
+    <figure><div class="sc"><svg viewBox="0 0 640 230" role="img" aria-label="Ten documents retrieved, eight relevant, six in both: precision 60 percent, recall 75 percent">
+      <rect class="ng" x="10" y="8" width="390" height="214" rx="10"/><text class="tm" x="22" y="26">Whole collection</text>
+      <circle class="ca" cx="155" cy="125" r="85"/><circle class="cb" cx="265" cy="125" r="75"/>
+      <text class="tb mid tu" x="120" y="44" style="text-anchor:middle">Retrieved = 10</text><text class="tb mid" x="300" y="56" style="fill:var(--c2)">Relevant = 8</text>
+      <text class="mid" x="112" y="132" style="font:700 22px var(--f-head)">4</text><text class="tm mid" x="112" y="150">not relevant</text>
+      <text class="mid" x="209" y="132" style="font:700 22px var(--f-head)">6</text><text class="tm mid" x="209" y="150">both</text>
+      <text class="mid" x="292" y="132" style="font:700 22px var(--f-head)">2</text><text class="tm mid" x="292" y="150">missed</text>
+      <rect class="na" x="425" y="50" width="205" height="58" rx="9"/><text class="tb" x="440" y="74">Precision = 6 / 10</text><text class="tb tu" x="440" y="95">= 60%</text>
+      <rect class="na" x="425" y="124" width="205" height="58" rx="9"/><text class="tb" x="440" y="148">Recall = 6 / 8</text><text class="tb tu" x="440" y="169">= 75%</text>
+    </svg></div><figcaption>60% of retrieved documents are relevant; the system found 75% of all relevant ones.</figcaption></figure></article>
+
+  <article class="topic" id="u6-text"><header><h3><em>6.2</em>Searching in Textual Documents</h3></header>
+    <p>Finding words, phrases or information inside PDFs, Word files, reports, articles, emails and digital books.</p>
+    <div class="cgrid"><div><b>Keyword search</b><code>business analytics</code></div><div><b>Phrase search</b><code>"human computer interaction"</code><em>Exact phrase</em></div><div><b>Wildcard search</b><code>comput*</code><em>computer, computing, computation</em></div><div><b>Search within a document</b>The Find function.</div></div>
+    <div class="tw"><table><tr><th>Boolean operator</th><th>Meaning</th><th>Example</th></tr><tr><td>AND</td><td>Both terms must match</td><td><code>sales AND profit</code></td></tr><tr><td>OR</td><td>Either term may match</td><td><code>sales OR revenue</code></td></tr><tr><td>NOT</td><td>Excludes a term</td><td><code>sales NOT retail</code></td></tr></table></div>
+    <ol class="flow"><li>Identify need</li><li>Select keywords</li><li>Enter query</li><li>Review results</li><li>Refine query</li><li>Open relevant document</li></ol></article>
+
+  <article class="topic" id="u6-db"><header><h3><em>6.3</em>Database Querying</h3></header>
+    <p class="def"><b>Definition</b>Requesting specific information from a database using a <mark>query language or search interface</mark>.</p>
+    <div class="tw"><table><tr><th>customer_id</th><th>name</th><th>city</th></tr><tr><td>1</td><td>Ravi</td><td>Vizag</td></tr><tr><td>2</td><td>Priya</td><td>Hyderabad</td></tr><tr><td>3</td><td>Arjun</td><td>Vizag</td></tr></table></div>
+    <div class="sql"><b>SELECT</b> name
+<b>FROM</b>   Customers
+<b>WHERE</b>  city = 'Vizag';</div>
+    <p>Result: <mark>Ravi</mark> and <mark>Arjun</mark>.</p>
+    <div class="cgrid"><div><b>Selection</b>What to retrieve (name).</div><div><b>Source</b>Which table (<code>Customers</code>).</div><div><b>Condition</b>Which records (<code>city = 'Vizag'</code>).</div><div><b>Sorting</b>Order of results.</div></div>
+    <h4>Text search vs database querying</h4>
+    <div class="tw"><table><tr><th>Text search</th><th>Database querying</th></tr><tr><td>Words or phrases in documents</td><td>Structured records</td></tr><tr><td>Often unstructured text</td><td>Organised tables</td></tr><tr><td>Search a PDF</td><td>Customers from a city</td></tr><tr><td>Ranked by relevance</td><td>Follows query conditions</td></tr></table></div></article>
+
+  <article class="topic" id="u6-multi"><header><h3><em>6.4</em>Multimedia Document Searches</h3></header>
+    <p class="def"><b>Definition</b>Searching for information in <mark>images, audio, video and animations</mark>.</p>
+    <div class="cgrid"><div><b>Image search</b>By keyword, content or visual features.</div><div><b>Audio search</b>By title, description or sound characteristics.</div><div><b>Video search</b>By title, subtitles, description or content.</div><div><b>Metadata search</b>File name, author, date, tags.</div></div>
+    <p><b>Methods:</b> keyword · metadata · <mark>content-based</mark> · similarity-based · tags and categories. Content-based search uses the file's actual content (visual similarity, sound patterns, video frames).</p>
+    <p><b>Challenges:</b> files may have no text, large files need processing, similar items are hard to distinguish, metadata may be missing or wrong, content is complex to understand.</p>
+    <div class="ex"><b>Example</b>Upload a picture of a chair and the system finds visually similar chairs.</div></article>
+
+  <article class="topic" id="u6-adv"><header><h3><em>6.5</em>Advanced Filtering and Searching Interfaces</h3></header>
+    <p>Extra controls that let users <mark>refine a search</mark>. Filtering reduces results using specific conditions (date range, category, file type, author, price, location, rating, language).</p>
+    <div class="cgrid"><div><b>Faceted search</b>Refine by several attributes at once.<em>Brand, price, rating</em></div><div><b>Search suggestions</b>Possible terms while typing.<em>"lap" → "laptop"</em></div><div><b>Auto-completion</b>Completes the term from typed characters.</div><div><b>Query expansion</b>Adds related terms.<em>car → automobile</em></div><div><b>Result sorting</b>By relevance, date, price, popularity.</div></div>
+    <div class="ex"><b>Example</b>Laptop search with filters Brand: Dell · Price: ₹40,000–₹60,000 · RAM: 16 GB · Rating: 4 stars and above narrows thousands of products to a few.</div>
+    <p><b>Advantages:</b> better accuracy, fewer irrelevant results, saves time, supports complex needs, gives users control.</p></article>
+
+  <div class="part">Part B · Information visualization</div>
+
+  <article class="topic" id="u6-viz"><header><h3><em>6.6</em>Introduction to Information Visualization</h3></header>
+    <p class="def"><b>Definition</b>Representing data visually with <mark>charts, graphs, maps and diagrams</mark> to make complex information easy to understand.</p>
+    <ol class="flow"><li>Collect data</li><li>Organise and prepare</li><li>Choose suitable visualization</li><li>Display visually</li><li>Interpret patterns, decide</li></ol>
+    <div class="cgrid"><div><b>Bar chart</b>Compares categories.</div><div><b>Line chart</b>Shows change over time.</div><div><b>Scatter plot</b>Shows relationships between variables.</div><div><b>Tree diagram</b>Shows hierarchy.</div></div>
+    <p><b>Importance:</b> simplifies complex data, shows patterns and trends, supports comparison, detects unusual data, improves decisions.</p>
+    <div class="ex"><b>Example</b>Twelve monthly sales values as a line chart show at a glance whether sales are rising or falling.</div></article>
+
+  <article class="topic" id="u6-tax"><header><h3><em>6.7</em>Data Type by Task Taxonomy</h3></header>
+    <p class="def"><b>Definition</b>A classification of visualizations by <mark>the type of data</mark> and <mark>the task the user performs</mark> on it. Data type and task decide the best visualization.</p>
+    <h4>A. Data types</h4>
+    <div class="cgrid"><div><b>1-dimensional</b>One sequence.<em>List of student marks</em></div><div><b>2-dimensional</b>Two coordinates.<em>Locations on a map</em></div><div><b>3-dimensional</b>Three spatial dimensions.<em>3D model of a building</em></div><div><b>Temporal</b>Changes over time.<em>Monthly sales</em></div><div><b>Multidimensional</b>Several attributes.<em>Age, income, location, purchase</em></div><div><b>Tree / hierarchical</b>Parent-child.<em>Organisation chart</em></div><div><b>Network</b>Connections between objects.<em>Social network</em></div></div>
+    <h4>B. Tasks and the "overview first" idea</h4>
+    <figure><div class="sc"><svg viewBox="0 0 640 150" role="img" aria-label="Overview first, then zoom and filter, then details on demand, narrowing each time">
+      <rect class="na" x="10" y="16" width="210" height="118" rx="10"/><text class="tb mid" x="115" y="64">Overview first</text><text class="tm mid" x="115" y="84">see the whole dataset</text>
+      <rect class="na" x="250" y="34" width="190" height="82" rx="10"/><text class="tb mid" x="345" y="70">Zoom and filter</text><text class="tm mid" x="345" y="90">focus, remove the rest</text>
+      <rect class="nf" x="470" y="48" width="160" height="54" rx="10"/><text class="tw mid" x="550" y="72">Details on demand</text><text class="mid" x="550" y="90" style="fill:var(--surface);font-size:11.5px">one item, in full</text>
+      <path class="ln" d="M220 75 H250"/><path class="ln" d="M440 75 H470"/>
+    </svg></div><figcaption>Each step narrows the view.</figcaption></figure>
+    <div class="tw"><table><tr><th>Task</th><th>Meaning</th></tr><tr><td>Overview</td><td>View the complete dataset</td></tr><tr><td>Zoom</td><td>Focus on a portion</td></tr><tr><td>Filter</td><td>Remove unwanted information</td></tr><tr><td>Details on demand</td><td>See details of an item</td></tr><tr><td>Relate</td><td>Find relationships between data</td></tr><tr><td>History</td><td>Track previous interactions</td></tr><tr><td>Extract</td><td>Save or retrieve selected information</td></tr></table></div>
+    <div class="ex"><b>Example</b>Sales dashboard: Overview all regions · Zoom to Andhra Pradesh · Filter electronics only · Details for one product · Relate sales to advertising spend · Extract the selected data.</div>
+    <p class="exam"><b>7 marks</b>Explain data type by task taxonomy in information visualization.</p></article>
+
+  <article class="topic" id="u6-chal"><header><h3><em>6.8</em>Challenges for Information Visualization</h3></header>
+    <p>Difficulties in showing large, complex and varied datasets so users understand them correctly.</p>
+    <div class="tw"><table><tr><th>Challenge</th><th>Solution</th></tr>
+      <tr><td>Large volume of data (clutter)</td><td>Filtering, aggregation, zooming</td></tr>
+      <tr><td>Data complexity</td><td>Suitable charts, meaningful groups</td></tr>
+      <tr><td>Choosing the correct visualization</td><td>Choose by data type and task</td></tr>
+      <tr><td>Visual clutter</td><td>Keep it simple, remove extras</td></tr>
+      <tr><td>Misleading visualization</td><td>Accurate scales, clear labels</td></tr>
+      <tr><td>Real-time data (stock prices, traffic)</td><td>Dynamic visualizations, efficient updates</td></tr>
+      <tr><td>User interpretation</td><td>Titles, legends, labels, explanations</td></tr>
+      <tr><td>Accessibility</td><td>Contrast, patterns, labels, accessible design</td></tr></table></div>
+    <div class="ex"><b>Example</b>500 products in one pie chart is unreadable. Use a bar chart with filtering and sorting.</div>
+    <p class="tip"><b>Conclusion</b>Balance accuracy, simplicity, readability and user needs.</p></article>
+
+  <div class="qbank"><h3>Unit 6 exam bank</h3><ol>
+    <li>Define information search and explain its stages.</li><li>Explain searching in textual documents.</li><li>Explain database querying with an example.</li><li>Explain multimedia document searches and challenges.</li><li>Explain advanced filtering and searching interfaces.</li><li>Define information visualization and explain its importance.</li><li>Explain data type by task taxonomy.</li><li>Explain the major challenges in information visualization.</li></ol></div>
+</section>
+
+      <p class="empty" id="empty">No topics match your search.</p>
+    </main>
+  </div>
+</div>
+<footer>Built from your HCI Unit 1–6 notes. Textbook: Shneiderman, Plaisant, Cohen, Jacobs, <i>Designing the User Interface</i>.</footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var units=$$('.unit'), topics=$$('.topic');
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  var done={}; try{done=JSON.parse(ls('hci-done')||'{}')||{}}catch(e){done={}}
+
+  // unit pills + cards
+  var pills=$('#pills'), cards=$('#cards');
+  units.forEach(function(u){
+    var n=u.dataset.n, name=u.dataset.name, count=$$('.topic',u).length, col='var(--u'+n+')';
+    var a=document.createElement('a'); a.href='#unit'+n; a.dataset.unit=n; a.style.setProperty('--pc',col); a.innerHTML='<b>'+n+'</b>'+name; pills.appendChild(a);
+    var c=document.createElement('a'); c.className='ucard'; c.href='#unit'+n; c.style.setProperty('--c',col); c.innerHTML='<small>Unit '+n+'</small><b>'+name+'</b><span>'+count+' topics</span>'; cards.appendChild(c);
+  });
+
+  // checkboxes
+  topics.forEach(function(t){
+    var h=$('header',t), b=document.createElement('button'); b.type='button'; b.className='chk'; b.textContent='Revised'; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){done[t.id]=!done[t.id]; if(!done[t.id])delete done[t.id]; ls('hci-done',JSON.stringify(done)); paint()});
+    h.appendChild(b);
+  });
+  function paint(){
+    var n=0; topics.forEach(function(t){var d=!!done[t.id]; if(d)n++; t.classList.toggle('done',d); $('.chk',t).setAttribute('aria-pressed',d); $('.chk',t).textContent=d?'Revised ✓':'Revised'});
+    $('#prog').textContent=n+' / '+topics.length+' revised'; $('#bar').style.width=(n/topics.length*100)+'%';
+    $$('#rail a').forEach(function(a){a.classList.toggle('done',!!done[a.getAttribute('href').slice(1)])});
+  }
+
+  // rail
+  var rail=$('#rail'), railUnit=null;
+  function buildRail(n){
+    if(railUnit===n)return; railUnit=n; var u=$('#unit'+n);
+    rail.style.setProperty('--u','var(--u'+n+')');
+    rail.innerHTML='<h4>Unit '+n+'</h4>'+$$('.topic',u).map(function(t){return '<a href="#'+t.id+'">'+$('h3',t).textContent.replace(/^\s*[\d.]+/,'').trim()+'</a>'}).join('');
+    paint();
+  }
+
+  // scrollspy
+  var ticking=false;
+  function spy(){
+    ticking=false; var y=150, cur=units[0], ct=null;
+    units.forEach(function(u){if(u.getBoundingClientRect().top<y+200)cur=u});
+    $$('.topic',cur).forEach(function(t){if(!t.classList.contains('hide')&&t.getBoundingClientRect().top<y)ct=t});
+    buildRail(cur.dataset.n);
+    $$('#pills a').forEach(function(a){a.classList.toggle('on',a.dataset.unit===cur.dataset.n)});
+    var on=$('#pills a.on'); if(on&&on.scrollIntoView&&!on._seen){}
+    $$('#rail a').forEach(function(a){a.classList.toggle('on',ct&&a.getAttribute('href')==='#'+ct.id)});
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});
+  window.addEventListener('resize',spy);
+
+  // search
+  $('#q').addEventListener('input',function(e){
+    var q=e.target.value.trim().toLowerCase(), any=false;
+    topics.forEach(function(t){var m=!q||t.textContent.toLowerCase().indexOf(q)>-1; t.classList.toggle('hide',!m); if(m)any=true});
+    $$('.qbank,.part').forEach(function(x){x.classList.toggle('hide',!!q)});
+    units.forEach(function(u){var vis=$$('.topic:not(.hide)',u).length; u.classList.toggle('hide',!!q&&!vis)});
+    $('#empty').style.display=any||!q?'none':'block'; spy();
+  });
+
+  // theme
+  var root=document.documentElement;
+  var saved=ls('hci-theme'); if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);
+  $('#theme').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var nx=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',nx); ls('hci-theme',nx);
+  });
+
+  buildRail('1'); paint(); spy();
+})();
+</script>
+
+</body></html>
