@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Blockchain Technology Notes</title>
+<style>
+:root{--bg:#0b0f1a;--c:#121a2b;--b:#22304d;--t:#e6edf7;--m:#94a3b8;--a:#38bdf8;--v:#a78bfa;--g:#34d399;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:120px}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 400px at 80% -10%,#1b2a52,transparent),var(--bg);color:var(--t);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0f1aee;backdrop-filter:blur(8px);border-bottom:1px solid var(--b);padding:10px 16px}
+h1{margin:0 0 8px;font-size:18px;background:linear-gradient(90deg,var(--a),var(--v));-webkit-background-clip:text;color:transparent}
+.tabs,.chips{display:flex;gap:6px;flex-wrap:wrap}.chips{margin-top:8px;max-height:64px;overflow:auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c);color:var(--m);border-radius:20px;padding:4px 12px}
+button.on{background:var(--a);color:#04121f;border-color:var(--a);font-weight:600}.chips button{font-size:12px;padding:2px 10px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.sy{color:var(--m);font-size:13px;margin:0 0 14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--a)}.card h2 i{color:var(--v);font-style:normal;margin-right:6px}
+.def{border-left:3px solid var(--v);padding:6px 12px;background:#a78bfa14;border-radius:0 8px 8px 0;margin:0 0 12px}
+h4{margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+ul{margin:0;padding-left:20px}li::marker{color:var(--g)}
+.ex{background:#34d3991a;border:1px solid #34d39944;border-radius:10px;padding:8px 12px}
+.cn{color:var(--m);font-style:italic}.q{margin-top:12px;font-size:13px;color:var(--v)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fl span{background:#16233d;border:1px solid var(--a);border-radius:10px;padding:5px 10px;font-size:13px;text-align:center}
+.fl span:not(:last-child):after{content:"→";color:var(--g);margin-left:10px;font-weight:700}
+.fl b{display:block;color:var(--v);font-size:11px}
+.ly div{padding:8px 12px;margin:4px 0;border-radius:10px;border:1px solid var(--b);text-align:center;background:linear-gradient(90deg,#38bdf822,#a78bfa22)}
+.ly small{display:block;color:var(--m)}
+table{width:100%;border-collapse:collapse;font-size:13px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--b);padding:6px 10px;text-align:left}th{background:#16233d;color:var(--a)}
+svg{width:100%;height:auto;max-height:300px}svg text{fill:var(--t);font-size:12px}svg rect,svg circle{fill:#16233d;stroke:var(--a)}svg path{stroke:var(--m);fill:none}svg .r{stroke:var(--g)}svg .l{stroke:var(--v)}svg .s{stroke:var(--g);fill:#34d39922}
+ol{margin:0;padding-left:22px}ol li::marker{color:var(--a);font-weight:700}p{margin:6px 0}.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}.tg div{background:#16233d;border:1px solid var(--b);border-radius:10px;padding:8px 12px}.tg b{display:block;color:var(--g)}.tg span{font-size:14px}.fm{background:#0a1222;border:1px solid var(--b);border-radius:8px;padding:8px 12px;overflow-x:auto;color:var(--a);font:13px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+</style></head><body>
+<header><h1>⛓ Blockchain Technology — Open Elective Notes</h1><div class="tabs" id="tabs"></div><div class="chips" id="chips"></div></header>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s);
+const F=a=>'<div class="fl">'+a.map(x=>{let p=x.split('|');return'<span>'+(p[1]?'<b>'+p[0]+'</b>'+p[1]:p[0])+'</span>'}).join('')+'</div>';
+const bx=(x,y,w,l,c='')=>`<rect x="${x-w/2}" y="${y-15}" width="${w}" height="30" rx="8" class="${c}"/><text x="${x}" y="${y+4}" text-anchor="middle">${l}</text>`;
+const ln=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}"/>`;
+const D={
+ly:()=>'<div class="ly"><div>Application Layer<small>Wallets, applications, smart contracts</small></div><div>Consensus Layer<small>Agreement on valid blocks</small></div><div>Network Layer<small>Communication between nodes</small></div><div>Data Layer<small>Blocks, transactions, hashes, ledger</small></div></div>',
+topo:()=>{let s='<svg viewBox="0 0 520 220">',p=(cx,i)=>[cx+75*Math.cos(i*1.2566-1.57),100+75*Math.sin(i*1.2566-1.57)];
+for(let i=0;i<5;i++){let a=p(120,i);s+=ln(120,100,a[0],a[1]);let b=p(400,i);for(let j=i+1;j<5;j++){let e=p(400,j);s+=ln(b[0],b[1],e[0],e[1])}}
+s+='<circle cx="120" cy="100" r="16" class="s"/>';for(let i=0;i<5;i++){let a=p(120,i),b=p(400,i);s+=`<circle cx="${a[0]}" cy="${a[1]}" r="9"/><circle cx="${b[0]}" cy="${b[1]}" r="11" class="l"/>`}
+return s+'<text x="120" y="208" text-anchor="middle">Centralized (one server)</text><text x="400" y="208" text-anchor="middle">Decentralized (peer nodes)</text></svg>'},
+merkle:()=>{let s='<svg viewBox="0 0 600 270">',n=[[300,30,'Merkle Root','r'],[150,100,'H12'],[450,100,'H34'],[75,170,'H1'],[225,170,'H2'],[375,170,'H3'],[525,170,'H4']];
+[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]].forEach(e=>s+=ln(n[e[0]][0],n[e[0]][1]+15,n[e[1]][0],n[e[1]][1]-15));
+[75,225,375,525].forEach((x,i)=>{s+=ln(x,185,x,220)+bx(x,235,90,'T'+(i+1),'l')});n.forEach(a=>s+=bx(a[0],a[1],a[2]=='Merkle Root'?120:80,a[2],a[3]||''));
+return s+'<text x="300" y="266" text-anchor="middle">Root = Hash(H12 + H34)</text></svg>'},
+chain:()=>{let s='<svg viewBox="0 0 540 130">',d=[['Block 1','Hash: A','Prev: genesis'],['Block 2','Hash: B','Prev: A'],['Block 3','Hash: C','Prev: B']];
+d.forEach((b,i)=>{let x=10+i*185;s+=`<rect x="${x}" y="10" width="150" height="100" rx="10"/><text x="${x+75}" y="32" text-anchor="middle" style="fill:#38bdf8;font-weight:700">${b[0]}</text><text x="${x+75}" y="60" text-anchor="middle">${b[2]}</text><text x="${x+75}" y="82" text-anchor="middle">Merkle root · Time</text><text x="${x+75}" y="102" text-anchor="middle" style="fill:#34d399">${b[1]}</text>`;if(i<2)s+=ln(x+150,60,x+185,60)});
+return s+'</svg>'}};
+D.utxo=()=>{let s='<svg viewBox="0 0 580 200">';[[430,50],[430,100],[430,150]].forEach(p=>s+=ln(290,100,p[0]-95,p[1]));s+=ln(145,100,235,100);return s+bx(80,100,130,'UTXO: 1 BTC','l')+bx(290,100,110,'Ravi signs','r')+bx(430,50,190,'0.3 BTC → Priya')+bx(430,100,190,'0.699 BTC → Ravi (change)')+bx(430,150,190,'0.001 BTC fee','s')+'</svg>'};
+D.ds=()=>'<svg viewBox="0 0 560 220">'+ln(280,45,140,85)+ln(280,45,420,85)+ln(140,115,280,160)+ln(420,115,280,160)+bx(280,30,170,"Ravi UTXO: 1 BTC",'l')+bx(140,100,190,'Tx A: 1 BTC → Priya','r')+bx(420,100,190,'Tx B: 1 BTC → Arjun')+bx(280,175,300,'Only one conflicting spend is accepted','s')+'</svg>';
+const U=[],$$=1;
+const H=x=>x?`<h4>${x}</h4>`:'',L=(t,s)=>H(s[1])+`<${t}>`+s[2].map(i=>`<li>${i}</li>`).join('')+`</${t}>`;
+const R={d:s=>`<p class="def">${s[1]}</p>`,p:s=>H(s[1])+`<p>${s[2]}</p>`,u:s=>L('ul',s),o:s=>L('ol',s),f:s=>H(s[1])+F(s[2]),g:s=>D[s[1]](),m:s=>`<pre class="fm">${s[1]}</pre>`,
+x:s=>`<h4>Example</h4><div class="ex">${s[1]}</div>`,c:s=>`<h4>Conclusion</h4><p class="cn">${s[1]}</p>`,q:s=>`<div class="q">📝 Likely ${s[1]}</div>`,
+k:s=>H(s[1])+'<div class="tg">'+s[2].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')+'</div>',
+t:s=>H(s[1])+'<table><tr>'+s[2][0].map(h=>`<th>${h}</th>`).join('')+'</tr>'+s[2].slice(1).map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>'};
+function show(u){$('#tabs').innerHTML=U.map((x,i)=>`<button class="${i==u?'on':''}" onclick="show(${i})">Unit ${i+1}</button>`).join('');
+$('#chips').innerHTML=U[u].T.map((x,i)=>`<button onclick="document.getElementById('t${i}').scrollIntoView({behavior:'smooth'})">${i+1}. ${x.t.split(' ').slice(0,2).join(' ')}</button>`).join('');
+$('#m').innerHTML=`<p class="sy"><b>${U[u].n}</b><br>${U[u].s}</p>`+U[u].T.map((x,i)=>`<section class="card" id="t${i}"><h2><i>${i+1}.</i>${x.t}</h2>${x.S.map(q=>R[q[0]](q)).join('')}</section>`).join('');scrollTo(0,0)}
+</script>
+<script>U.push({n:'Unit 1 · Blockchain and Its History',s:'History of blockchain, types, components, permissioned and permissionless, consortium, basics of consensus, architecture, properties',T:[
+{t:'Introduction to Blockchain Technology',S:[
+['d','Blockchain is a distributed digital ledger that stores information in blocks, where each block is linked to the previous block using cryptographic hashes.'],
+['p','','The ledger is shared among multiple computers in a network. Once information is confirmed and added to the blockchain, changing it becomes extremely difficult.'],
+['p','Why was blockchain developed?','Traditional systems usually depend on a central authority, such as a bank or company, to maintain records. This creates problems such as:'],
+['u','',['Dependence on a central organization.','Possibility of unauthorized changes.','Single point of failure.','Need to trust the central authority.','Difficulty in sharing records between organizations.']],
+['p','','Blockchain provides a way for multiple participants to maintain and verify records without depending entirely on one central authority.'],
+['f','Working of blockchain',['User Creates a Transaction','Transaction is Broadcast to Network','Nodes Verify the Transaction','Consensus is Achieved','Transaction is Added to a Block']],
+['p','Example','Suppose Ravi sends 2 Bitcoin to Priya.'],
+['o','',['Ravi creates a transaction.','The transaction is broadcast to the Bitcoin network.','Network participants verify the transaction.','The transaction is included in a block.','The block is added to the blockchain.','The updated transaction becomes visible in the shared ledger.']],
+['u','Advantages',['No single central authority is required in a decentralized network.','Records are difficult to modify.','Transactions can be verified.','Improves transparency.','Provides a shared source of information.','Reduces dependence on intermediaries.']],
+['c','Blockchain is a decentralized record-keeping technology that provides secure, verifiable, and shared digital records using cryptography and distributed consensus.'],
+['q','7–8 mark question: Define blockchain and explain its working with a suitable example.']]},
+{t:'History of Blockchain',S:[
+['d','Blockchain technology developed through several important ideas in cryptography, digital currency, and distributed computing.'],
+['p','Introduction','Its development can be understood through the following timeline.'],
+['k','Timeline',[['1970s — Public-key cryptography','Cryptographic techniques developed that allowed secure communication and digital signatures.'],['1991 — Cryptographic timestamping','Stuart Haber and W. Scott Stornetta proposed a method to timestamp digital documents so that their history could be verified.'],['1990s — Digital money research','Researchers explored electronic cash systems and cryptographic methods for digital payments.'],['2008 — Bitcoin white paper','Satoshi Nakamoto published the Bitcoin proposal, describing a peer-to-peer electronic cash system.'],['2009 — Bitcoin network','Bitcoin began operating, introducing a practical blockchain system using Proof of Work.'],['2015 — Ethereum','Ethereum introduced a blockchain platform supporting smart contracts and programmable applications.'],['Later developments','Blockchain expanded into supply chains, finance, healthcare, identity management, and other applications.']]],
+['k','Important contributions',[['1. Cryptography','Provided methods for protecting information and verifying identities.'],['2. Digital signatures','Allowed users to prove that they authorized transactions.'],['3. Hash functions','Helped connect blocks and detect changes in data.'],['4. Distributed networks','Allowed multiple computers to maintain shared records.'],['5. Consensus mechanisms','Enabled network participants to agree on the valid state of the ledger.']]],
+['p','Importance of Bitcoin','Bitcoin combined these ideas into a working system that allowed digital payments without requiring a central bank or payment processor to maintain the transaction ledger.'],
+['c','Blockchain evolved from cryptographic research and digital currency experiments. Bitcoin established the first widely recognized practical blockchain, while Ethereum expanded blockchain into programmable applications.'],
+['q','7-mark question: Explain the history and development of blockchain technology.']]},
+{t:'Types of Blockchain',S:[
+['p','','Blockchain networks are commonly classified according to who can access the network and who is allowed to participate in validating transactions.'],
+['p','1. Public blockchain','A <b>public blockchain</b> is an open network where anyone can generally join, read the ledger, and participate according to the network’s rules. Examples: Bitcoin and Ethereum.'],
+['u','Characteristics',['Open participation.','High transparency.','No single organization controls the entire network.','Often uses cryptocurrency incentives.','Consensus may require significant resources.']],
+['p','2. Private blockchain','A <b>private blockchain</b> is controlled by a single organization that decides who can join and participate.'],
+['u','Characteristics',['Restricted access.','Faster transaction processing may be possible.','Greater organizational control.','Suitable for internal business operations.','Less decentralized than public blockchains.']],
+['p','3. Consortium blockchain','A <b>consortium blockchain</b> is managed by a group of selected organizations rather than one organization or the general public.'],
+['u','Characteristics',['Multiple organizations share control.','Participation is restricted.','Suitable for business collaboration.','Offers controlled access and shared records.']],
+['t','Comparison',[['Public','Private','Consortium'],['Open to everyone','Controlled by one organization','Controlled by several organizations'],['Highly decentralized','More centralized','Partially decentralized'],['Public participation','Authorized participants','Selected members'],['Example: Bitcoin','Company-controlled ledger','Banking consortium']]],
+['x','A group of banks may use a consortium blockchain to share transaction records.<br>Each bank can verify records, while unauthorized users cannot access the network.'],
+['c','Public, private, and consortium blockchains differ mainly in access, control, and decentralization. The suitable type depends on the application’s security, privacy, and governance requirements.'],
+['q','7–8 mark question: Explain the different types of blockchain with examples.']]},
+{t:'Blockchain Components',S:[
+['d','Blockchain components are the basic elements that work together to store, verify, secure, and maintain blockchain records.'],
+['k','Main Blockchain Components',[['1. Blocks','Store transactions and other information.'],['2. Transactions','Represent activities recorded on the blockchain, such as transferring digital assets.'],['3. Cryptographic hash','A fixed-length digital fingerprint of data.'],['4. Previous block hash','Links a block to the block before it.'],['5. Nodes','Computers that participate in the blockchain network.'],['6. Distributed ledger','A shared record of transactions maintained across network participants.'],['7. Consensus mechanism','A method used by participants to agree on valid transactions and blocks.'],['8. Digital signatures','Help verify that a transaction was authorized by the owner of the relevant private key.']]],
+['o','How components work together',['A user creates and digitally signs a transaction.','The transaction is broadcast to network nodes.','Nodes verify the transaction.','Valid transactions are grouped into a block.','A consensus mechanism determines whether the block is accepted.','The block is linked to the previous block using its hash.','Network participants update their ledger copies.']],
+['x','In a cryptocurrency transaction, the digital signature proves authorization, the transaction records the transfer, nodes verify it, and the accepted block becomes part of the blockchain.'],
+['c','Blockchain components work together to provide transaction verification, data integrity, distributed record keeping, and network agreement.'],
+['q','7-mark question: Explain the major components of blockchain technology.']]},
+{t:'Permissioned and Permissionless Blockchain',S:[
+['p','Permissionless blockchain','A <b>permissionless blockchain</b> allows participants to join the network without requiring approval from a central organization. Examples: Bitcoin and the public Ethereum network.'],
+['u','Characteristics',['Open participation.','Public verification.','Strong decentralization.','Participants follow the network’s protocol.','Consensus may involve mining or staking.']],
+['p','Permissioned blockchain','A <b>permissioned blockchain</b> restricts participation to approved users or organizations.'],
+['u','Characteristics',['Access is controlled.','Participants may have different permissions.','Suitable for enterprise applications.','Can provide faster transaction processing.','Offers greater privacy and administrative control.']],
+['t','Comparison',[['Permissionless','Permissioned'],['Anyone can generally join','Only approved participants can join'],['Open network','Restricted network'],['More decentralized','Usually more controlled'],['Public verification','Verification by authorized participants'],['Example: Bitcoin','Example: Enterprise blockchain']]],
+['x','A public cryptocurrency network allows people worldwide to participate.<br>A hospital network may use a permissioned blockchain so only authorized hospitals and healthcare organizations can access patient-related records.'],
+['c','Permissionless blockchains prioritize open participation and decentralization, while permissioned blockchains prioritize controlled access, privacy, and organizational management.']]},
+{t:'Consortium Blockchain',S:[
+['d','A <b>consortium blockchain</b> is a blockchain network governed by a group of organizations that jointly manage the network and validate transactions. It combines aspects of decentralization with controlled participation.'],
+['o','Working',['A group of organizations agrees to establish a blockchain network.','Each organization operates one or more authorized nodes.','Transactions are submitted to the network.','Authorized nodes verify the transactions.','The participating organizations reach consensus.','The accepted records are shared among members.']],
+['u','Characteristics',['Multiple organizations share control.','Participation is restricted.','Records are shared among authorized members.','No single member necessarily controls the entire network.','Suitable for inter-organizational collaboration.']],
+['u','Advantages',['Reduces dependence on a single organization.','Improves transparency among members.','Supports secure data sharing.','Provides controlled access.','Can offer better performance than some open networks.']],
+['u','Limitations',['Requires agreement between organizations.','Governance may be complex.','Not fully open to the public.','Trust is still required among participating members.']],
+['x','Several banks may form a consortium blockchain to share payment and settlement information.<br>Each bank maintains a node and participates in validating transactions.'],
+['c','Consortium blockchain is useful when multiple trusted organizations need to maintain a shared ledger while controlling participation.']]},
+{t:'Blockchain Architecture',S:[
+['d','<b>Blockchain architecture</b> refers to the structural design of a blockchain system, including its blocks, nodes, network, ledger, cryptographic mechanisms, and consensus process.'],
+['g','ly'],
+['p','','This is a simplified conceptual architecture. Actual blockchain implementations may organize their software layers differently.'],
+['k','Main architectural elements',[['1. Data layer','Stores blocks, transactions, timestamps, and cryptographic hashes.'],['2. Network layer','Connects nodes and allows transactions and blocks to be shared.'],['3. Consensus layer','Allows participants to agree on the valid blockchain state.'],['4. Application layer','Provides user-facing applications such as wallets, payment systems, and smart contracts.']]],
+['p','Block structure','A block generally contains two main parts:'],
+['k','',[['Block Header','Previous block hash • Timestamp • Merkle root • Other metadata'],['Block Body','List of transactions']]],
+['x','When a Bitcoin block is created, it contains a collection of transactions and information connecting it to the previous block.<br>This connection helps maintain the order and integrity of the blockchain.'],
+['c','Blockchain architecture combines data storage, networking, consensus, and applications to create a shared and verifiable digital ledger.']]},
+{t:'Properties of Blockchain',S:[
+['d','Blockchain properties are the characteristics that make blockchain different from traditional centralized record-keeping systems.'],
+['k','Important properties',[['1. Decentralization','Control and record keeping are distributed among multiple participants rather than depending entirely on one central authority.'],['2. Immutability','Once records are sufficiently confirmed, changing them becomes difficult because blocks are cryptographically linked.'],['3. Transparency','In many public blockchains, participants can inspect and verify transaction records.'],['4. Security','Cryptographic hashes, digital signatures, and consensus mechanisms help protect the system.'],['5. Distributed ledger','Multiple nodes maintain copies of the ledger.'],['6. Traceability','Transactions can be followed through the blockchain’s recorded history.'],['7. Consensus','Network participants use agreed rules to determine which transactions and blocks are valid.']]],
+['u','Advantages',['Reduces dependence on central intermediaries.','Improves record integrity.','Supports verification.','Provides a shared transaction history.','Can improve trust between participants.']],
+['u','Limitations',['Some networks have limited transaction speed.','Public blockchains may consume significant resources.','Privacy can be difficult to maintain.','Errors in confirmed transactions may be difficult to correct.','Governance and regulation can be challenging.']],
+['x','A supply-chain blockchain can record the movement of a product from manufacturer to distributor to retailer.<br>Each participant can verify the product’s recorded history.'],
+['c','Blockchain provides distributed, verifiable, and tamper-resistant record keeping. However, its suitability depends on performance, privacy, governance, and application requirements.'],
+['q','7–8 mark question: Explain the important properties, advantages, and limitations of blockchain.']]},
+{t:'Important 7–8 Mark Questions',S:[['o','',['Define blockchain and explain its working.','Explain the history and development of blockchain.','Explain the types of blockchain with examples.','Explain the components of blockchain technology.','Differentiate permissioned and permissionless blockchain.','Explain consortium blockchain.','Explain blockchain architecture with a diagram.','Explain the properties, advantages, and limitations of blockchain.']]]}
+]});</script>
+<script>U.push({n:'Unit 2 · Decentralization and Consensus Algorithms',s:'Decentralization using blockchain, methods, routes, decentralized organizations, distributed systems, distributed ledger, Merkle tree, structure of a block, consensus',T:[
+{t:'Decentralization Using Blockchain',S:[
+['d','Decentralization is the process of distributing control, decision-making, and data among multiple participants instead of placing them under a single central authority.'],
+['p','','In blockchain, decentralization allows multiple nodes to maintain and verify a shared ledger.'],
+['g','topo'],
+['k','Centralized vs decentralized systems',[['Centralized','One central server controls the system.'],['Decentralized','Multiple nodes share control and communication.']]],
+['o','How blockchain supports decentralization',['Multiple computers participate in the network.','Each node maintains or verifies ledger information.','Transactions are shared across the network.','Nodes verify transactions using common rules.','Consensus determines which blocks are accepted.','The ledger is updated across participating nodes.']],
+['u','Advantages',['Reduces dependence on a central authority.','Avoids a single point of failure.','Improves transparency.','Supports shared decision-making.','Makes unauthorized control more difficult.']],
+['x','In a traditional bank, the bank maintains the central transaction database.<br>In a decentralized blockchain network, multiple nodes maintain and verify the transaction ledger according to the network’s rules.'],
+['c','Blockchain enables decentralization by distributing ledger maintenance, transaction verification, and decision-making among network participants.']]},
+{t:'Methods of Decentralization',S:[
+['d','Methods of decentralization are the different ways in which control, data, responsibilities, and decision-making can be distributed across a system.'],
+['k','Important methods',[['1. Decentralization of data','Data is stored across multiple nodes instead of only one central database.<br><i>Example: Multiple blockchain nodes maintain ledger copies.</i>'],['2. Decentralization of control','No single participant has complete control over the system.<br><i>Example: Network participants collectively validate transactions.</i>'],['3. Decentralization of decision-making','Decisions are made through agreed rules or collective processes.<br><i>Example: A blockchain network uses consensus to accept blocks.</i>'],['4. Decentralization of authority','Responsibilities are distributed among different participants.<br><i>Example: Several organizations jointly manage a consortium blockchain.</i>'],['5. Decentralization of infrastructure','The system operates across multiple computers or locations.<br><i>Example: Nodes located in different countries participate in a blockchain network.</i>']]],
+['t','Comparison',[['Centralized approach','Decentralized approach'],['One authority controls the system','Control is distributed'],['Data stored centrally','Data distributed among nodes'],['Central decision-making','Collective or rule-based decisions'],['Single point of failure possible','Failure of one node may not stop the network']]],
+['x','A company may initially store all records in one central database.<br>It can move toward decentralization by allowing multiple departments or organizations to maintain and verify shared records.'],
+['c','Decentralization can be achieved by distributing data, control, authority, infrastructure, and decision-making among multiple participants.']]},
+{t:'Routes to Decentralization',S:[
+['d','Routes to decentralization are the different approaches through which a system gradually moves from centralized control toward distributed control and participation.'],
+['p','','Decentralization does not always happen completely at once. It may occur in stages.'],
+['k','Common routes',[['1. Decentralizing infrastructure','Move from one central server to multiple independent nodes.'],['2. Decentralizing data','Allow multiple participants to maintain copies of shared records.'],['3. Decentralizing verification','Allow multiple nodes to verify transactions instead of relying on one authority.'],['4. Decentralizing governance','Distribute decision-making among participants.'],['5. Decentralizing ownership','Allow different participants to own or operate parts of the system.']]],
+['p','Example','A centralized supply-chain platform may initially be controlled by one company. It can become more decentralized by:'],
+['o','',['Allowing suppliers and distributors to operate nodes.','Sharing transaction records.','Allowing participants to verify product movement.','Establishing common rules for adding records.','Sharing governance among participating organizations.']],
+['u','Advantages',['Reduces central control.','Improves collaboration.','Increases transparency.','Reduces dependence on one organization.','Supports distributed trust.']],
+['c','Routes to decentralization involve gradually distributing infrastructure, data, verification, governance, and ownership among participants.']]},
+{t:'Decentralized Organizations',S:[
+['d','A decentralized organization is an organization in which authority, decision-making, and responsibilities are distributed among multiple members rather than controlled entirely by a single leader or central management.'],
+['p','','In blockchain, decentralized organizations may use smart contracts and blockchain-based voting to support collective decisions.'],
+['p','Decentralized Autonomous Organization (DAO)','A <b>DAO</b> is a blockchain-based organization in which rules and certain operations are managed through smart contracts, while members may participate in governance through voting.'],
+['f','Working of a DAO',['Members Submit a Proposal','Members Vote on the Proposal','Voting Rules are Checked','Approved Action is Executed']],
+['u','Characteristics',['Distributed governance.','Transparent rules.','Member participation.','Smart-contract-based operations.','Collective decision-making.']],
+['u','Advantages',['Encourages participation.','Reduces centralized control.','Provides transparent decision records.','Can automate approved operations.']],
+['u','Limitations',['Decision-making may be slow.','Members may not participate equally.','Smart-contract errors can cause problems.','Governance rules may be difficult to change.','Legal and regulatory issues may arise.']],
+['x','A blockchain community proposes using its funds to develop a new feature.<br>Members vote on the proposal, and the system executes the approved action according to its governance rules.'],
+['c','Decentralized organizations use distributed authority and transparent rules to support collective decision-making. DAOs are one blockchain-based form of decentralized organization.']]},
+{t:'Distributed Systems',S:[
+['d','A distributed system is a collection of independent computers that communicate and coordinate with one another to perform tasks as a single system. Each computer is called a node.'],
+['u','Characteristics',['Multiple computers.','Communication through a network.','Resource sharing.','Independent operation of nodes.','Coordination between nodes.','Possibility of partial failures.']],
+['o','Working',['A user sends a request.','The request is distributed to one or more nodes.','Nodes process the request.','Nodes communicate and coordinate.','The system returns the result.']],
+['x','A large e-commerce website may use multiple servers to handle customer requests.<br>If one server becomes unavailable, other servers may continue providing the service.'],
+['u','Advantages',['Improved scalability.','Resource sharing.','Fault tolerance.','Better performance through parallel processing.','Supports large applications.']],
+['u','Challenges',['Network delays.','Communication failures.','Data consistency.','Coordination between nodes.','Security management.']],
+['t','Distributed system vs blockchain',[['Distributed System','Blockchain'],['General system of connected computers','A type of distributed record-keeping system'],['May be controlled by one organization','May distribute control among participants'],['Data consistency may use various methods','Uses blockchain rules and consensus'],['Does not necessarily use cryptography for every record','Uses cryptographic techniques to link and verify blocks']]],
+['c','Distributed systems allow multiple computers to cooperate and share resources. Blockchain uses distributed-system principles to maintain a shared and verifiable ledger.']]},
+{t:'Distributed Ledger',S:[
+['d','A distributed ledger is a digital record of transactions or information that is shared and maintained across multiple computers or participants.'],
+['p','','Each participating node may maintain a copy of the ledger, depending on the system’s design.'],
+['o','Working',['A transaction is created.','The transaction is shared with network participants.','Participants verify the transaction.','The network reaches agreement according to its rules.','The ledger is updated.','The updated record is shared among participating nodes.']],
+['u','Characteristics',['Shared records.','Distributed storage.','Transaction verification.','Synchronization between participants.','Cryptographic protection in blockchain-based ledgers.']],
+['t','Distributed ledger vs blockchain',[['Distributed Ledger','Blockchain'],['General concept of shared records across nodes','A specific type of distributed ledger'],['Records may use different data structures','Records are organized into linked blocks'],['May or may not use a chain of blocks','Uses cryptographically linked blocks'],['Includes different ledger technologies','One implementation of distributed ledger technology']]],
+['x','A group of financial institutions maintains a shared ledger of transactions.<br>Each institution can verify the records without depending entirely on one institution’s database.'],
+['u','Advantages',['Shared source of information.','Reduces duplicate record keeping.','Improves transparency.','Supports verification.','Helps reduce disputes between participants.']],
+['c','A distributed ledger allows multiple participants to maintain and verify shared records. Blockchain is one of the most widely known forms of distributed ledger technology.']]},
+{t:'Merkle Tree',S:[
+['d','A Merkle tree is a tree-like data structure that uses cryptographic hashes to represent and verify a collection of data efficiently. It is also called a hash tree.'],
+['p','Why is a Merkle tree used?','A block may contain hundreds or thousands of transactions. Checking every transaction individually can be inefficient. A Merkle tree combines transaction hashes into a single hash called the <b>Merkle root</b>, which represents all the transactions in the block.'],
+['p','Structure of a Merkle tree','Suppose a block contains four transactions: T1, T2, T3, and T4. Transaction hashes are combined in pairs until one Merkle root is produced.'],
+['g','merkle'],
+['o','Working',['Each transaction is converted into a hash.','Two transaction hashes are combined and hashed.','The process is repeated for the next pair.','The resulting hashes are combined again.','Finally, one hash is generated called the Merkle root.']],
+['p','For four transactions:',''],
+['m','H1 = Hash(T1)\nH2 = Hash(T2)\nH12 = Hash(H1 + H2)\nSimilarly, the other pair produces H34.\nRoot = Hash(H12 + H34)'],
+['p','','Here, + means combining the hash values before applying the hash function.'],
+['u','Advantages',['Efficient verification of transactions.','Detects changes in transaction data.','Reduces the amount of data required for verification.','Supports lightweight blockchain clients.','Provides a compact representation of many transactions.']],
+['x','If transaction T2 is modified, its hash changes.<br>This changes H12 and ultimately changes the Merkle root.<br>Therefore, the system can detect that the transaction data has been altered.'],
+['c','Merkle trees efficiently summarize and verify transaction data using cryptographic hashes. The Merkle root is stored in the block header and helps protect the integrity of the block’s transactions.'],
+['q','7–8 mark question: Explain the structure and working of a Merkle tree with a diagram.']]},
+{t:'Structure of a Block',S:[
+['d','A block is a data structure that stores a group of transactions along with information required to identify the block and connect it to the blockchain.'],
+['k','Main parts of a block',[['Block Header','Previous block hash • Merkle root • Timestamp • Version • Consensus-related fields'],['Block Body','Transaction 1 • Transaction 2 • Transaction 3 • Other transactions']]],
+['k','Explanation of block fields',[['1. Previous block hash','Contains the hash of the previous block. It connects the current block to the blockchain.'],['2. Merkle root','Represents the hashes of all transactions in the block.'],['3. Timestamp','Records the approximate time when the block was created.'],['4. Version','Indicates the block or protocol version.'],['5. Consensus-related fields','Contain information required by the blockchain’s consensus mechanism. For example, Bitcoin includes a nonce in its block header.'],['6. Transactions','The block body contains the transactions recorded in the block.']]],
+['g','chain'],
+['p','How blocks are connected','Each block stores the previous block’s hash.'],
+['u','Importance',['Maintains transaction order.','Links blocks together.','Helps detect data modification.','Supports transaction verification.','Maintains the blockchain’s history.']],
+['c','A block contains transaction data and metadata. Its previous block hash and Merkle root help maintain the integrity and structure of the blockchain.']]},
+{t:'Consensus in Blockchain',S:[
+['d','Consensus is the process through which blockchain network participants agree on the valid transactions and the next block to be added to the ledger.'],
+['p','','In a decentralized network, there is no single central authority deciding which transactions are valid. Consensus helps participants maintain a consistent blockchain.'],
+['u','Why is consensus required?',['To prevent conflicting transaction records.','To verify transactions.','To prevent double spending.','To maintain agreement among nodes.','To determine which block should be accepted.','To support trust in a decentralized network.']],
+['f','Working of consensus',['Transactions are Broadcast','Nodes Verify Transactions','Consensus Mechanism Selects / Accepts a Block','Block is Added to the Ledger','Nodes Update Their Ledger State']],
+['x','Suppose two users attempt to spend the same Bitcoin.<br>The network must determine which transaction is valid and included in the accepted blockchain history.<br>Consensus rules help the network reject invalid or conflicting transactions.'],
+['u','Benefits',['Maintains consistency.','Prevents double spending.','Supports decentralized decision-making.','Improves security.','Helps participants agree without a central authority.']],
+['c','Consensus is essential to blockchain because it allows distributed participants to agree on valid records and maintain a consistent ledger.']]},
+{t:'Important 7–8 Mark Questions',S:[['o','',['Explain decentralization using blockchain.','Explain the methods of decentralization.','Explain the routes to decentralization.','Explain decentralized organizations and DAOs.','Define distributed systems and explain their characteristics.','Explain distributed ledger technology.','Explain Merkle tree with a diagram.','Explain the structure of a blockchain block.','Define consensus and explain its importance and working.']]]}
+]});</script>
+<script>U.push({n:'Unit 3 · Consensus Algorithms',s:'Proof of Work, Proof of Stake, Proof of Burn, Proof of Elapsed Time, Proof of Activity, Proof of Concept. This unit is mainly about how a blockchain decides who gets to add the next block. Different blockchains use different consensus algorithms to achieve agreement, maintain security, and prevent invalid transactions.',T:[
+{t:'Introduction to Consensus Algorithms',S:[
+['d','A consensus algorithm is a mechanism used by blockchain network participants to agree on the valid state of the blockchain and the blocks that should be added.'],
+['p','Why are consensus algorithms required?','In a decentralized blockchain, there is no central authority to approve every transaction. Consensus algorithms help to:'],
+['u','',['Verify transactions.','Prevent double spending.','Maintain agreement between nodes.','Decide which block should be added.','Protect the network from malicious participants.','Maintain a consistent transaction history.']],
+['f','Working of a consensus algorithm',['Transactions are Broadcast','Nodes Verify Transactions','Consensus Algorithm Selects / Approves a Block','Block is Added to the Blockchain']],
+['t','Main types of consensus algorithms',[['Algorithm','Main idea'],['Proof of Work','Participants perform computational work'],['Proof of Stake','Participants lock cryptocurrency as stake'],['Proof of Burn','Participants permanently destroy coins'],['Proof of Elapsed Time','Participants wait for randomly assigned time'],['Proof of Activity','Combines Proof of Work and Proof of Stake'],['Proof of Concept','Demonstrates whether an idea or system can work']]]]},
+{t:'Proof of Work (PoW)',S:[
+['d','Proof of Work is a consensus algorithm in which miners perform computational work to find a valid block. The first miner who finds a valid solution can propose the block to the network. Bitcoin uses Proof of Work.'],
+['p','Why is Proof of Work used?','It makes adding blocks computationally expensive, which discourages attackers from modifying the blockchain.'],
+['o','Working',['Transactions are collected into a block.','Miners prepare a block header.','Miners repeatedly change a value called the nonce.','They calculate the block hash.','The hash must satisfy the network’s difficulty target.','The miner who finds a valid hash broadcasts the block.','Other nodes verify the block.','The valid block is added to the blockchain.']],
+['f','Simple representation',['Miner Creates Block','Try Different Nonces','Calculate Hash Repeatedly','Find Hash Meeting Difficulty','Broadcast Valid Block']],
+['p','Example','Suppose the network requires a hash beginning with four zeros. A miner tries different nonces:'],
+['u','',['Nonce 1 → 8af3...','Nonce 2 → b72c...','Nonce 3 → 0000a...']],
+['p','','Nonce 3 produces a valid hash, so the miner can submit the block. This is a simplified example. Actual Bitcoin mining uses a numerical target.'],
+['u','Advantages',['Strong security when the network has sufficient mining power.','Makes rewriting blockchain history expensive.','Provides a clear method for selecting blocks.','Supports decentralized participation.']],
+['u','Limitations',['Consumes large amounts of electricity.','Requires specialized mining hardware.','Can lead to mining power concentration.','Transaction processing may be relatively slow.']],
+['c','Proof of Work secures blockchain by requiring miners to perform computational work before adding blocks. Bitcoin is the most well-known example.'],
+['q','7–8 mark question: Explain Proof of Work with its working, advantages, and limitations.']]},
+{t:'Proof of Stake (PoS)',S:[
+['d','Proof of Stake is a consensus algorithm in which participants lock a certain amount of cryptocurrency as stake to become eligible to validate blocks. These participants are called validators.'],
+['p','Why is Proof of Stake used?','Proof of Stake reduces the need for energy-intensive mining and provides an alternative method of securing blockchain networks.'],
+['o','Working',['Participants deposit cryptocurrency as stake.','The network selects a validator according to its protocol.','The selected validator proposes a block.','Other validators check the block.','Validators attest to or approve the block.','The block is finalized according to the consensus rules.','Validators receive rewards for correct participation.','Validators may lose part of their stake for certain dishonest actions.']],
+['p','Example','Suppose three validators have the following stakes:'],
+['t','',[['Validator','Stake'],['A','100 coins'],['B','50 coins'],['C','25 coins']]],
+['p','','A protocol may use stake as one factor in validator selection. The validator with the highest stake is not necessarily always selected; selection depends on the specific protocol.'],
+['u','Advantages',['Uses much less energy than Proof of Work.','Does not require powerful mining hardware.','Can support efficient block production.','Encourages validators to behave honestly through economic penalties.']],
+['u','Limitations',['Wealthier participants may have greater influence.','Requires careful validator selection rules.','Security depends on correct protocol design.','Validators must protect their staking keys.']],
+['t','Proof of Work vs Proof of Stake',[['Proof of Work','Proof of Stake'],['Uses computational work','Uses locked cryptocurrency'],['Miners compete to find a valid hash','Validators are selected to propose and approve blocks'],['High energy consumption','Lower energy consumption'],['Mining hardware is important','Stake and validator infrastructure are important']]],
+['c','Proof of Stake secures blockchain through economic commitment rather than computational competition. Ethereum uses Proof of Stake in its current consensus system.'],
+['q','7-mark question: Explain Proof of Stake and compare it with Proof of Work.']]},
+{t:'Proof of Burn (PoB)',S:[
+['d','Proof of Burn is a consensus mechanism in which participants permanently destroy cryptocurrency to demonstrate commitment to the network. Destroying coins is called burning.'],
+['p','Why is Proof of Burn used?','It creates an economic cost for participation without requiring continuous energy-intensive mining.'],
+['o','Working',['A participant chooses to burn cryptocurrency.','The coins are sent to an unspendable address or destroyed according to the protocol.','The network verifies the burn transaction.','The participant receives eligibility or influence according to the protocol.','The participant may be allowed to mine or validate blocks.','The network continues using its consensus rules.']],
+['x','Suppose a participant burns 100 coins.<br>The coins can no longer be spent.<br>The blockchain protocol may use the amount burned to determine the participant’s eligibility to create blocks.'],
+['u','Advantages',['Reduces dependence on energy-intensive mining.','Demonstrates long-term commitment.','Can discourage dishonest participation.','Does not require specialized mining hardware.']],
+['u','Limitations',['Permanently destroys economic value.','Participants with more coins may gain greater influence.','The burned coins cannot be recovered.','Requires carefully designed rules.']],
+['c','Proof of Burn uses the permanent destruction of cryptocurrency as a commitment mechanism for participating in blockchain consensus.']]},
+{t:'Proof of Elapsed Time (PoET)',S:[
+['d','Proof of Elapsed Time is a consensus mechanism in which participants wait for randomly assigned time periods, and the participant with the shortest valid waiting time is selected to create a block.'],
+['p','Why is PoET used?','It aims to reduce computational competition by selecting a participant through a random waiting process.'],
+['o','Working',['Each participating node requests a waiting time.','A trusted mechanism assigns a random time.','Nodes wait for their assigned periods.','The node with the shortest valid waiting time wins.','The winning node creates the block.','Other nodes verify the result.','The block is added to the blockchain.']],
+['p','Example','Suppose three nodes receive waiting times:'],
+['t','',[['Node','Waiting time'],['A','12 seconds'],['B','5 seconds'],['C','18 seconds']]],
+['p','','Node B finishes first and becomes eligible to create the next block.'],
+['u','Advantages',['Reduces energy consumption.','Avoids continuous computational competition.','Provides an efficient block-selection method.','Suitable for certain permissioned networks.']],
+['u','Limitations',['May require trusted hardware.','Depends on the correctness of the random waiting mechanism.','Hardware trust can introduce security concerns.','Not suitable for every blockchain environment.']],
+['c','Proof of Elapsed Time selects block creators through randomized waiting periods. It provides an energy-efficient alternative to computational mining in suitable blockchain systems.']]},
+{t:'Proof of Activity (PoA)',S:[
+['d','Proof of Activity is a hybrid consensus mechanism that combines Proof of Work and Proof of Stake. It uses mining to create a block candidate and stake-based participation to help complete or validate the block.'],
+['p','Why is Proof of Activity used?','It combines computational work with economic participation to improve the security of the consensus process.'],
+['o','Working',['Miners perform Proof of Work.','A miner finds a valid block header.','The block header is broadcast to the network.','Stake-based participants are selected according to the protocol.','Selected participants validate or complete the block.','The completed block is accepted.','Rewards are distributed according to the protocol.']],
+['x','A miner finds a valid block header.<br>The network then selects several stakeholders to participate in confirming the block.<br>After the required confirmations, the block is accepted into the blockchain.'],
+['u','Advantages',['Combines PoW and PoS security ideas.','Reduces dependence on miners alone.','Encourages participation from stakeholders.','Can provide additional protection against certain attacks.']],
+['u','Limitations',['More complex than using a single consensus mechanism.','Requires both mining and staking infrastructure.','Security depends on the design of both mechanisms.','May increase implementation complexity.']],
+['c','Proof of Activity combines computational mining and stake-based validation to provide a hybrid approach to blockchain consensus.']]},
+{t:'Proof of Concept (PoC)',S:[
+['d','Proof of Concept is a demonstration used to determine whether an idea, technology, or system is technically feasible. It is not generally a blockchain consensus algorithm in the same sense as Proof of Work or Proof of Stake.'],
+['u','Purpose',['Tests whether an idea can work.','Identifies technical problems.','Reduces development risk.','Helps evaluate performance.','Supports decisions before full implementation.']],
+['o','Working',['Identify the proposed blockchain idea.','Define the main requirements.','Build a small prototype.','Test the prototype.','Evaluate the results.','Decide whether to proceed with full development.']],
+['x','A company wants to use blockchain to track products.<br>Before developing a complete system, it creates a small prototype that records product movement between two warehouses.<br>If the prototype works successfully, the company may proceed with a larger implementation.'],
+['u','Advantages',['Saves development time.','Reduces financial risk.','Helps identify technical limitations.','Provides practical evidence of feasibility.']],
+['u','Limitations',['Does not represent a complete production system.','May not test large-scale performance.','May not include full security features.','Success in a prototype does not guarantee production success.']],
+['c','Proof of Concept is a feasibility-testing approach used to evaluate whether a blockchain idea can be implemented successfully before investing in full development.']]},
+{t:'Important 7–8 Mark Questions',S:[['o','',['Define consensus algorithms and explain their importance.','Explain Proof of Work with a diagram.','Explain Proof of Stake and compare it with Proof of Work.','Explain Proof of Burn with its working and advantages.','Explain Proof of Elapsed Time.','Explain Proof of Activity.','Define Proof of Concept and explain its importance.','Compare the different consensus algorithms.']]]}
+]});</script>
+<script>U.push({n:'Unit 4 · Bitcoin and Alternative Coins',s:'Bitcoin, transactions, Bitcoin payments, properties, transaction life cycle, creation of coin, sending payments, double spending, anonymity, Ether, Ethereum properties, alternative coins, Bitcoin limitations, Namecoin, Litecoin, Primecoin, Zcash',T:[
+{t:'Bitcoin',S:[
+['d','Bitcoin is a decentralized digital currency that allows users to send and receive payments over a peer-to-peer network without requiring a central bank or payment intermediary. Bitcoin was introduced by Satoshi Nakamoto in 2008 and its network started operating in 2009.'],
+['u','Main features',['Decentralized digital currency.','Uses blockchain technology.','Transactions are verified by network participants.','Uses Proof of Work consensus.','Has a limited maximum supply of 21 million bitcoins.','Supports peer-to-peer payments.','Transactions are recorded in a public blockchain.']],
+['o','Working of Bitcoin',['A user creates a Bitcoin transaction.','The transaction is digitally signed.','It is broadcast to the Bitcoin network.','Nodes verify the transaction.','Miners include valid transactions in a block.','Proof of Work is performed.','The valid block is added to the blockchain.','The receiver’s transaction becomes part of the confirmed ledger.']],
+['x','Ravi wants to send 0.01 BTC to Priya.<br>Ravi creates and signs the transaction using his wallet.<br>The transaction is broadcast to the network, verified, and included in a block.<br>Priya can then see the received Bitcoin in her wallet.'],
+['u','Advantages',['Enables global digital payments.','Does not require a central payment authority.','Provides transparent transaction records.','Supports peer-to-peer transfers.','Has a predictable maximum supply.']],
+['u','Limitations',['Transaction confirmation can take time.','Bitcoin’s price can be highly volatile.','Transactions are generally irreversible after sufficient confirmation.','Network fees may vary.','Public transaction records can affect privacy.']],
+['c','Bitcoin is the first widely adopted blockchain-based cryptocurrency. It uses decentralized consensus and cryptography to support peer-to-peer digital payments.']]},
+{t:'Bitcoin Transactions',S:[
+['d','A Bitcoin transaction is a digitally signed instruction that transfers control of bitcoin from one or more existing outputs to new outputs. Bitcoin transactions do not simply modify a balance stored in a central account database. Instead, Bitcoin uses the <b>Unspent Transaction Output (UTXO) model</b>.'],
+['p','What is a UTXO?','A UTXO is an output from a previous transaction that has not yet been spent. A user’s available Bitcoin is represented by the UTXOs that their wallet can spend.'],
+['k','Main components of a Bitcoin transaction',[['1. Inputs','Refer to previous transaction outputs that are being spent.'],['2. Outputs','Specify where the bitcoin is being sent.'],['3. Digital signature','Proves that the transaction was authorized by the owner of the required private key.'],['4. Transaction amount','Specifies how much bitcoin is transferred.'],['5. Transaction fee','The difference between the total input value and the total output value.']]],
+['p','Example','Ravi has a UTXO worth 1 BTC. He wants to send 0.3 BTC to Priya. He creates two outputs:'],
+['u','',['0.3 BTC to Priya.','0.699 BTC back to Ravi as change.']],
+['p','','The remaining 0.001 BTC is the transaction fee.'],
+['m','Fee = Inputs − Outputs\n    = 1 − (0.3 + 0.699) = 0.001 BTC'],
+['g','utxo'],
+['u','Important points',['Inputs spend previous outputs.','Outputs create new UTXOs.','A transaction may have multiple inputs and outputs.','The same UTXO cannot be spent successfully twice in the accepted blockchain history.']],
+['c','Bitcoin transactions use inputs, outputs, and digital signatures to transfer ownership of bitcoin securely through the UTXO model.']]},
+{t:'Bitcoin Payments',S:[
+['d','A Bitcoin payment is the transfer of bitcoin from one user’s wallet to another user’s wallet through the Bitcoin network.'],
+['u','Requirements',['Sender’s Bitcoin wallet.','Receiver’s Bitcoin address or payment information.','Sufficient available bitcoin.','Network connection.','Transaction fee.']],
+['o','Working',['The receiver provides a Bitcoin address.','The sender enters the address in their wallet.','The sender enters the amount.','The wallet creates the transaction.','The transaction is signed using the sender’s private key.','The transaction is broadcast to the network.','Nodes verify the transaction.','Miners include it in a block.','The receiver obtains confirmation.']],
+['x','A customer purchases a product worth ₹5,000.<br>The seller provides a Bitcoin payment address.<br>The customer sends the required amount of BTC from their wallet.<br>After the transaction is confirmed, the seller can verify the payment on the blockchain.'],
+['u','Advantages',['Supports international payments.','Can operate without traditional banking intermediaries.','Provides public transaction verification.','Allows direct wallet-to-wallet transfers.']],
+['u','Limitations',['Bitcoin price fluctuations.','Transaction fees.','Confirmation delays.','Incorrect addresses can cause permanent loss.','Payments are difficult to reverse.']],
+['c','Bitcoin payments provide a peer-to-peer method of transferring digital value using wallets, addresses, digital signatures, and blockchain confirmation.']]},
+{t:'Bitcoin Properties',S:[
+['p','','Bitcoin has several important properties that distinguish it from traditional currencies.'],
+['k','Properties',[['1. Decentralization','Bitcoin operates through a distributed network of nodes rather than a central bank.'],['2. Limited supply','The maximum supply is 21 million BTC.'],['3. Transparency','Transactions are recorded on a public blockchain.'],['4. Pseudonymity','Users are represented by addresses rather than directly by their real names. However, transactions may sometimes be linked to real identities.'],['5. Security','Bitcoin uses cryptographic signatures, hash functions, and Proof of Work.'],['6. Divisibility','One bitcoin can be divided into 100 million smaller units called satoshis.'],['7. Peer-to-peer transfer','Users can transfer bitcoin directly between wallets without requiring a central payment processor.'],['8. Irreversibility','Once a transaction is sufficiently confirmed, reversing it is extremely difficult.']]],
+['m','1 BTC = 100,000,000 satoshis'],
+['c','Bitcoin provides a decentralized, transparent, divisible, and cryptographically secured digital currency with a limited supply.']]},
+{t:'Bitcoin Transaction Life Cycle',S:[
+['d','The Bitcoin transaction life cycle describes the stages through which a transaction passes from creation to confirmation in the blockchain.'],
+['f','Stages',['1. Transaction Creation','2. Digital Signing','3. Broadcast to Network','4. Verification by Nodes','5. Inclusion in a Block','6. Proof of Work','7. Block Confirmation']],
+['k','Explanation',[['1. Transaction creation','The sender selects the bitcoin amount and receiver’s address.'],['2. Digital signing','The wallet signs the transaction using the sender’s private key.'],['3. Broadcast','The transaction is shared with the Bitcoin network.'],['4. Verification','Nodes check the transaction’s validity, including whether its inputs are available and its signature is valid.'],['5. Block inclusion','A miner selects the transaction and includes it in a block.'],['6. Proof of Work','The miner performs computational work to produce a valid block.'],['7. Confirmation','When the block is accepted into the blockchain, the transaction receives its first confirmation. Additional blocks increase the transaction’s confirmation count.']]],
+['c','The Bitcoin transaction life cycle ensures that transactions are created, authorized, verified, and recorded in the blockchain according to network rules.']]},
+{t:'Creation of Bitcoin (Creation of Coin)',S:[
+['d','Bitcoin creation refers to the process by which new bitcoins are introduced into circulation through the Bitcoin mining and block reward mechanism.'],
+['p','How are new bitcoins created?','Bitcoin uses Proof of Work mining. When a miner successfully creates a valid block, the miner may receive a <b>block reward</b>, which consists of:'],
+['u','',['Newly created bitcoins called the block subsidy.','Transaction fees from transactions included in the block.']],
+['o','Working',['Miners collect valid transactions.','They prepare a candidate block.','Miners perform Proof of Work.','A miner finds a valid block.','The block is accepted by the network.','The miner receives the block reward according to Bitcoin’s rules.']],
+['p','Coinbase transaction','The first transaction in a Bitcoin block is called the <b>coinbase transaction</b>. It creates the block subsidy and includes the miner’s transaction fees. It is different from the coinbase company or exchange.'],
+['p','Bitcoin halving','Approximately every 210,000 blocks, the Bitcoin block subsidy is reduced by half. This process is called <b>halving</b>. It controls the rate at which new bitcoins enter circulation.'],
+['u','Advantages of this system',['Provides incentives for miners.','Controls the creation of new bitcoins.','Supports network security.','Creates a predictable supply schedule.']],
+['c','New bitcoins are introduced through the block subsidy in the coinbase transaction. Bitcoin’s halving mechanism gradually reduces the rate of new coin creation.']]},
+{t:'Sending Payments in Bitcoin',S:[
+['d','Sending a Bitcoin payment is the process of transferring bitcoin from a sender’s wallet to a receiver’s wallet using a digitally signed transaction.'],
+['o','Steps involved',['The receiver generates or provides a Bitcoin address.','The sender opens their wallet.','The sender enters the receiver’s address.','The sender specifies the amount of bitcoin.','The wallet selects suitable UTXOs.','The wallet creates transaction outputs.','The sender signs the transaction.','The transaction is broadcast to the network.','Nodes verify the transaction.','Miners include it in a block.']],
+['p','Example','Ravi has 0.5 BTC and wants to send 0.1 BTC to Priya. His wallet creates a transaction containing:'],
+['u','',['0.1 BTC for Priya.','Remaining bitcoin as change for Ravi.','A transaction fee.']],
+['p','','The transaction is then broadcast to the network.'],
+['u','Important precautions',['Verify the receiver’s address.','Check the amount before sending.','Ensure sufficient funds for the fee.','Protect the private key.','Wait for appropriate confirmations.']],
+['c','Bitcoin payments are completed through wallet-based transaction creation, digital signing, network verification, and blockchain confirmation.']]},
+{t:'Double Spending Using Blockchain',S:[
+['d','Double spending is the attempt to spend the same digital currency more than once.'],
+['p','','Unlike physical cash, digital information can be copied. Therefore, a digital currency system must prevent the same funds from being used in multiple transactions.'],
+['p','Example','Suppose Ravi has 1 BTC. He creates two transactions:'],
+['u','',['Transaction A: Sends 1 BTC to Priya.','Transaction B: Sends the same 1 BTC to Arjun.']],
+['p','','Both transactions attempt to spend the same UTXO. The Bitcoin network must prevent both transactions from being accepted in the same valid transaction history.'],
+['o','How blockchain prevents double spending',['Transactions are broadcast to the network.','Nodes check whether the inputs are unspent.','A miner includes one valid transaction in a block.','The accepted transaction spends the UTXO.','The same UTXO cannot be spent again in the accepted chain.','Conflicting transactions are rejected or remain unconfirmed.']],
+['g','ds'],
+['p','Role of consensus','Consensus helps the network agree on the accepted transaction history. If a transaction is confirmed in the blockchain, the corresponding UTXO is considered spent in that history.'],
+['u','Importance',['Prevents repeated spending of the same funds.','Maintains transaction consistency.','Protects the value of digital currency.','Builds trust in peer-to-peer payments.']],
+['c','Bitcoin prevents double spending by tracking unspent transaction outputs, verifying inputs, and using blockchain consensus to establish an accepted transaction history.'],
+['q','7–8 mark question: Explain the double-spending problem and how Bitcoin blockchain prevents it.']]},
+{t:'Bitcoin Anonymity',S:[
+['d','Bitcoin anonymity refers to the ability of users to make transactions without directly displaying their real names in the blockchain. However, Bitcoin is generally <b>pseudonymous rather than fully anonymous</b>.'],
+['p','What is pseudonymity?','Users are represented by Bitcoin addresses instead of their real names. An address acts like a public identifier for receiving or controlling bitcoin.'],
+['u','How Bitcoin provides pseudonymity',['Transactions use Bitcoin addresses.','Public records do not directly contain users’ real names.','Users can generate different addresses.','Transactions can be made without revealing identity directly to the network.']],
+['p','Why is Bitcoin not completely anonymous?','Bitcoin transactions are publicly recorded. The blockchain contains information such as:'],
+['u','',['Transaction inputs.','Transaction outputs.','Amounts transferred.','Transaction history.','Addresses involved.']],
+['p','','If an address is linked to a real person, its transaction history may become traceable.'],
+['x','A person receives bitcoin at address A.<br>Later, the person uses address A to purchase a product from a business that requires identity verification.<br>The business may associate address A with that person’s identity.<br>Other transactions connected to the address may then be analyzed.'],
+['u','Advantages',['Does not directly display real names on the blockchain.','Supports digital payments without revealing identity in every transaction.','Provides some privacy compared with systems that publicly display account names.']],
+['u','Limitations',['Transactions are publicly visible.','Address reuse can reduce privacy.','Blockchain analysis may identify transaction patterns.','Exchanges may collect identity information.']],
+['c','Bitcoin provides pseudonymity through addresses, but its public transaction history means it should not be considered completely anonymous.']]}
+]});</script>
+<script>U[3].T.push(
+{t:'Ether and Ethereum',S:[
+['d','Ethereum is a decentralized blockchain platform that supports smart contracts and decentralized applications. It was introduced by Vitalik Buterin and launched in 2015.'],
+['p','','Ethereum extends blockchain beyond digital currency by allowing developers to create programs that execute on the blockchain.'],
+['p','Ether (ETH)','Ether is the native cryptocurrency of the Ethereum network. It is used for:'],
+['u','',['Paying transaction fees.','Paying computation costs.','Staking in Ethereum’s Proof of Stake system.','Transferring digital value.']],
+['t','Difference between Ethereum and Ether',[['Ethereum','Ether'],['Blockchain platform','Native cryptocurrency'],['Supports smart contracts','Used to pay fees and transfer value'],['Provides infrastructure for applications','Used within the Ethereum network'],['Example: Ethereum network','Example: ETH']]],
+['p','Smart contracts','A <b>smart contract</b> is a program stored and executed on a blockchain according to predefined rules. Example: A smart contract may automatically release payment when a delivery condition is satisfied.'],
+['o','Ethereum working',['A user submits a transaction.','The transaction is broadcast to Ethereum nodes.','Validators verify the transaction.','The transaction may execute a smart contract.','The network reaches consensus.','The resulting state is recorded on the blockchain.']],
+['c','Ethereum is a programmable blockchain platform, while Ether is its native cryptocurrency used for payments, fees, and staking.']]},
+{t:'Ethereum Properties',S:[
+['d','Ethereum properties are the characteristics that make Ethereum a programmable blockchain platform for digital transactions, smart contracts, and decentralized applications.'],
+['k','Important properties',[['1. Decentralization','Ethereum operates through a distributed network of nodes and validators.'],['2. Smart contract support','Ethereum allows programs to execute on the blockchain.'],['3. Programmability','Developers can create decentralized applications using programming languages such as Solidity.'],['4. Ether as native currency','ETH is used to pay transaction fees and participate in staking.'],['5. Proof of Stake','Ethereum uses Proof of Stake consensus to validate and finalize blocks.'],['6. Transparency','Transactions and smart contract interactions are recorded on the blockchain.'],['7. Gas mechanism','Ethereum uses gas to measure the computational resources required for transactions and smart contract execution.']]],
+['p','What is gas?','Gas represents the computational effort required to execute operations on Ethereum. Users pay transaction fees in ETH. The gas mechanism helps prevent unlimited computation and compensates network participants for processing transactions.'],
+['u','Applications',['Decentralized finance (DeFi).','Digital tokens.','NFTs.','Decentralized applications.','Smart-contract-based agreements.']],
+['c','Ethereum provides a decentralized and programmable blockchain environment with smart contracts, Proof of Stake consensus, and Ether-based transaction fees.']]},
+{t:'Alternative Coins (Altcoins)',S:[
+['d','Alternative coins, commonly called altcoins, are cryptocurrencies other than Bitcoin.'],
+['p','','They were developed to provide different features, improve Bitcoin’s limitations, or support additional applications.'],
+['u','Why were alternative coins developed?',['To improve transaction speed.','To reduce transaction costs.','To provide additional privacy.','To support smart contracts.','To introduce different consensus mechanisms.','To support specialized applications.']],
+['k','Types of alternative coins',[['1. Payment-focused coins','Designed mainly for digital payments. Example: Litecoin.'],['2. Privacy-focused coins','Designed to improve transaction privacy. Example: Zcash.'],['3. Smart-contract platforms','Support programmable blockchain applications. Example: Ethereum.'],['4. Specialized cryptocurrencies','Designed for particular applications or technical purposes. Example: Namecoin and Primecoin.']]],
+['u','Advantages',['Provides alternatives to Bitcoin.','Supports different use cases.','Encourages blockchain innovation.','May improve speed, privacy, or functionality.']],
+['u','Limitations',['Prices may be highly volatile.','Some projects may lack sufficient adoption.','Security varies between projects.','Some coins may have limited liquidity.','Many projects may fail or become inactive.']],
+['c','Alternative coins extend blockchain technology by introducing different features, consensus methods, and applications beyond Bitcoin’s original payment-focused design.']]},
+{t:'Limitations of Bitcoin',S:[
+['p','','Bitcoin has several limitations that affect its use as a payment system and general-purpose blockchain platform.'],
+['k','Limitations',[['1. Scalability','Bitcoin processes a limited number of transactions per second compared with many centralized payment systems. This can lead to congestion.'],['2. Transaction confirmation time','Transactions may take time to receive confirmations, especially during periods of high demand.'],['3. Transaction fees','Fees can increase when many users compete for limited block space.'],['4. Energy consumption','Proof of Work mining consumes significant electrical energy.'],['5. Price volatility','Bitcoin’s market price can change rapidly, making it difficult to use as a stable unit of value.'],['6. Privacy limitations','Transactions are publicly recorded and can sometimes be traced through blockchain analysis.'],['7. Irreversible transactions','Incorrect transactions are generally difficult to reverse after confirmation.'],['8. Limited smart-contract functionality','Bitcoin supports scripting, but it is not designed as a general-purpose smart-contract platform in the same way as Ethereum.']]],
+['c','Bitcoin provides decentralized and secure digital payments, but scalability, fees, energy consumption, volatility, and privacy remain important limitations.']]},
+{t:'Namecoin',S:[
+['d','Namecoin is an alternative cryptocurrency and blockchain project designed to support decentralized domain-name registration and other naming-related information. It was developed using technology based on Bitcoin.'],
+['p','Purpose','Namecoin aims to provide a decentralized naming system that does not depend entirely on a central authority.'],
+['o','Working',['A user registers a name on the Namecoin blockchain.','The registration is recorded as a blockchain transaction.','The network verifies the transaction.','The name becomes associated with the registered information.','The blockchain maintains the record.']],
+['u','Features',['Based on Bitcoin-related technology.','Supports decentralized name registration.','Uses blockchain records.','Provides resistance to centralized control of names.']],
+['x','A user may register a decentralized domain name through Namecoin rather than relying entirely on a traditional centralized domain-name system.'],
+['u','Advantages',['Decentralized name registration.','Reduces dependence on central naming authorities.','Provides a public record of registrations.']],
+['u','Limitations',['Limited mainstream adoption.','Requires compatible tools and infrastructure.','Users must understand how to access decentralized names.']],
+['c','Namecoin applies blockchain technology to decentralized naming and domain registration rather than focusing only on digital payments.']]},
+{t:'Litecoin',S:[
+['d','Litecoin is an alternative cryptocurrency designed to provide a peer-to-peer digital payment system with faster block generation than Bitcoin. It was created by Charlie Lee and launched in 2011.'],
+['u','Main features',['Based on Bitcoin-related technology.','Uses Proof of Work.','Uses the Scrypt hashing algorithm.','Has a maximum supply of 84 million LTC.','Targets a block generation time of approximately 2.5 minutes.']],
+['o','Working',['A user creates a Litecoin transaction.','The transaction is digitally signed.','It is broadcast to the network.','Nodes verify the transaction.','Miners perform Proof of Work.','A valid block is added to the blockchain.']],
+['u','Advantages',['Faster block generation than Bitcoin.','Designed for digital payments.','Similar transaction model to Bitcoin.','Supports decentralized transfers.']],
+['u','Limitations',['Price volatility.','Competition from other cryptocurrencies.','Transaction fees and confirmation times can vary.','Adoption is not universal.']],
+['t','Bitcoin vs Litecoin',[['Bitcoin','Litecoin'],['Maximum supply: 21 million BTC','Maximum supply: 84 million LTC'],['Block time: approximately 10 minutes','Block time: approximately 2.5 minutes'],['SHA-256 mining algorithm','Scrypt mining algorithm'],['Digital currency','Alternative digital currency']]],
+['c','Litecoin is a Bitcoin-inspired cryptocurrency designed to provide a faster block-generation schedule and an alternative peer-to-peer payment system.']]},
+{t:'Primecoin',S:[
+['d','Primecoin is an alternative cryptocurrency that uses Proof of Work based on finding special sequences of prime numbers. It was introduced in 2013 by Sunny King.'],
+['p','Purpose','Primecoin attempts to make its computational work useful for mathematical research rather than relying only on arbitrary hash calculations.'],
+['o','Working',['Miners search for special prime-number chains.','The chains must satisfy the network’s mathematical requirements.','A miner finds a valid solution.','The solution is submitted to the network.','The network verifies the result.','A valid block is accepted.']],
+['p','Important concept: Prime numbers','A prime number is a number greater than 1 that has only two factors: 1 and itself. Examples: 2, 3, 5, 7, 11. Primecoin’s mining process searches for special sequences of prime numbers called prime chains.'],
+['u','Advantages',['Uses mathematical computation in its mining process.','Introduces an alternative Proof of Work approach.','Supports experimentation with useful computational work.']],
+['u','Limitations',['Mining still requires computational resources.','Mathematical solutions may not have immediate practical applications.','Limited adoption compared with major cryptocurrencies.']],
+['c','Primecoin is an alternative cryptocurrency that uses prime-number chain searches as its Proof of Work mechanism.']]},
+{t:'Zcash',S:[
+['d','Zcash is a privacy-focused cryptocurrency designed to provide users with the option of protecting transaction information using cryptographic techniques. It was launched in 2016.'],
+['p','Purpose','Bitcoin transactions are publicly visible on the blockchain. Zcash was developed to provide stronger transaction privacy.'],
+['u','Main features',['Supports privacy-focused transactions.','Uses advanced cryptographic techniques.','Provides transparent and shielded transaction options.','Uses zero-knowledge proofs in its privacy system.']],
+['p','What is a zero-knowledge proof?','A <b>zero-knowledge proof</b> is a cryptographic method that allows someone to prove that a statement is true without revealing the underlying information. In Zcash, this technology can help verify a transaction without publicly revealing certain transaction details.'],
+['o','Working',['A user creates a transaction.','The transaction uses the selected privacy option.','Cryptographic proofs are generated when required.','The network verifies the transaction.','The transaction is recorded according to the network’s rules.']],
+['u','Advantages',['Provides stronger transaction privacy options.','Supports confidential transaction information.','Uses advanced cryptographic techniques.']],
+['u','Limitations',['Privacy features can be technically complex.','Some transactions may remain transparent.','Regulatory concerns may affect adoption.','Privacy does not automatically guarantee complete anonymity in every situation.']],
+['c','Zcash focuses on transaction privacy and uses zero-knowledge cryptographic techniques to support confidential transfers.']]},
+{t:'Important 7–8 Mark Questions',S:[['o','',['Define Bitcoin and explain its working.','Explain Bitcoin transactions using the UTXO model.','Explain Bitcoin payments and their working.','Explain the important properties of Bitcoin.','Explain the Bitcoin transaction life cycle.','Explain how new bitcoins are created.','Explain the double-spending problem and its prevention.','Explain Bitcoin anonymity and pseudonymity.','Explain Ether, Ethereum, and their properties.','Define alternative coins and explain their importance.','Explain the limitations of Bitcoin.','Explain Namecoin, Litecoin, Primecoin, and Zcash.']]]}
+);</script>
+<script>D.eth=()=>'<div class="ly"><div>User Interface<small>Web or mobile application</small></div><div>Wallet / Web3 Library<small>Connects the user to Ethereum</small></div><div>Smart Contract<small>Program containing business rules</small></div><div>Ethereum Virtual Machine (EVM)<small>Executes smart contract code</small></div><div>Ethereum Blockchain<small>Stores transactions and state changes</small></div></div>';
+U.push({n:'Unit 5 · Ethereum and Smart Contracts',s:'Ethereum architecture, Solidity programming basics, smart contracts, deploying smart contracts, integration with UI. This unit is more practical than the previous ones: the main idea is understanding how blockchain can execute programs, not just record cryptocurrency transactions.',T:[
+{t:'Ethereum Architecture',S:[
+['d','Ethereum is a decentralized blockchain platform that allows users to create and execute smart contracts and decentralized applications (DApps).'],
+['p','','Unlike Bitcoin, which primarily focuses on digital currency, Ethereum provides a programmable environment for running applications.'],
+['p','Main components of Ethereum architecture',''],
+['g','eth'],
+['k','Important components',[['1. Ethereum Virtual Machine (EVM)','The EVM is the execution environment that runs smart contract bytecode. It ensures that participating nodes execute smart contract operations according to the same rules.'],['2. Smart contracts','Smart contracts are programs stored on Ethereum that execute when users or other contracts interact with them.'],['3. Ether (ETH)','ETH is the native cryptocurrency used to pay transaction fees and participate in staking.'],['4. Gas','Gas measures the computational work required to execute transactions and smart contracts.'],['5. Nodes','Nodes maintain blockchain data, verify transactions, and participate in network operations.'],['6. Wallets','Wallets help users manage accounts, sign transactions, and interact with Ethereum applications.']]],
+['o','Working of Ethereum',['A user interacts with a decentralized application.','The application connects to Ethereum through a wallet or Web3 library.','The user signs a transaction.','The transaction is broadcast to the network.','Validators verify and include the transaction in a block.','The EVM executes the smart contract.','The blockchain records the resulting state changes.']],
+['c','Ethereum architecture combines wallets, smart contracts, the EVM, gas, and distributed nodes to provide a decentralized platform for executing applications.'],
+['q','7–8 mark question: Explain Ethereum architecture with a neat diagram.']]},
+{t:'Solidity Programming Basics',S:[
+['d','Solidity is a high-level programming language used to develop smart contracts for Ethereum and other EVM-compatible blockchains. It is designed to write programs that execute according to predefined blockchain rules.'],
+['u','Why is Solidity used?',['To create smart contracts.','To implement business rules on blockchain.','To manage digital assets.','To develop decentralized applications.','To automate transactions.']],
+['p','Basic structure of a Solidity program',''],
+['m','// SPDX-License-Identifier: MIT\npragma solidity ^0.8.20;\n\ncontract SimpleStorage {\n    uint256 public number;\n\n    function setNumber(uint256 _number) public {\n        number = _number;\n    }\n}'],
+['p','Explanation','<b>1. SPDX license identifier</b>'],
+['m','// SPDX-License-Identifier: MIT'],
+['p','','Specifies the license used for the source code.'],
+['p','','<b>2. Compiler version</b>'],
+['m','pragma solidity ^0.8.20;'],
+['p','','Specifies the compatible Solidity compiler version range.'],
+['p','','<b>3. Contract declaration</b>'],
+['m','contract SimpleStorage {'],
+['p','','Defines a smart contract named <code>SimpleStorage</code>.'],
+['p','','<b>4. State variable</b>'],
+['m','uint256 public number;'],
+['p','','Stores an unsigned integer on the blockchain. The <code>public</code> keyword allows Solidity to generate a getter function automatically.'],
+['p','','<b>5. Function</b>'],
+['m','function setNumber(uint256 _number) public {\n    number = _number;\n}'],
+['p','','Allows a user to update the stored number through a transaction.'],
+['t','Important Solidity concepts',[['Concept','Meaning'],['uint256','Unsigned integer'],['address','Stores an Ethereum address'],['bool','Stores true or false'],['string','Stores text'],['mapping','Stores key-value relationships'],['function','Defines an operation'],['public','Allows external access'],['private','Restricts direct access to the contract']]],
+['p','Example','A simple voting contract may store the number of votes received by each candidate.'],
+['m','mapping(string => uint256) public votes;'],
+['p','','Here, candidate names act as keys and vote counts act as values.'],
+['c','Solidity provides the programming constructs required to create smart contracts that manage data, execute rules, and interact with blockchain users.'],
+['q','7-mark question: Explain Solidity programming basics with a simple smart contract.']]},
+{t:'Smart Contracts',S:[
+['d','A smart contract is a program stored on a blockchain that automatically executes predefined rules when the required conditions are satisfied.'],
+['p','','It is similar to a digital agreement whose rules are implemented in code.'],
+['p','Why are smart contracts used?','Traditional agreements may require intermediaries to verify conditions and perform actions. Smart contracts can automate these operations.'],
+['u','Main characteristics',['Executes predefined rules.','Stored and executed on a blockchain.','Can manage digital assets.','Provides transparent execution.','Can be accessed by users and other contracts.','Requires transaction fees for many operations.']],
+['f','Working of a smart contract',['Contract is Written','Contract is Compiled and Deployed','User Calls a Contract Function','EVM Executes the Code','Blockchain Records State Changes']],
+['p','Example: Online payment','Suppose a smart contract is used for an online purchase. The contract may contain the following rule:'],
+['p','','“If the buyer sends the required payment, release the payment to the seller.”'],
+['p','','The contract checks the payment condition and executes the predefined action.'],
+['u','Advantages',['Automates business processes.','Reduces dependence on intermediaries.','Provides transparent execution.','Reduces manual errors.','Supports decentralized applications.']],
+['u','Limitations',['Programming errors may cause financial loss.','Deployment and execution require gas.','Contract changes may be difficult after deployment.','Smart contracts cannot automatically access all external real-world information without an oracle.']],
+['c','Smart contracts automate agreements through blockchain-based programs. They improve transparency and automation but require careful programming and security testing.']]},
+{t:'Deploying Smart Contracts',S:[
+['d','Smart contract deployment is the process of placing a compiled smart contract on a blockchain so that users can interact with it. After deployment, the contract receives a blockchain address.'],
+['o','Steps involved',['Write the smart contract using Solidity.','Compile the contract using a Solidity compiler.','Check the contract for errors.','Test the contract.','Connect a wallet to the blockchain network.','Prepare a deployment transaction.','Pay the required gas fee.','Submit the deployment transaction.','Wait for blockchain confirmation.','Obtain the deployed contract address.']],
+['f','Deployment process',['Solidity Source Code','Solidity Compiler','Bytecode and ABI','Deployment Transaction','Contract Address on Blockchain']],
+['k','Important terms',[['Bytecode','Machine-readable code executed by the EVM.'],['ABI (Application Binary Interface)','Describes how an application can interact with the contract’s functions and data.'],['Contract address','The address used to identify and interact with a deployed contract.']]],
+['x','A developer creates a voting contract.<br>After compilation and deployment, the contract receives an Ethereum address.<br>Users can call its voting functions through a web application.'],
+['u','Advantages',['Makes the contract available to blockchain users.','Provides a permanent deployment record.','Allows decentralized applications to interact with the contract.','Supports automated business logic.']],
+['c','Smart contract deployment converts Solidity code into executable blockchain code and publishes it through a transaction, making the contract available for interaction.']]},
+{t:'Integration of Smart Contracts with UI',S:[
+['d','Smart contract UI integration is the process of connecting a web or mobile user interface to a deployed smart contract so users can interact with blockchain functions.'],
+['p','','A user should not need to manually write blockchain transactions. The application provides buttons, forms, and displays that communicate with the contract.'],
+['k','Main components',[['Frontend','React, HTML, CSS, or another UI framework.'],['Wallet','MetaMask or another Ethereum wallet.'],['Web3 library','Ethers.js or Web3.js.'],['Smart contract','Deployed Solidity contract.'],['Blockchain','Ethereum or an EVM-compatible network.']]],
+['f','Working',['User Clicks Button in UI','Frontend Calls Web3 Library','Wallet Requests User Approval','Transaction Sent to Blockchain','Smart Contract Executes','UI Displays Result']],
+['o','Steps of integration',['Develop the frontend application.','Deploy the smart contract.','Obtain the contract address.','Obtain the contract ABI.','Connect the user’s wallet.','Create a contract instance using a Web3 library.','Call the required contract functions.','Display the transaction result in the UI.']],
+['p','Example: Voting application','A voting application may contain:'],
+['u','',['Candidate list.','Vote button.','Wallet connection button.','Transaction status.','Vote count.']],
+['p','','When the user clicks Vote, the frontend calls the smart contract’s voting function. The wallet requests approval, the transaction is sent, and the blockchain records the vote.'],
+['u','Advantages',['Makes blockchain applications user-friendly.','Allows users to interact with contracts through familiar interfaces.','Supports real-time transaction status display.','Connects decentralized backend logic with frontend applications.']],
+['u','Limitations',['Users need a compatible wallet.','Transactions may require gas fees.','Network delays affect the UI.','Incorrect contract addresses or ABIs can cause errors.','Frontend applications must handle rejected transactions and failed execution.']],
+['c','Smart contract UI integration connects blockchain functionality with a user-friendly application using wallets, Web3 libraries, contract addresses, and ABIs.'],
+['q','7–8 mark question: Explain the integration of smart contracts with a user interface using a diagram.']]},
+{t:'Important 7–8 Mark Questions',S:[['o','',['Explain Ethereum architecture with a diagram.','Explain Solidity programming basics with an example.','Define smart contracts and explain their working.','Explain the advantages and limitations of smart contracts.','Explain the process of deploying smart contracts.','Explain bytecode and ABI in smart contract deployment.','Explain the integration of smart contracts with a user interface.','Explain the role of wallets and Web3 libraries in blockchain applications.']]]}
+]});</script>
+<script>U.push({n:'Unit 6 · Blockchain Applications',s:'Blockchain outside of currencies, Internet of Things, Government, Health, Finance, Media, Secure Voting and Digital Identity, Real Estate, Education',T:[
+{t:'Blockchain Outside of Currencies',S:[
+['d','Blockchain outside of currencies refers to the use of blockchain technology for applications other than cryptocurrency transactions.'],
+['p','','Blockchain can store and verify records, track assets, manage identities, and automate business processes.'],
+['p','Why is blockchain used outside currencies?','Traditional systems often depend on centralized databases. Blockchain can provide:'],
+['u','',['Shared records between organizations.','Tamper-evident data storage.','Transparent transaction history.','Decentralized verification.','Automated processes using smart contracts.']],
+['t','Applications',[['Application','Use of blockchain'],['Supply chain','Tracks products from manufacturer to customer'],['Healthcare','Maintains secure medical record references'],['Government','Records public transactions'],['Finance','Supports digital payments and asset transfers'],['Voting','Records and verifies votes'],['Real estate','Tracks property ownership records'],['Education','Verifies certificates']]],
+['x','A company wants to track a product from manufacturing to delivery.<br>Each participant records the product’s movement on a shared blockchain.<br>The company can verify where the product came from and whether its recorded history has been changed.'],
+['u','Advantages',['Improves record transparency.','Reduces dependence on a single database owner.','Supports traceability.','Helps detect unauthorized changes.','Enables automated business processes.']],
+['u','Limitations',['Implementation can be expensive.','Incorrect data entered initially may remain incorrect.','Privacy must be carefully managed.','Blockchain may not be necessary for every application.']],
+['c','Blockchain has applications beyond cryptocurrency, especially where multiple organizations need shared, verifiable, and tamper-evident records.']]},
+{t:'Blockchain in Internet of Things (IoT)',S:[
+['d','Blockchain in IoT combines blockchain technology with connected devices to securely record and share information generated by those devices.'],
+['p','','IoT devices include sensors, smart appliances, vehicles, and industrial machines.'],
+['p','Why is blockchain used in IoT?','IoT networks contain many devices that exchange information. Blockchain can help provide:'],
+['u','',['Secure device records.','Data integrity.','Device identity management.','Traceability of device activities.','Decentralized coordination.']],
+['o','Working',['IoT devices collect data.','Devices send data to a gateway or application.','Relevant data or its hash is recorded on blockchain.','Blockchain participants verify the record.','Smart contracts may trigger actions.','Authorized users access the recorded information.']],
+['f','Diagram',['IoT Sensors and Devices','Gateway / Application','Blockchain Records Data or Hash','Smart Contract Executes Rules']],
+['x','In a smart warehouse, temperature sensors monitor stored food.<br>If the temperature exceeds a permitted limit, the sensor sends the information to the system.<br>A smart contract may record the event and notify the warehouse manager.'],
+['u','Advantages',['Improves data traceability.','Helps detect tampering.','Supports decentralized device coordination.','Enables automated responses.']],
+['u','Limitations',['IoT devices have limited processing power.','Blockchain transactions may be too slow for real-time control.','Storing large sensor data directly on blockchain is expensive.','Device security remains necessary.']],
+['c','Blockchain can improve trust and traceability in IoT systems by recording device activities and supporting automated actions through smart contracts.']]},
+{t:'Blockchain in Government',S:[
+['d','Blockchain in government refers to the use of blockchain technology to maintain public records, improve transparency, and support secure digital services.'],
+['p','Why is blockchain useful in government?','Government departments maintain important records such as property ownership, certificates, and public transactions. Blockchain can help multiple departments verify shared records.'],
+['u','Applications',['Land and property records.','Digital certificates.','Public procurement.','Government document verification.','Public fund tracking.','Digital identity systems.']],
+['o','Working',['A government department creates a digital record.','The record or its cryptographic hash is stored on blockchain.','Authorized departments verify the record.','Updates are recorded as new transactions.','Citizens or officials access records according to permissions.']],
+['x','A land ownership record is registered on a blockchain.<br>When the property is transferred, the new transaction is recorded.<br>Authorized users can verify the ownership history.'],
+['u','Advantages',['Improves transparency.','Reduces record manipulation.','Supports faster verification.','Helps reduce duplicate records.','Improves coordination between departments.']],
+['u','Limitations',['Requires legal and administrative support.','Personal information must be protected.','Incorrect records still need correction procedures.','Implementation requires infrastructure and training.']],
+['c','Blockchain can support transparent and reliable government record systems, particularly where multiple departments need to verify shared information.']]},
+{t:'Blockchain in Healthcare',S:[
+['d','Blockchain in healthcare is the use of blockchain technology to securely manage and verify healthcare-related records and transactions.'],
+['p','Why is blockchain useful in healthcare?','Healthcare information is often stored across hospitals, laboratories, pharmacies, and insurance companies. Blockchain can help these organizations verify records while controlling access.'],
+['u','Applications',['Medical record management.','Medical data sharing.','Drug supply chain tracking.','Patient identity verification.','Insurance claim processing.','Clinical research record management.']],
+['o','Working',['A healthcare organization creates a medical record.','The record is stored securely in an appropriate database.','A reference or hash may be recorded on blockchain.','Authorized users request access.','Permissions are checked.','The record’s integrity can be verified.']],
+['x','A patient visits two hospitals.<br>The first hospital stores the medical record securely and records its reference on blockchain.<br>The second hospital can verify the record and access it when the patient grants appropriate permission.'],
+['u','Advantages',['Improves record integrity.','Supports secure information sharing.','Reduces duplicate records.','Helps verify medical data.','Improves healthcare coordination.']],
+['u','Limitations',['Medical data is highly sensitive.','Blockchain does not automatically guarantee confidentiality.','Large medical files are unsuitable for direct blockchain storage.','Access control and legal compliance are essential.']],
+['c','Blockchain can improve healthcare record verification and sharing, but sensitive medical data should be stored and accessed through secure systems with proper privacy controls.']]},
+{t:'Blockchain in Finance',S:[
+['d','Blockchain in finance refers to the use of distributed ledger technology to record, verify, and transfer financial assets and transactions.'],
+['u','Applications',['Digital payments.','Cross-border transfers.','Digital asset trading.','Smart-contract-based financial services.','Trade finance.','Settlement of financial transactions.']],
+['o','Working',['A user initiates a financial transaction.','The transaction is digitally signed.','It is broadcast to the blockchain network.','Network participants verify it.','Consensus is reached.','The transaction is recorded.','The recipient can verify the transfer.']],
+['x','A company in India sends a digital asset payment to a business in another country.<br>Blockchain can provide a shared transaction record that both parties can verify.'],
+['u','Advantages',['Supports global transfers.','Improves transaction traceability.','Reduces certain intermediaries.','Provides shared transaction records.','Enables programmable financial services.']],
+['u','Limitations',['Cryptocurrency prices may fluctuate.','Regulatory requirements vary.','Transactions may require fees.','Blockchain systems may face scalability challenges.']],
+['c','Blockchain can improve financial transaction processing, asset tracking, and settlement by providing shared and verifiable transaction records.']]}
+]});</script>
+<script>U[5].T.push(
+{t:'Blockchain in Media',S:[
+['d','Blockchain in media refers to the use of blockchain technology to manage digital content ownership, distribution, licensing, and royalty records.'],
+['p','Why is blockchain useful in media?','Digital content can be copied and distributed easily. Creators may face difficulties tracking ownership and receiving payments. Blockchain can help record content-related rights and transactions.'],
+['u','Applications',['Digital content ownership.','Copyright and licensing records.','Royalty distribution.','Digital collectibles.','Content distribution tracking.']],
+['o','Working',['A creator publishes digital content.','Ownership or licensing information is recorded.','Content is distributed through digital platforms.','Usage or sales transactions are recorded.','Smart contracts may distribute royalties according to predefined rules.']],
+['x','A musician releases a digital song.<br>A smart contract may distribute a portion of each sale to the musician and other contributors according to the agreed payment rules.'],
+['u','Advantages',['Improves ownership traceability.','Supports automated royalty distribution.','Provides transparent transaction records.','Helps creators manage digital assets.']],
+['u','Limitations',['Blockchain cannot automatically prevent all copying.','Copyright laws still apply.','Incorrect ownership information may be recorded.','Adoption depends on content platforms and users.']],
+['c','Blockchain can support media ownership, licensing, and royalty management by maintaining transparent records and automating certain payment processes.']]},
+{t:'Blockchain in Secure Voting and Digital Identity',S:[
+['p','A. Blockchain in Secure Voting',''],
+['d','Blockchain-based voting is a voting system that uses blockchain to record and verify votes in a tamper-evident manner.'],
+['p','Why is blockchain used in voting?','Traditional voting systems may face problems such as:'],
+['u','',['Vote manipulation.','Lack of transparency.','Duplicate voting.','Difficulty verifying election records.']],
+['p','','Blockchain can help maintain a shared and verifiable record of votes.'],
+['o','Working',['Eligible voters are registered.','Voter identity is verified.','The voter casts a vote through a voting application.','The vote is recorded using a secure mechanism.','The blockchain network verifies the record.','Votes are counted according to the election rules.','Results can be independently verified.']],
+['x','A university conducts an online student election.<br>Each eligible student receives voting access.<br>The system records votes and allows authorized participants to verify that the recorded results match the election rules.'],
+['u','Advantages',['Improves vote record integrity.','Provides transparent verification.','Helps prevent duplicate voting.','Reduces certain forms of record manipulation.']],
+['u','Limitations',['Voter privacy must be protected.','Blockchain cannot guarantee that a voter’s device is secure.','Identity verification is still required.','Election security requires more than blockchain alone.']],
+['c','Blockchain can improve the integrity and transparency of voting records, but secure voting also requires strong identity verification, privacy protection, and reliable election procedures.'],
+['p','B. Blockchain in Digital Identity',''],
+['d','Blockchain-based digital identity is a system that uses blockchain to support the verification and management of digital identity information.'],
+['p','Why is blockchain used?','People often need to prove their identity when accessing services. Blockchain can help verify identity credentials without requiring every organization to maintain a separate identity database.'],
+['o','Working',['An authorized organization issues a digital credential.','The credential is provided to the individual.','A reference or verification information may be recorded on blockchain.','The individual presents the credential to a service provider.','The provider verifies its authenticity.','Access is granted if the credential is valid.']],
+['x','A university issues a digital degree certificate to a student.<br>The certificate can be verified by an employer using blockchain-based verification information.<br>The employer can check whether the certificate is genuine without contacting the university for every verification.'],
+['u','Advantages',['Reduces identity fraud.','Supports credential verification.','Improves portability of identity information.','Reduces repeated verification work.']],
+['u','Limitations',['Personal information must remain private.','Lost identity credentials require recovery procedures.','Blockchain does not automatically prove that the original identity information was correct.']],
+['c','Blockchain-based digital identity can improve identity and credential verification while reducing dependence on centralized verification processes.']]},
+{t:'Blockchain in Real Estate',S:[
+['d','Blockchain in real estate refers to the use of blockchain technology to record, verify, and manage property-related transactions and ownership information.'],
+['p','Why is blockchain used in real estate?','Property transactions involve several parties, including buyers, sellers, banks, lawyers, and government departments. Blockchain can help maintain a shared record of property transactions.'],
+['u','Applications',['Property ownership records.','Property transfer history.','Digital property agreements.','Rental agreements.','Property tokenization.','Real estate transaction management.']],
+['o','Working',['Property ownership information is verified.','The property record is created.','Relevant ownership information is recorded on blockchain.','A buyer and seller agree to a transfer.','Required conditions are verified.','The transfer is recorded through a transaction.','Authorized participants verify the updated ownership record.']],
+['x','A person purchases a property.<br>The ownership transfer is recorded on a blockchain-based system.<br>Authorized users can verify the transaction history and ownership information.'],
+['u','Advantages',['Improves ownership traceability.','Reduces record manipulation.','Supports faster verification.','Improves transparency.','Can automate certain property transactions.']],
+['u','Limitations',['Legal recognition is necessary.','Incorrect property information can still be entered.','Property disputes require legal procedures.','Integration with existing land-record systems may be difficult.']],
+['c','Blockchain can improve property record management and transaction transparency, but legal verification and reliable ownership information remain essential.']]},
+{t:'Blockchain in Education',S:[
+['d','Blockchain in education refers to the use of blockchain technology to record, verify, and manage educational credentials and academic information.'],
+['p','Why is blockchain used in education?','Educational institutions issue certificates, degrees, and other academic records. These documents may be forged or difficult to verify. Blockchain can help provide reliable verification of academic credentials.'],
+['u','Applications',['Digital degree certificates.','Academic record verification.','Student identity management.','Credential sharing.','Certificate authentication.','Tracking educational achievements.']],
+['o','Working',['An educational institution issues a certificate.','The certificate is digitally signed.','A hash or reference is recorded on blockchain.','The student receives the digital certificate.','An employer or another institution requests verification.','The blockchain record is checked.','The certificate’s authenticity is confirmed.']],
+['x','A student applies for a job.<br>The employer receives the student’s digital degree certificate.<br>The employer verifies the certificate using the blockchain record and confirms that it was issued by the authorized university.'],
+['u','Advantages',['Reduces certificate forgery.','Enables faster verification.','Improves academic record integrity.','Supports portable digital credentials.','Reduces administrative work.']],
+['u','Limitations',['Institutions must participate in the system.','Personal information must be protected.','Incorrect records require correction procedures.','Blockchain cannot independently verify whether the original academic information was accurate.']],
+['c','Blockchain can improve the authenticity and verification of educational certificates while reducing the time required for academic record checking.']]},
+{t:'Important 7–8 Mark Questions',S:[['o','',['Explain blockchain applications outside cryptocurrency.','Explain the applications of blockchain in IoT.','Explain the role of blockchain in government.','Explain blockchain applications in healthcare.','Explain the use of blockchain in finance.','Explain blockchain applications in media.','Explain blockchain in secure voting and digital identity.','Explain blockchain applications in real estate.','Explain the use of blockchain in education.']],['p','Syllabus note','The syllabus lists these application areas but does not specify individual case studies or particular blockchain platforms for each one. The examples above are simple illustrative examples to help you write complete university answers.']]}
+);</script>
+<!--END-->
+<script>show(0)</script></body></html>
