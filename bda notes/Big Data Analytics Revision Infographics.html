@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Big Data Analytics Revision Infographics</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--t:#f1f1f1;--cy:#2dd4f0;--ye:#ffd93d;--pu:#c084fc;--gr:#4ade80;--pk:#ff6b8b;--c:var(--cy);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:60px}
+body{margin:0;background:#0b0b0d;background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:22px 22px;color:var(--t);font:16px/1.35 'Patrick Hand','Segoe Print','Comic Sans MS',system-ui,sans-serif}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;background:#0b0b0dee;border-bottom:1px solid #333}
+.tabs button{font:inherit;cursor:pointer;background:none;color:var(--t);border:2px solid var(--pu);border-radius:10px;padding:2px 12px}.tabs button.on{background:var(--pu);color:#000}
+main{max-width:1250px;margin:0 auto;padding:14px}
+.hd{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(28px,5vw,48px);letter-spacing:1px;line-height:1.05}h1 em{color:var(--cy);font-style:normal}
+.tag{display:inline-block;border:2px solid var(--ye);color:var(--ye);border-radius:8px;padding:2px 10px;margin-bottom:6px}
+.ex{border:2px solid var(--t);border-radius:10px;padding:6px 12px;font-size:14px}.ex b{display:block;font-size:17px}
+.big{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:12px 0}
+.big>b{background:var(--pu);color:#000;border-radius:6px;padding:4px 10px;align-self:center;transform:rotate(-2deg)}
+.big span{border:2px solid var(--c);border-radius:12px;padding:5px 12px;text-align:center}
+.big span:not(:last-child):after{content:"→";margin-left:12px;color:var(--t)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+.b{border:2px solid var(--c);border-radius:14px;padding:10px 12px;background:#0f0f13}
+.b h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px}
+.n{flex:none;width:28px;height:28px;border:2px solid var(--c);color:var(--c);border-radius:50%;display:grid;place-items:center;font-size:16px}
+.df{margin:4px 0}.df b{border:1.5px solid var(--ye);color:var(--ye);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:400}
+.hl{display:inline-block;background:var(--c);color:#000;border-radius:5px;padding:0 8px;margin:7px 0 3px}
+ul{list-style:none;margin:0;padding:0}li{padding-left:20px;position:relative;margin:2px 0}li:before{content:"✓";position:absolute;left:2px;color:var(--c)}
+.fm{border:2px solid var(--ye);color:var(--ye);border-radius:8px;text-align:center;padding:3px 8px;margin:6px 0}
+.eg{margin:6px 0 2px}.eg b{background:var(--gr);color:#000;border-radius:4px;padding:0 6px;margin-right:6px;font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0}th,td{border:1px solid var(--c);padding:2px 6px;text-align:left}th{color:var(--c);font-weight:400}
+pre{margin:6px 0;padding:6px 8px;border:1px dashed var(--c);border-radius:8px;font:13px/1.35 ui-monospace,Menlo,monospace;overflow-x:auto;color:var(--gr)}
+.fl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}.fl span{border:1.5px solid var(--c);border-radius:8px;padding:0 7px;font-size:14px}.fl span:not(:last-child):after{content:" →";color:var(--t)}
+.bt{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.bt div{border:2px dashed var(--c);border-radius:14px;padding:10px 14px}.bt b{background:var(--pu);color:#000;border-radius:6px;padding:0 8px;margin-right:6px;font-weight:400}.bt .k{border:2px solid var(--cy);color:var(--cy)}
+</style></head><body>
+<div class="tabs" id="tabs"></div><main id="m"></main>
+<script>
+const $=s=>document.querySelector(s),CL=['--cy','--ye','--pu','--gr','--pk'];
+const F=a=>'<div class="fl">'+a.map(x=>`<span>${x}</span>`).join('')+'</div>';
+const R={d:s=>`<p class="df"><b>Definition</b>${s[1]}</p>`,h:s=>`<span class="hl">${s[1]}</span>`,u:s=>'<ul>'+s[1].map(i=>`<li>${i}</li>`).join('')+'</ul>',
+fm:s=>`<div class="fm">${s[1]}</div>`,eg:s=>`<p class="eg"><b>Eg</b>${s[1]}</p>`,f:s=>F(s[1]),pre:s=>`<pre>${s[1]}</pre>`,
+t:s=>'<table><tr>'+s[1][0].map(h=>`<th>${h}</th>`).join('')+'</tr>'+s[1].slice(1).map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>'};
+const U=[];
+function show(u){const x=U[u],w=x.h.split(' ');
+$('#tabs').innerHTML=U.map((y,i)=>`<button class="${i==u?'on':''}" onclick="show(${i})">${y.k}</button>`).join('');
+$('#m').innerHTML=`<div class="hd"><div><span class="tag">Big Data Analytics · ${x.k}</span><h1>${w[0]} <em>${w.slice(1).join(' ')}</em></h1></div><div class="ex"><b>Revision Sheet</b>Key concepts · Tables · Examples · Mark ready</div></div>
+<div class="big"><b>Big Picture (Flow)</b>${x.f.map((a,i)=>`<span style="--c:var(${CL[i%5]})">${a}</span>`).join('')}</div>
+<div class="grid">${x.B.map((b,i)=>`<section class="b" style="--c:var(${CL[i%5]})"><h3><span class="n">${i+1}</span>${b.t}</h3>${b.S.map(s=>R[s[0]](s)).join('')}</section>`).join('')}</div>
+<div class="bt"><div><b>Memory Trick</b>${x.m}</div><div class="k"><b>Key Takeaway</b>${x.y}</div></div>`;scrollTo(0,0)}
+</script>
+<script>
+const P=(k,h,f,m,y,A)=>U.push({k,h,f:f.split(';'),m,y,B:A.map(([t,b])=>({t,S:b.trim().split('\n').map(l=>{l=l.trim();const c=l[0],s=l.slice(1).trim();return c=='='?['d',s]:c=='#'?['h',s]:c=='*'?['u',s.split(';').map(x=>x.trim())]:c=='~'?['eg',s]:c=='>'?['f',s.split(';')]:c=='!'?['fm',s]:['t',s.split(';').map(r=>r.split('|'))]})}))});
+P('Unit 1','INTRODUCTION TO BIG DATA','Data generated;Collected;Stored on many computers;Processed in parallel;Patterns found;Decisions','Marketing/ads/web = behavior→personalization · Fraud/risk/credit = patterns→prediction→prevention · Hadoop = storage→processing→parallel→scale · Cloud/mobile BI = access→flexibility→faster decisions','7 marks: short definition + 3–4 side headings + simple example. Many application topics share one answer structure.',[
+['Big Data and Why',`=Very large, complex datasets traditional systems cannot efficiently store, manage, analyze
+#Why needed
+*Huge data generation (web, phones, sensors, social media);Better decisions (facts);Customer understanding;Prediction (sales, demand, trends);Efficiency (less waste)
+#How it works
+*Stored across many computers;Processed in parallel
+~Amazon: searches + purchases → recommendations`],
+['Trends and Convergence',`=Different technologies and trends coming together to make Big Data possible
+#Trends
+*Internet and social media;Mobile devices;IoT;Cloud computing;Cheap storage + powerful processors
+#Importance
+*Collect, store, analyze fast;Find patterns;Better decisions
+~Smart city: traffic sensors + mobile + cloud + analytics`],
+['Unstructured Data',`=Data with no fixed table format or predefined structure
+#Types and sources
+*Text: emails, documents, reviews;Images/videos: photos, CCTV;Audio: recordings, calls;Sources: social media, websites, multimedia
+#Challenges and uses
+*Hard for relational databases;Needs Hadoop, NoSQL, text analytics;Customer opinions, behavior, interests;Image/video analytics
+~Analyze product reviews for common complaints`],
+['Industry Examples',`#Applications
+*Healthcare: patient records, disease analysis;Banking: fraud, credit risk;Retail: behavior, recommendations;Transportation: traffic, route optimization;Manufacturing: predict machine failure (sensors);Telecom: network usage, service improvement
+#Conclusion
+*Efficiency, lower cost, better services`],
+['Web Analytics',`=Collect and analyze website data to understand user behavior
+#Points
+*Tracks page views, clicks, visits, time on page;Popular pages, traffic sources;Where users leave;Millions of interactions;Better design and user experience
+~Users leave at checkout → simplify payment`],
+['Marketing',`=Analyze customer and market data to improve marketing decisions
+#Points
+*Interests and preferences;Customer segments by behavior;Personalized offers, recommendations;Campaign success;Predict demand and trends
+~Shopping app recommends from past purchases`],
+['Fraud',`=Identify suspicious activity by analyzing large transaction and customer data
+#Points
+*Large number of transactions;Unusual patterns, abnormal behavior;Historical fraud data;Real-time detection;Prevent losses, protect customers
+~Bank flags unusual foreign transaction`],
+['Risk',`=Identify possible problems and estimate their impact
+#Points
+*Financial, operational, market data;Previous risk patterns;Estimate future problems;Real-time changing risk;Preventive action
+~Insurance uses accident data to estimate risk`],
+['Credit Risk Management',`=Possibility a borrower fails to repay a loan
+#Points
+*Income, credit history, repayment records;Financial behavior;Probability of default;Credit scoring;Loan approval and interest rates
+~Bank checks repayment history`],
+['Algorithmic Trading',`=Programs with predefined rules automatically buy or sell financial assets
+#Points
+*Prices, volumes, market data;Historical trends;Rule-based decisions;Real-time response;Faster than manual trading
+~Auto-buy when price hits a value`],
+['Healthcare',`=Analyze large medical datasets to improve patient care and hospital operations
+#Points
+*Patient records, lab results, device data;Disease patterns;Diagnosis, treatment planning;Predict demand, outbreaks;Beds, doctors, resources
+~Admission data plans bed count`],
+['Medicine',`=Analyze medical and research data for drug discovery and treatment
+#Points
+*Clinical trial, biological data;Drug candidates;Patient response to medicines;Effectiveness, side effects;Personalized treatment
+~Trial results show which patients respond better`],
+['Advertising',`=Use customer data to show relevant ads to suitable audiences
+#Points
+*Searches, clicks, browsing;Customer interests;Behavior groups;Targeted, personalized ads;Views, clicks, conversions
+~Laptop search → laptop ads elsewhere`],
+['Big Data Technologies',`=Tools to store, process, analyze large complex datasets
++Technology|Purpose;Hadoop|Distributed storage, processing;HDFS|Stores data across computers;MapReduce|Parallel processing;Hive|SQL-like queries;NoSQL|Flexible, non-tabular data;Spark|Fast distributed processing;Cloud|Scalable storage, computing
+#Importance
+*Large datasets;Speed;Scalability;Analysis
+~Store in HDFS, analyze with Spark`],
+['Introduction to Hadoop',`=Open-source framework to store and process large datasets on a cluster
+#Components
+*HDFS: storage;MapReduce: Map and Reduce processing;YARN: resources, scheduling
+#Features
+*Distributed storage;Parallel processing;Fault tolerance (replicas);Scalability;Cost-effective (commodity hardware)
+~Millions of records divided among computers`],
+['Open Source Technologies',`=Software whose source code is available under an open-source license
+#Advantages
+*Transparency;Modification;Cost saving;Community support;Innovation
+#Examples
+*Hadoop;Spark;Hive;Cassandra
+!Collaboration, accessible to more organizations`],
+['Cloud and Big Data',`=Storage, computing power, software services over the internet
+#How cloud supports
+*Storage (no local infra);Computing power;Scalability;Cost efficiency (pay for use);Flexibility (any location);Backup and recovery
+~Customer data in cloud storage, analyzed with cloud computing`],
+['Mobile Business Intelligence',`=Access business reports, dashboards, analytics on mobile devices
+#Points
+*Access anywhere;Reports, charts, dashboards on smartphones;Managers monitor sales, performance;Updated info, quick decisions;Better manager-employee communication;Flexible, faster decisions
+~Sales manager checks daily revenue on mobile`],
+['Crowdsourcing Analytics',`=Collect info/ideas from a large group (usually online), then analyze for insights
+#Points
+*Surveys, reviews, social media;Opinions from many people;Big Data tools analyze crowd data;Common opinions, trends, preferences;Improve products and services;Community-based decisions
+~Thousands of reviews → common complaints`],
+['Inter and Intra Firewall Analytics',`=Analyze firewall logs and network traffic to identify security activities
+#Types
+*Intra-firewall: inside internal network;Inter-firewall: between networks
+#Points
+*Firewalls monitor traffic, control access;Logs record connections;Big Data tools analyze log volumes;Suspicious traffic, abnormal behavior;Detect threats, attacks;Better monitoring and security
+~Repeated unauthorized login attempts`],
+['Common Answer: Applications',`>Collect from sources;Store and process;Find patterns, trends, unusual behavior;Predict events/problems;Faster, better decisions
+!Use this for topics 4–13, then add specific points`]]);
+P('Unit 2','INTRODUCTION TO NOSQL','Data models;Relationships;Distribution;Replication;Data reliability;Cassandra','Data models (aggregates, KV, document, graph, schema-less) · Relationships (embed, reference, nodes/edges) · Distribution (sharding, replication) · Replication (master-slave, peer) · Reliability (consistency, version stamps) · Cassandra (keyspace, primary key).','Diagrams: key-value/document, graph, sharding, master-slave, peer replication, Cassandra architecture. 7 marks: definition + diagram + 3–4 headings + example.',[
+['Introduction to NoSQL',`=Not Only SQL: non-relational databases for flexible, large-scale, distributed data
+#Why needed
+*Relational = tables, rows, columns;Big Data = structured + semi + unstructured;Flexible, changing structures
+#Features
+*Flexible schema;Scalability;High availability;Key-value, document, column-family, graph
+~MongoDB: customers with different fields`],
+['Aggregates',`=Collection of related data treated as one unit to store, retrieve, update
+#Understanding
+*Related info grouped;Retrieved/updated as one unit;Fewer record combinations
+#Aggregate models
+*Key-value: unique key;Document: fields + nested data;Column-family: rows + column groups
+#Importance
+*Stored and accessed together; easier distribution
+~Order = customer + products + shipping`],
+['Key-Value Data Model',`=Database storing unique key + value pairs
+#Working
+*Unique key per item;Key to retrieve/insert/update/delete;Value: text, number, complex structure
+#Advantages and uses
+*Simple, fast;Easy to distribute;Caching, sessions, preferences;Poor for complex relationship queries
+~user101 → {name, city}`],
+['Document Data Model',`=Data stored as documents (JSON, BSON)
+#Features
+*Fields and values;Nested objects, arrays;Different fields per document;Related info together
+#Advantages
+*Flexible schema;Complex hierarchical data;Fewer joins;Changing structures
+~Product: name, price, specs, reviews`],
+['Relationships in NoSQL',`=Connections between data items (customers and orders)
++Type|Meaning;One-to-one|1 record ↔ 1;One-to-many|1 ↔ many;Many-to-many|many ↔ many
+#Handling
+*Embedding: store inside same document;Referencing: store ID, fetch later;Choice: access and update frequency
+~Order embeds products or stores product IDs`],
+['Graph Databases',`=Data as nodes, relationships as edges
+#Components
+*Nodes: people, products, places;Edges: relationships;Properties: info on both
+#Advantages and uses
+*Connected data;Relationship queries;Find paths;Social networks, recommendations, fraud
+~People = nodes, friendships = edges`],
+['Schema-less Databases',`=No fixed structure required before storing data
+#Features
+*Different fields per record;Add fields freely;Semi-structured, changing data;Apps evolve without schema change
+#Advantages and limits
+*Flexibility;Diverse data;No strict tables;Validation/consistency left to application
+~One customer has phone, another extra address`],
+['Materialized Views',`=Stored result of a query, read without recomputing
+#Working
+*Query on original data;Result stored as view;Fast reads;Refresh when data changes
+#Advantages and limits
+*Faster, less recalculation;Frequent summaries;Extra storage, maintenance
+~Stored daily sales total`],
+['Distribution Models',`=How data is stored and managed across many computers
+#Why needed
+*One server cannot handle huge data;Capacity and processing;Availability, scalability
+#Approaches
+*Sharding: split into parts;Replication: copies on servers;Combined
+~Split across servers, each keeps copies`],
+['Sharding',`=Dividing a large database into shards across servers
+#Working
+*Shard key divides data;Each shard = portion;Servers handle different shards;Requests routed to right server
+#Advantages and challenges
+*Scalability;Parallel performance;Spread storage;Poor shard key = uneven data
+~Customer ID ranges on different servers`],
+['Master-Slave Replication',`=One master, other servers are slaves/replicas
+#Working
+*Master takes writes;Changes copied to replicas;Slaves serve reads;Replicas hold copies
+#Advantages and limits
+*Better read performance;Backup, recovery;Availability;Master fails → writes stop until new master
+~Orders to master, product reads from replicas`],
+['Peer Replication',`=Many nodes act as peers and accept writes
+#Working
+*Each peer has a copy;Writes on any peer;Changes shared;Conflicts when same data updated on different nodes
+#Advantages and limits
+*High availability;Distributed writes;No single master;Complex conflict resolution, consistency
+~Two branches update different nodes, then sync`],
+['Consistency',`=Operations follow database rules; users get data per consistency guarantees
+#In distributed databases
+*Data on many servers;Updates shared among copies;Speed and reliability of seeing updates;Strong: latest update;Eventual: temporary differences, later consistent
+#Importance
+*Prevent wrong or conflicting info; reliable operations
+~Address change eventually on all replicas`],
+['Replica Consistency',`=How closely copies of the same data stay synchronized
+#Points
+*Replicas updated at different times;Network delays → temporary differences;Strong: reads latest committed;Eventual: fixed later;Mechanisms keep copies reliable
+~Old profile shown briefly on another server`],
+['Version Stamps',`=Identifiers showing which version of data is newer
+#Purpose and working
+*Attached to data item;Changes on update;Compare newer vs older;Detect conflicting updates;Synchronization, conflict resolution
+~Version 5 → 6`],
+['Introduction to Cassandra',`=Open-source distributed NoSQL database for large data, high availability
+#Features
+*Distributed;High availability;Scalability (add nodes);Peer-to-peer, no master;Replication;Partition keys;CQL
+~Messaging app stores messages on many servers`],
+['Table Creation in Cassandra',`=Define a table with columns and primary key
+#Concepts
+*Keyspace: like a database, holds tables;Table: rows, columns;Columns: fields;Primary key: unique row + distribution;Partition key: which partition;Clustering columns: order inside partition
+!Choose primary key carefully
+~Student: ID as primary key`],
+['Loading Data in Cassandra',`=Insert records using CQL or loading tools
+#Points
+*INSERT into tables;Record identified by primary key;Partition key decides location;Distributed across nodes;Load from apps, files, import tools;Replication keeps copies
+~Customer records via CQL`],
+['Reading Data in Cassandra',`=Retrieve stored records with queries
+#Points
+*SELECT statement;Use primary or partition key;Partition key locates data fast;Clustering columns order results;Designed for primary-key queries;Queries not matching the model are inefficient
+~Messages by conversation ID`]]);
+</script>
+<script>
+P('Unit 3','DATA FORMATS AND HADOOP','Data formats;HDFS stores;MapReduce processes;Hadoop I/O moves and protects','Formats = how represented → HDFS = how stored → MapReduce = how processed → I/O = how read, written, compressed, transferred.','Core ideas: distributed storage, parallel processing, replication, fault tolerance, scalability. Learn the diagrams first.',[
+['Data Formats',`=How data is organized, represented, stored so applications can read it
+#Types
+*Structured: rows, columns;Semi-structured: tags/keys (JSON, XML);Unstructured: images, video, audio
+#Common formats
+*Text: simple, more storage;CSV: comma-separated;JSON: key-value, nested;Avro: row-oriented, schema;Parquet: column-oriented, analytics
+#Importance
+*Storage efficiency;Speed;Compatibility
+~Parquet for price and quantity columns`],
+['Analyzing Data with Hadoop',`=Store large data in HDFS, process with MapReduce
+>Collect;Store in HDFS;Split into tasks;Map in parallel;Reduce combines;Output to HDFS
+#Advantages
+*Large datasets;Parallel;Fault tolerant;Scalable
+~Total sales per product`],
+['Introduction to Hadoop',`=Open-source framework for large data on a cluster
+#Components
+*HDFS;MapReduce;YARN
+#Features
+*Distributed storage;Parallel processing;Fault tolerance;Scalability;Cost-effective
+~Billions of website records`],
+['HDFS Architecture',`=Hadoop distributed file system storing large files across a cluster
+#Components
+*NameNode: metadata (names, directories, block locations);DataNodes: actual blocks;Blocks: files split;Client: NameNode for locations, DataNodes to read/write
+#Advantages
+*Files larger than one computer;Parallel access;Replication fault tolerance;Large-scale processing`],
+['Fault Tolerance with Replication',`=System keeps working when components fail
+#How HDFS does it
+*Files → blocks;Replicas of each block;On different DataNodes;Heartbeats to NameNode;Failure detected;Replicas serve reads;Missing replicas recreated
+~Block A has 3 replicas; one node fails, 2 remain
+!Replication protects data and improves reliability`],
+['High Availability',`=Minimum downtime even if a critical component fails
+#HDFS HA
+*Active NameNode: normal operations;Standby NameNode: updated metadata;Shared edit information;Active fails → Standby takes over;Automatic or manual failover
+#Importance
+*No NameNode single point of failure; less interruption`],
+['Data Locality',`=Move computation to where data is stored, not data across network
+#How it works
+*Blocks on different DataNodes;Scheduler runs task on machine with data;Else nearby machine;Less network transfer
++Type|Where;Node-local|Same machine;Rack-local|Same rack;Off-rack|Different rack
+#Advantages
+*Less traffic;Better performance;Better resource use`],
+['MapReduce Architecture',`=Distributed programming model for parallel processing in Hadoop
+>InputFormat (splits);Mapper (key-value pairs);Shuffle and Sort (group by key);Reducer (final results);OutputFormat (write)
+#Advantages
+*Parallel;Work distributed;Task re-execution on failure;Scalable`],
+['MapReduce Process Flow',`=Sequence of steps from input to final output
+>Input (HDFS);Splitting;Mapping;Combining (optional, local);Partitioning (keys → reducers);Shuffle and Sort;Reducing;Output (HDFS)
+#Word Count
+*Input: cat dog cat;Map: (cat,1)(dog,1)(cat,1);Shuffle: cat→[1,1], dog→[1];Reduce: cat 2, dog 1`],
+['Java Interface in Hadoop',`=Java APIs to write MapReduce programs
+#Classes
+*Mapper: map operation;Reducer: reduce operation;Driver: configure, submit job;Job: job and configuration;InputFormat/OutputFormat
+#Working
+*Write Mapper and Reducer;Driver sets paths;Hadoop runs on cluster;API hides distributed details
+~Java Word Count`],
+['Data Flow in MapReduce',`=How data moves from input to final output
+>Read from HDFS;Mapper per split;Intermediate data;Shuffle to Reducer;Sort by key;Reducers output;Write to HDFS
+!Maps run near data; shuffle crosses network when needed`],
+['Hadoop I/O',`=Input/output mechanisms to read, write, transfer, process data
+#Features
+*Data access (HDFS);Serialization;Compression;Data integrity;Input/output formats
+#Importance
+*Efficient transfer;Less storage;Reliable processing
+~Read compressed input, write output to HDFS`],
+['Data Integrity',`=Data stays accurate and unchanged in storage, transfer, processing
+#How Hadoop maintains it
+*Checksums calculated;Verified on read;Mismatch = corruption;Replica used if block corrupted;Damaged replicas recreated
+#Importance
+*Protects from corruption;Reliable storage;Accurate results`],
+['Compression',`=Reduce data size by encoding with fewer bits
+#Why
+*Less storage;Less network transfer;Better I/O;Efficient large-data processing
+#Types
+*Lossless: exact recovery (Gzip, Snappy);Lossy: info removed (images, audio, video)
+!Costs CPU time
+~Compressed log files`],
+['Serialization',`=Convert object/data structure to a format for storage or transmission
+#Working
+*Object → bytes;Stored or sent over network;Receiver deserializes
+#In Hadoop
+*Transfers data between stages;Writable mechanism;IntWritable, LongWritable, Text;Less transfer overhead
+~(cat,1) serialized for the Reducer`]]);
+P('Unit 4','INTRODUCTION TO HIVE','HiveQL submitted;Driver and Compiler plan;Metastore gives metadata;Engine executes;Hadoop data read;Results returned','Hive basics (intro, architecture) · HiveQL (types, DDL, DML, joins, windows) · Optimization (query opt, partition, bucket, index) · Performance (join strategies).','Diagrams: Hive architecture, query flow, partitioning vs bucketing, Map/Broadcast join. 7 marks: definition, working, advantages, one example.',[
+['Introduction to Hive',`=Data warehouse on Hadoop to query large data using HiveQL (SQL-like)
+#Why needed
+*Writing MapReduce for every query is hard;SQL-like commands suit SQL users;Data analysis and batch processing
+#Features
+*HiveQL;Schema on read;Large-scale processing;Data warehouse (summaries, reports);Scalability
+~Total sales from millions of HDFS records`],
+['Hive Architecture',`=How a query is received, processed, executed on Hadoop data
+#Components
+*User Interface: CLI, applications;Driver: manages execution;Compiler: parse, plan;Metastore: tables, columns, partitions;Execution Engine;Hadoop Storage (HDFS)
+#Working flow
+>Submit HiveQL;Driver + Compiler plan;Metastore metadata;Engine runs plan;Read data, return results`],
+['Data Types and File Formats',`=Data types = kind of column values; file formats = how data is stored
+#Data types
+*Numeric: TINYINT, INT, BIGINT, FLOAT, DOUBLE;STRING;BOOLEAN;DATE, TIMESTAMP;Complex: ARRAY, MAP, STRUCT
+#File formats
+*TextFile: readable;SequenceFile: binary key-value;ORC: column, efficient;Parquet: column, analytics
+#Importance
+*Storage efficiency, query performance, organization`],
+['HiveQL DDL',`=Create, modify, delete structures (databases, tables)
+#Commands
+*CREATE;ALTER;DROP;TRUNCATE (records gone, structure kept);DESCRIBE
+!CREATE TABLE Students (id INT, name STRING, department STRING);
+~Table with three columns`],
+['HiveQL DML',`=Insert, retrieve, modify data in tables
+#Operations
+*LOAD DATA (file → table);INSERT;SELECT;UPDATE (where supported);DELETE (where supported)
+!SELECT department, COUNT(*) FROM Students GROUP BY department;
+~Students per department`],
+['Logical Joins',`=Combine data from tables using a related column
++Join|Returns;INNER|Matching from both;LEFT OUTER|All left + matching right;RIGHT OUTER|All right + matching left;FULL OUTER|Matching + non-matching both;CROSS|All row combinations
+~Students + Marks on student ID`],
+['Window Functions',`=Calculate across related rows while keeping each row
+#Functions
+*ROW_NUMBER(): unique sequence;RANK(): gaps after ties;DENSE_RANK(): no gaps;SUM() OVER();AVG() OVER()
+#Uses
+*Rank employees by salary;Top students;Running totals;Compare within groups
+~RANK() salary within department`],
+['Query Optimization',`=Faster execution with fewer resources
+#Techniques
+*Partition pruning: only needed partitions;Column pruning: only needed columns;Predicate pushdown: filters early;Join optimization;File format (ORC, Parquet);Cost-based optimization (statistics)
+#Importance
+*Less scanning, network transfer, time
+~Query one month → read only that month`],
+['Table Partitioning',`=Divide a large table by column values (year, month, department)
+#Working
+*Partition column chosen;Separate partitions per value;Own directory each;Read only required partitions
+#Advantages
+*Less data scanned;Faster queries;Easier organization;Manage by time/category
+!sales/ year=2024 · year=2025 · year=2026
+~2026 query reads year=2026 only`],
+['Bucketing',`=Divide data into fixed number of bucket files using a hash on a column
+#Working
+*Bucket column chosen;Hash function applied;Hash decides bucket;Same value → same bucket
+#Advantages
+*Manageable files;Better joins, sampling;Even distribution;Fixed bucket count
+~Customer ID into 8 buckets`],
+['Partitioning vs Bucketing',`+Partitioning|Bucketing;By column values|By hash function;Separate directories|Bucket files;Count depends on distinct values|Count specified;Filtering by date/category|Organizing, some joins
+!Partitioning reduces scanning; bucketing organizes into fixed files`],
+['Indexing in Hive',`=Extra information to locate records efficiently
+#Purpose
+*Find data without scanning all;Improve suitable queries;Location of indexed values;Less data accessed
+#Limitations
+*Extra storage;Creation, maintenance overhead;Depends on Hive version
+~Index on customer ID`],
+['Join Strategies',`=Methods to combine tables efficiently
++Strategy|Idea;Common (Shuffle)|Redistribute both tables by join key;Map (Broadcast)|Small table in memory, no full shuffle;Bucket Map|Compatible bucketed keys, bucket by bucket;Sort-Merge Bucket|Sorted + bucketed
+#Importance
+*Less data movement;Faster joins;Chosen by size and organization
+~Large sales + small product table → Map Join`]]);
+P('Unit 5','APACHE SPARK','SparkSession / Context;RDDs and DataFrames;Lazy transformations;Catalyst / DAG plan;Action triggers;Distributed execution','Basics (intro, advantages, lazy, in-memory) · Architecture (DAG, Context, Session) · RDD (RDD, narrow/wide, actions) · Structured (DataFrame, conversion, Catalyst) · Data ops (transformations, dates, nulls).','Learn the flow: plan → optimize → execute when an action is called. Diagrams: architecture, DAG, narrow vs wide, RDD partitions, Catalyst.',[
+['Introduction to Apache Spark',`=Open-source distributed engine to process large datasets across computers
+#Why needed
+*MapReduce writes intermediate results to disk;Repeated disk work is slow;In-memory, efficient execution;Python, Java, Scala, SQL
+#Features
+*Fast (memory);Distributed;Lazy evaluation;Batch, SQL, streaming, ML;Fault tolerance (lineage)
+~Total sales and customer trends`],
+['Advantages over MapReduce',`#Advantages
+*Faster: intermediate data in memory;In-memory for iterative work;DAG optimization;Easy APIs (RDD, DataFrame, SQL);Batch, interactive, streaming;Lineage recomputes lost partitions
+#Distinction
+*Does not fully replace Hadoop;Uses HDFS storage, YARN resources;Primarily a processing engine
+~Analyze a dataset repeatedly in memory`],
+['Lazy Evaluation',`=Transformations are recorded and run only when an action is called
+#Working
+*map(), filter(), select() build a logical plan;Sequence remembered;No processing yet;count()/collect() start execution;Whole sequence optimized
+#Advantages
+*No needless computation;Optimization;Less repetition;Efficiency
+~filter does nothing until count()`],
+['In-Memory Processing',`=Keep data/intermediate results in RAM, not repeated disk I/O
+#Working
+*Read from HDFS;Intermediate results in memory;Later operations reuse cache;Spill to disk if memory short
+#Advantages
+*Less disk I/O;Repeated computations;Iterative, interactive;Caching avoids recompute
+~Cached dataset for many queries`],
+['Directed Acyclic Graph (DAG)',`=Operations as nodes, dependencies as directed edges, no cycles
+#How Spark uses it
+*Transformations = dependent operations;Shows data flow;DAG scheduler divides into stages;Stages split at shuffles;Tasks in a stage run in parallel
+#Advantages
+*Optimization;Dependencies;Parallelism;Lineage recovery
+~Read → filter → group by department → sum salary`],
+['Spark Context',`=Entry point for core RDD functionality; connects app to Spark cluster
+#Responsibilities
+*Connect to execution environment;Cluster manager resources;Create RDDs;Submit jobs;Core functionality
+~RDD from HDFS text file`],
+['Spark Session',`=Main entry point for DataFrames, SQL, modern APIs
+#Features
+*Create/manage DataFrames;Run SQL;Configuration;Read/write sources;Access SparkContext
+!One interface for SQL and DataFrames
+~Read CSV, run SQL for total sales`],
+['RDD',`=Immutable distributed collection processed in parallel
+#Characteristics
+*Resilient: recompute via lineage;Distributed: partitions;Dataset: records;Immutable;Parallel on partitions
+#Advantages
+*Distributed processing;Fault tolerance;Low-level control;Custom processing
+~Millions of numbers in partitions → sum`],
+['Narrow and Wide Transformations',`=Transformations create a new RDD/DataFrame from existing data
++Narrow|Wide;One/few input partitions|Many input partitions;No shuffle|Shuffle;Faster|Expensive;map, filter, flatMap|groupByKey, reduceByKey, repartition
+~Filter marks = narrow; group by department = wide`],
+['Actions',`=Trigger execution; return result or write to storage
+#Common actions
+*count(): number of records;collect(): all to driver;first();take(n);reduce();saveAsTextFile()
+#Importance
+*Triggers lazy plan;Real results;Save or return data
+!Transformations define; actions execute
+~count() after filtering marks > 80`],
+['DataFrames',`=Distributed data in named columns, like a relational table
+#Features
+*Rows and named columns;Defined data types;SQL-like operations;Distributed;Spark optimizer
+#Advantages
+*Easy;Structured analysis;Optimized execution;SQL and sources
+~ID, name, marks → marks above 80`],
+['RDD to DataFrame Conversion',`=Turn an RDD into a DataFrame with named columns and schema
+#Why
+*RDD: low-level, no columns;DataFrame: structured;SQL, optimization;Easier structured analysis
+#Process
+>Get RDD;Define structure;Column names + types (or infer);Convert;Run SQL/DataFrame ops
+~Student RDD → id, name, marks`],
+['Catalyst Optimizer',`=Spark SQL query optimization framework
+#Stages
+*Analysis: resolve columns, tables, types;Logical optimization;Physical planning;Select efficient plan;Execution
+#Techniques
+*Predicate pushdown;Column pruning;Constant folding;Join optimization
+~Needs only name and marks → fewer columns, early filter`],
+['DataFrame Transformations',`=Create a new DataFrame from an existing one, lazily
+#Common
+*select(): columns;filter()/where(): rows;withColumn(): create/modify;groupBy(): aggregate;join();orderBy()
+#Characteristics
+*Lazy;New DataFrame returned;Original unchanged;Optimized before running
+~Filter year, group product, total sales`],
+['Dates and Timestamps',`=Date and timestamp types and functions for time data
+#Types
+*DATE: 2026-12-01;TIMESTAMP: 2026-12-01 10:30:00
+#Operations
+*String → date/timestamp;Extract year, month, day;Date difference;Add/subtract days, months;Filter by date range
+#Importance
+*Time-based analysis;Daily, monthly, yearly reports;Events, trends, logs
+~Monthly revenue`],
+['Working with Null Values',`=Missing, unknown or unavailable data
+#Problems
+*Affects calculations;Comparisons not TRUE/FALSE;Odd aggregations;Lower accuracy
+#Handling
+*Filter: isNull(), isNotNull();Replace: fillna(), na.fill();Remove: dropna();Conditional: coalesce();Check before calculating
+!Good null handling = better data quality
+~Missing prices replaced or excluded`]]);
+</script>
+<script>show(0)</script></body></html>

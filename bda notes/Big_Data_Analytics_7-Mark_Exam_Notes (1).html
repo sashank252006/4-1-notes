@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Big Data Analytics · 7-Mark Exam Notes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1117;--p:#181b25;--p2:#20243a;--t:#dfe3f1;--m:#9aa1b8;--a:#7c9cff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.25;margin:0}
+header,main{max-width:860px;margin:auto;padding:0 16px}
+header{padding-top:22px}h1{font-size:1.8rem}header p{color:var(--m);margin:6px 0 0;font-size:.93rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:860px;margin:auto}
+nav button{flex:none;background:var(--p);color:var(--m);border:1px solid #2b3050;border-radius:10px;padding:8px 14px;font:600 14px Figtree,sans-serif;cursor:pointer}
+nav button.on{color:#0f1117;background:var(--c);border-color:var(--c)}
+.u{display:none}.u.on{display:block}
+.uh{background:var(--p2);border-radius:12px;padding:16px;margin:8px 0 12px;border-top:4px solid var(--a)}
+.uh h2{color:var(--a);font-size:1.3rem}.uh p{margin:8px 0 0;color:var(--m);font-size:.88rem}
+.uh a{color:var(--t);border-bottom:1px dotted var(--a);cursor:pointer;white-space:nowrap}
+.pt{background:var(--p2);border-left:5px solid var(--a);border-radius:8px;padding:9px 14px;margin:24px 0 6px;font:700 1.05rem 'Bricolage Grotesque',sans-serif;color:var(--a)}
+.tp{background:var(--p);border:1px solid #2b3050;border-left:4px solid var(--a);border-radius:12px;padding:14px 15px;margin:14px 0;scroll-margin-top:70px}
+.tp h3{color:#fff;font-size:1.12rem}
+h4{display:inline-block;margin:14px 0 6px;font:700 .72rem Figtree,sans-serif;letter-spacing:.07em;text-transform:uppercase;background:var(--a);color:#0f1117;border-radius:6px;padding:3px 10px}
+p{margin:6px 0}ul,ol{margin:6px 0;padding-left:22px}li{margin:3px 0}
+b{color:#fff}
+mark{background:rgba(255,209,102,.2);color:#ffe3a0;border-radius:4px;padding:0 3px}
+.df,.ex,.cn,.nt{border-radius:10px;padding:10px 13px;margin:8px 0;font-size:.95rem}
+.df{background:#2a2312;border:1px solid #6b5a1f}
+.ex{background:#142a22;border:1px solid #2f7a5c}
+.cn{background:#12292b;border:1px solid #2f7a7a}
+.nt{background:#241c33;border:1px solid #6a4fa8}
+.bx{font:700 .7rem Figtree,sans-serif;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px;color:#fff;opacity:.75}
+code{background:#262b45;color:#fff;padding:1px 6px;border-radius:5px;font-size:.88em;word-break:break-word}
+pre{background:#12151f;border:1px solid #2b3050;border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.85rem;margin:8px 0;color:#e8eaf2}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.88rem}
+th{background:var(--p2);color:var(--a);text-align:left;padding:6px 8px;border:1px solid #2b3050}
+td{padding:6px 8px;border:1px solid #2b3050;vertical-align:top}
+.sx{overflow-x:auto}
+.dg svg{width:100%;height:auto;background:var(--bg);border-radius:8px;margin-top:8px}
+.dg svg text{fill:var(--t);font:600 12px Figtree,sans-serif}
+.fl{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0}
+.fl div{flex:1 1 140px;background:var(--p2);border:1px solid var(--a);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.fl div b{display:block;color:var(--a)}
+.fl i{align-self:center;color:var(--a);font-style:normal;font-weight:700}
+
+.pt{scroll-margin-top:70px}
+header,nav{max-width:1180px}
+.grid{max-width:1180px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px}
+.grid main{max-width:none;margin:0;padding:0;min-width:0}
+#rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);align-self:start;max-height:calc(100vh - 80px);overflow-y:auto;padding:8px 4px 20px 0;font-size:.84rem;scrollbar-width:thin}
+#rail h5{margin:6px 0 8px;font:700 .72rem Figtree,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--a)}
+#rail a{display:block;padding:5px 10px;border-left:2px solid #2b3050;color:var(--m);cursor:pointer;line-height:1.35}
+#rail a:hover{color:var(--t)}
+#rail a.on{color:#fff;border-left-color:var(--a);background:var(--p);font-weight:600}
+#rail .rp{margin:12px 0 4px;font:700 .68rem Figtree,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--a);opacity:.85}
+@media(min-width:900px){.lk{display:none}}
+@media(max-width:899px){.grid{grid-template-columns:minmax(0,1fr)}#rail{display:none}}
+</style>
+<script>var D={};</script></head><body>
+<header><h1>Big Data Analytics · 7-Mark Exam Notes</h1><p>Built from your notes: definition, grouped side headings, example and diagrams for every topic. Units 1 to 5 are here. <mark>Yellow words</mark> are keywords; colored tags are headings.</p></header>
+<nav id="nav"></nav>
+<div class="grid"><aside id="rail" aria-label="Topics in this unit"></aside><main>
+
+<div class="u on" data-n="Unit 1: Big Data" style="--a:#7c9cff">
+<div class="uh"><h2>Unit 1 – Introduction to Big Data</h2>
+<p>Exam-focused notes | Simple English | 7-mark answer format. Remember 4–5 meaningful groups, not 7–10 disconnected sentences. Many topics share one explanation: how data is collected, analyzed and used to make decisions.</p>
+<p><b>Part A</b> Fundamentals: <a data-t="b1">1 Big Data and Why</a> · <a data-t="b2">2 Trends and Convergence</a> · <a data-t="b3">3 Unstructured Data</a><br><b>Part B</b> Applications: <a data-t="b4">4 Industry Examples</a> · <a data-t="b5">5 Web Analytics</a> · <a data-t="b6">6 Marketing</a> · <a data-t="b7">7 Fraud</a> · <a data-t="b8">8 Risk</a> · <a data-t="b9">9 Credit Risk</a> · <a data-t="b10">10 Algorithmic Trading</a> · <a data-t="b11">11 Healthcare</a> · <a data-t="b12">12 Medicine</a> · <a data-t="b13">13 Advertising</a><br><b>Part C</b> Technologies: <a data-t="b14">14 Technologies</a> · <a data-t="b15">15 Hadoop</a> · <a data-t="b16">16 Open Source</a> · <a data-t="b17">17 Cloud</a> · <a data-t="b18">18 Mobile BI</a> · <a data-t="b19">19 Crowdsourcing</a> · <a data-t="b20">20 Firewall Analytics</a> · <a data-t="bz">How to remember</a></p></div>
+
+<div class="pt">Part A – Big Data fundamentals</div>
+
+<div class="tp" id="b1"><h3>1. Big Data and Why Big Data?</h3>
+<h4>Definition</h4><div class="df"><mark>Big Data</mark> refers to very large and complex datasets that traditional data-processing systems cannot efficiently store, manage and analyze.</div>
+<h4>Why is Big Data needed?</h4><ul><li><b>Huge data generation:</b> websites, smartphones, sensors and social media generate massive amounts of data.</li><li><b>Better decisions:</b> data analysis helps businesses make decisions based on facts.</li><li><b>Customer understanding:</b> companies can understand customer interests and behavior.</li><li><b>Prediction:</b> past data helps predict sales, demand and future trends.</li><li><b>Efficiency:</b> organizations can identify problems, reduce waste and improve operations.</li></ul>
+<h4>How it works</h4><p>Big Data technologies <mark>store data across multiple computers</mark> and <mark>process it in parallel</mark>. This makes it possible to handle datasets that are too large for a single traditional system.</p>
+<div class="dg" data-d="bd1"></div>
+<div class="ex"><span class="bx">Example</span>Amazon analyzes customer searches and purchases to recommend products.</div></div>
+
+<div class="tp" id="b2"><h3>2. Big Data Trends and Convergence of Key Trends</h3>
+<h4>Definition</h4><div class="df"><mark>Convergence</mark> means different technologies and trends coming together to make Big Data possible.</div>
+<h4>Important trends</h4><ul><li><b>Internet and social media:</b> generate posts, comments, images and videos.</li><li><b>Mobile devices:</b> produce location, app usage and customer activity data.</li><li><b>IoT:</b> sensors and connected devices continuously generate data.</li><li><b>Cloud computing:</b> provides flexible storage and computing power.</li><li><b>Cheap storage and powerful processors:</b> make large-scale data storage and processing affordable.</li></ul>
+<div class="dg" data-d="conv"></div>
+<h4>Importance</h4><p>These technologies work together to collect, store and analyze huge amounts of data quickly. This helps organizations discover patterns and make better decisions.</p>
+<div class="ex"><span class="bx">Example</span>A smart city combines traffic sensors, mobile networks, cloud storage and analytics to manage traffic.</div></div>
+
+<div class="tp" id="b3"><h3>3. Unstructured Data</h3>
+<h4>Definition</h4><div class="df"><mark>Unstructured data</mark> is data that does not follow a fixed table format or predefined structure.</div>
+<h4>Types and sources</h4><ul><li><b>Text:</b> emails, documents and customer reviews.</li><li><b>Images and videos:</b> photos, CCTV footage and online videos.</li><li><b>Audio:</b> voice recordings and calls.</li><li><b>Sources:</b> social media, websites and multimedia applications.</li></ul>
+<h4>Challenges and uses</h4><ul><li>Difficult to store and analyze using traditional relational databases.</li><li>Requires technologies such as <mark>Hadoop, NoSQL and text analytics</mark>.</li><li>Helps understand customer opinions, behavior and interests.</li><li>Image and video analytics can extract useful information from multimedia data.</li></ul>
+<div class="ex"><span class="bx">Example</span>Analyzing thousands of product reviews to find common customer complaints.</div></div>
+
+<div class="pt">Part B – Big Data applications</div>
+<div class="nt"><span class="bx">Common answer for Big Data applications</span>For almost every application topic below, use this same answer structure.<br><b>How Big Data is used:</b> collects data from multiple sources · stores and processes large amounts of information · identifies patterns, trends and unusual behavior · helps predict future events or problems · supports faster and better decision-making.<br>Then add the <mark>specific application points</mark> for that topic. This avoids memorizing a completely different answer for every application.</div>
+<div class="dg" data-d="appflow"></div>
+
+<div class="tp" id="b4"><h3>4. Industry Examples of Big Data</h3>
+<h4>Applications across industries</h4><ul><li><b>Healthcare:</b> patient records and disease analysis.</li><li><b>Banking:</b> fraud detection and credit risk analysis.</li><li><b>Retail:</b> customer behavior and product recommendations.</li><li><b>Transportation:</b> traffic analysis and route optimization.</li><li><b>Manufacturing:</b> predicting machine failures using sensor data.</li><li><b>Telecommunication:</b> network usage and service improvement.</li></ul>
+<div class="cn"><span class="bx">Conclusion</span>Big Data helps different industries improve efficiency, reduce costs and provide better services.</div></div>
+
+<div class="tp" id="b5"><h3>5. Big Data and Web Analytics</h3>
+<h4>Definition</h4><div class="df"><mark>Web Analytics</mark> is the collection and analysis of website data to understand user behavior.</div>
+<h4>Important points</h4><ul><li>Tracks page views, clicks, visits and time spent on pages.</li><li>Identifies popular pages and traffic sources.</li><li>Finds where users leave a website.</li><li>Big Data helps analyze millions of user interactions.</li><li>Results help improve website design and user experience.</li></ul>
+<div class="ex"><span class="bx">Example</span>An online store finds that users leave during checkout and simplifies the payment process.</div></div>
+
+<div class="tp" id="b6"><h3>6. Big Data and Marketing</h3>
+<h4>Definition</h4><div class="df">Big Data in marketing means <mark>analyzing customer and market data</mark> to improve marketing decisions.</div>
+<h4>Important points</h4><ul><li>Understands customer interests and preferences.</li><li>Groups customers based on their behavior.</li><li>Provides personalized offers and recommendations.</li><li>Measures the success of advertising campaigns.</li><li>Predicts customer demand and market trends.</li></ul>
+<div class="ex"><span class="bx">Example</span>A shopping app recommends products based on previous purchases.</div></div>
+
+<div class="tp" id="b7"><h3>7. Fraud and Big Data</h3>
+<h4>Definition</h4><div class="df">Big Data fraud detection <mark>identifies suspicious activities</mark> by analyzing large amounts of transaction and customer data.</div>
+<h4>Important points</h4><ul><li>Analyzes large numbers of transactions.</li><li>Identifies unusual patterns and abnormal behavior.</li><li>Uses historical fraud data to recognize suspicious activities.</li><li>Real-time analytics can detect fraud while transactions occur.</li><li>Helps prevent financial losses and protect customers.</li></ul>
+<div class="ex"><span class="bx">Example</span>A bank detects an unusual transaction from a foreign location.</div></div>
+
+<div class="tp" id="b8"><h3>8. Risk and Big Data</h3>
+<h4>Definition</h4><div class="df"><mark>Risk analysis</mark> using Big Data identifies possible problems and estimates their impact.</div>
+<h4>Important points</h4><ul><li>Analyzes financial, operational and market data.</li><li>Identifies previous risk patterns.</li><li>Estimates the possibility of future problems.</li><li>Detects changing risks using real-time data.</li><li>Helps organizations take preventive actions.</li></ul>
+<div class="ex"><span class="bx">Example</span>An insurance company analyzes accident data to estimate insurance risk.</div></div>
+
+<div class="tp" id="b9"><h3>9. Credit Risk Management</h3>
+<h4>Definition</h4><div class="df"><mark>Credit risk</mark> is the possibility that a borrower may fail to repay a loan.</div>
+<h4>Important points</h4><ul><li>Collects income, credit history and repayment records.</li><li>Analyzes customer financial behavior.</li><li>Estimates the probability of loan default.</li><li>Uses <mark>credit scoring</mark> to measure repayment ability.</li><li>Helps banks decide loan approval and interest rates.</li></ul>
+<div class="ex"><span class="bx">Example</span>A bank checks a customer's repayment history before approving a loan.</div></div>
+
+<div class="tp" id="b10"><h3>10. Big Data and Algorithmic Trading</h3>
+<h4>Definition</h4><div class="df"><mark>Algorithmic trading</mark> uses computer programs and predefined rules to automatically buy or sell financial assets.</div>
+<h4>Important points</h4><ul><li>Analyzes stock prices, trading volumes and market data.</li><li>Uses historical data to identify market trends.</li><li>Algorithms make trading decisions based on rules.</li><li>Real-time data helps respond quickly to market changes.</li><li>Automated trading executes orders faster than manual trading.</li></ul>
+<div class="ex"><span class="bx">Example</span>A program automatically buys a stock when its price reaches a specified value.</div></div>
+
+<div class="tp" id="b11"><h3>11. Big Data and Healthcare</h3>
+<h4>Definition</h4><div class="df">Big Data in healthcare <mark>analyzes large medical datasets</mark> to improve patient care and hospital operations.</div>
+<h4>Important points</h4><ul><li>Analyzes patient records, laboratory results and medical device data.</li><li>Helps identify disease patterns.</li><li>Supports diagnosis and treatment planning.</li><li>Predicts healthcare demand and disease outbreaks.</li><li>Helps hospitals manage beds, doctors and resources.</li></ul>
+<div class="ex"><span class="bx">Example</span>A hospital analyzes admission data to plan the number of beds required.</div></div>
+
+<div class="tp" id="b12"><h3>12. Big Data in Medicine</h3>
+<h4>Definition</h4><div class="df">Big Data in medicine <mark>analyzes medical and research data</mark> to improve drug discovery and treatment.</div>
+<h4>Important points</h4><ul><li>Analyzes clinical trial and biological data.</li><li>Helps identify possible drug candidates.</li><li>Studies how patients respond to medicines.</li><li>Helps monitor medicine effectiveness and side effects.</li><li>Supports personalized treatment decisions.</li></ul>
+<div class="ex"><span class="bx">Example</span>Researchers analyze clinical trial results to identify which patients respond better to a medicine.</div></div>
+
+<div class="tp" id="b13"><h3>13. Advertising and Big Data</h3>
+<h4>Definition</h4><div class="df">Big Data in advertising uses customer data to <mark>display relevant advertisements to suitable audiences</mark>.</div>
+<h4>Important points</h4><ul><li>Collects search history, clicks and browsing activities.</li><li>Identifies customer interests.</li><li>Groups customers based on behavior.</li><li>Provides targeted and personalized advertisements.</li><li>Measures advertisement views, clicks and conversions.</li></ul>
+<div class="ex"><span class="bx">Example</span>A person searching for laptops sees laptop advertisements on other websites.</div></div>
+
+<div class="pt">Part C – Big Data technologies</div>
+
+<div class="tp" id="b14"><h3>14. Big Data Technologies</h3>
+<h4>Definition</h4><div class="df"><mark>Big Data technologies</mark> are tools used to store, process and analyze large and complex datasets.</div>
+<h4>Important technologies</h4><div class="sx"><table><tr><th>Technology</th><th>Main purpose</th></tr><tr><td><mark>Hadoop</mark></td><td>Distributed storage and processing</td></tr><tr><td><mark>HDFS</mark></td><td>Stores data across multiple computers</td></tr><tr><td><mark>MapReduce</mark></td><td>Processes data in parallel</td></tr><tr><td><mark>Hive</mark></td><td>SQL-like querying of large datasets</td></tr><tr><td><mark>NoSQL</mark></td><td>Stores flexible and non-tabular data</td></tr><tr><td><mark>Spark</mark></td><td>Fast distributed data processing</td></tr><tr><td><mark>Cloud</mark></td><td>Provides scalable storage and computing</td></tr></table></div>
+<div class="dg" data-d="tech"></div>
+<h4>Importance</h4><p>These technologies help handle large datasets, improve processing speed, provide scalability and support data analysis.</p>
+<div class="ex"><span class="bx">Example</span>A company stores customer data in HDFS and analyzes it using Spark.</div></div>
+
+<div class="tp" id="b15"><h3>15. Introduction to Hadoop</h3>
+<h4>Definition</h4><div class="df"><mark>Apache Hadoop</mark> is an open-source framework used to store and process large datasets across a cluster of computers.</div>
+<h4>Main components</h4><ul><li><b>HDFS:</b> stores data across multiple computers.</li><li><b>MapReduce:</b> processes data using Map and Reduce operations.</li><li><b>YARN:</b> manages resources and schedules processing tasks.</li></ul>
+<div class="dg" data-d="hadoop"></div>
+<h4>Features and advantages</h4><ul><li><b>Distributed storage:</b> data is stored across multiple machines.</li><li><b>Parallel processing:</b> tasks run simultaneously on different machines.</li><li><b>Fault tolerance:</b> data replicas help recover from machine failures.</li><li><b>Scalability:</b> more computers can be added to handle more data.</li><li><b>Cost-effective:</b> can use clusters of commodity hardware.</li></ul>
+<div class="ex"><span class="bx">Example</span>Hadoop processes millions of customer records by dividing the work among multiple computers.</div></div>
+
+<div class="tp" id="b16"><h3>16. Open Source Technologies</h3>
+<h4>Definition</h4><div class="df"><mark>Open-source software</mark> is software whose source code is available to users under an open-source license.</div>
+<h4>Advantages</h4><ul><li><b>Transparency:</b> users can study how the software works.</li><li><b>Modification:</b> developers can modify it according to their needs.</li><li><b>Cost saving:</b> many open-source tools can be used without license fees.</li><li><b>Community support:</b> developers contribute improvements and bug fixes.</li><li><b>Innovation:</b> users can develop new features and solutions.</li></ul>
+<h4>Examples</h4><p>Hadoop, Apache Spark, Hive and Cassandra are open-source Big Data technologies.</p>
+<div class="cn"><span class="bx">Conclusion</span>Open-source technologies encourage collaboration and make Big Data tools accessible to more organizations.</div></div>
+
+<div class="tp" id="b17"><h3>17. Cloud and Big Data</h3>
+<h4>Definition</h4><div class="df"><mark>Cloud computing</mark> provides storage, computing power and software services over the internet.</div>
+<h4>How cloud supports Big Data</h4><ul><li><b>Storage:</b> stores huge datasets without requiring local storage infrastructure.</li><li><b>Computing power:</b> provides resources to process large datasets.</li><li><b>Scalability:</b> resources can be increased or decreased when needed.</li><li><b>Cost efficiency:</b> organizations pay for the resources they use.</li><li><b>Flexibility:</b> data and services can be accessed from different locations.</li><li><b>Backup:</b> cloud services can support data backup and recovery.</li></ul>
+<div class="dg" data-d="cloud"></div>
+<div class="ex"><span class="bx">Example</span>A company stores customer data in cloud storage and uses cloud computing services to analyze it.</div></div>
+
+<div class="tp" id="b18"><h3>18. Mobile Business Intelligence</h3>
+<h4>Definition</h4><div class="df"><mark>Mobile Business Intelligence (Mobile BI)</mark> means accessing business reports, dashboards and analytics using mobile devices.</div>
+<h4>Important points</h4><ul><li>Allows access to business information anywhere.</li><li>Displays reports, charts and dashboards on smartphones.</li><li>Helps managers monitor sales and business performance.</li><li>Provides updated information for quick decisions.</li><li>Improves communication between employees and managers.</li><li>Supports flexible and faster decision-making.</li></ul>
+<div class="ex"><span class="bx">Example</span>A sales manager checks daily sales and revenue using a mobile dashboard.</div></div>
+
+<div class="tp" id="b19"><h3>19. Crowdsourcing Analytics</h3>
+<h4>Definition</h4><div class="df"><mark>Crowdsourcing</mark> collects information, ideas or contributions from a large group of people, usually through the internet. <mark>Crowdsourcing Analytics</mark> analyzes this information to discover useful insights.</div>
+<h4>Important points</h4><ul><li>Collects data from online surveys, reviews and social media.</li><li>Gathers opinions and contributions from many people.</li><li>Big Data tools analyze large amounts of crowd-generated data.</li><li>Identifies common opinions, trends and customer preferences.</li><li>Helps organizations improve products and services.</li><li>Supports decisions using information from a large community.</li></ul>
+<div class="ex"><span class="bx">Example</span>A company analyzes thousands of product reviews to identify common customer complaints.</div></div>
+
+<div class="tp" id="b20"><h3>20. Inter and Intra Firewall Analytics</h3>
+<h4>Definition</h4><div class="df"><mark>Firewall Analytics</mark> analyzes firewall logs and network traffic to identify security-related activities.</div>
+<h4>Types</h4><ul><li><b>Intra-firewall analytics:</b> analyzes traffic and activities within an organization's internal network.</li><li><b>Inter-firewall analytics:</b> analyzes traffic and security activities between different networks.</li></ul>
+<div class="dg" data-d="fw"></div>
+<h4>Important points</h4><ul><li>Firewalls monitor network traffic and control access.</li><li>They generate logs containing information about network connections.</li><li>Big Data tools analyze large volumes of firewall logs.</li><li>Analytics identifies suspicious traffic and abnormal behavior.</li><li>It helps detect security threats and possible attacks.</li><li>It improves network monitoring and security management.</li></ul>
+<div class="ex"><span class="bx">Example</span>An organization analyzes firewall logs to detect repeated unauthorized login attempts.</div></div>
+
+<div class="pt" id="bz">How to remember Unit 1 without memorizing everything</div>
+<div class="nt"><span class="bx">Key idea</span>You actually have several topics that share the same answer structure. You don't need 20 completely different answers. You need a few reusable explanations and the specific points that make each topic different.</div>
+<div class="sx"><table><tr><th>Topic group</th><th>What to remember</th></tr><tr><td>Marketing, Advertising, Web Analytics</td><td>Customer data → behavior → personalization → better results</td></tr><tr><td>Fraud, Risk, Credit Risk</td><td>Data analysis → unusual patterns → prediction → prevention</td></tr><tr><td>Healthcare, Medicine</td><td>Medical data → disease/treatment analysis → better patient care</td></tr><tr><td>Hadoop, Big Data Technologies</td><td>Storage → processing → parallelism → scalability</td></tr><tr><td>Cloud, Mobile BI</td><td>Access → flexibility → faster decisions</td></tr><tr><td>Crowdsourcing</td><td>Collect opinions → analyze patterns → improve products</td></tr></table></div>
+<div class="cn"><span class="bx">For a 7-mark answer</span>Write a short definition, use 3–4 small side headings, and include a simple example.</div>
+</div>
+<script>Object.assign(D,{
+bd1:{w:640,h:90,i:[['b',10,20,130,50,'Data sources','phones, sensors, web'],['a',140,45,175,45],['b',175,20,140,50,'Store across','many computers'],['a',315,45,350,45],['b',350,20,130,50,'Process','in parallel'],['a',480,45,515,45],['b',515,20,115,50,'Insights','better decisions']]},
+conv:{w:640,h:175,i:[['b',5,8,118,46,'Internet','social media'],['b',130,8,118,46,'Mobile','devices'],['b',255,8,118,46,'IoT','sensors'],['b',380,8,118,46,'Cloud','computing'],['b',505,8,130,46,'Cheap storage','+ processors'],['a',64,54,290,112],['a',189,54,305,112],['a',314,54,320,112],['a',439,54,335,112],['a',570,54,350,112],['b',250,114,140,50,'BIG DATA','collect, store, analyze','#ffb454']]},
+appflow:{w:640,h:80,i:[['b',5,15,112,48,'Collect data','many sources'],['a',117,39,135,39],['b',135,15,112,48,'Store and','process'],['a',247,39,265,39],['b',265,15,112,48,'Find patterns','trends, unusual'],['a',377,39,395,39],['b',395,15,112,48,'Predict','future events'],['a',507,39,525,39],['b',525,15,110,48,'Decide','faster, better']]},
+tech:{w:640,h:170,i:[['b',60,8,520,34,'Query and analysis: Hive (SQL-like), Spark (fast processing)'],['b',60,48,520,34,'Processing: MapReduce (parallel), Spark'],['b',60,88,520,34,'Storage: HDFS (distributed), NoSQL (flexible data)'],['b',60,128,520,34,'Cloud: scalable storage and computing underneath','','#ffb454']]},
+hadoop:{w:640,h:130,i:[['b',10,10,620,110,'','','#ffb454'],['t',320,32,'Hadoop cluster (commodity computers)','middle','#ffb454'],['b',30,50,170,56,'HDFS','stores data'],['b',235,50,170,56,'MapReduce','processes data'],['b',440,50,170,56,'YARN','manages resources']]},
+cloud:{w:640,h:150,i:[['b',10,45,120,56,'Company','apps and users'],['a',130,73,200,73],['b',200,8,230,134,'','','#ffb454'],['t',315,28,'CLOUD','middle','#ffb454'],['b',215,38,200,30,'Storage for huge datasets'],['b',215,74,200,30,'Computing power, scalable'],['b',215,108,200,26,'Backup and recovery'],['a',430,73,500,73],['b',500,45,130,56,'Analysis','results, anywhere']]},
+fw:{w:640,h:170,i:[['b',10,10,250,150,'','','#4ade80'],['t',135,30,'Organization internal network','middle','#4ade80'],['b',30,45,100,38,'Server A'],['b',140,45,100,38,'Server B'],['b',30,100,210,40,'INTRA-firewall analytics','inside the network'],['b',280,10,60,150,'Firewall','logs','#ff7a9c'],['b',360,10,270,150,'','','#ffd93d'],['t',495,30,'Other network / internet','middle','#ffd93d'],['b',380,45,230,38,'Traffic between networks'],['b',380,100,230,40,'INTER-firewall analytics','between networks'],['a',240,64,280,64],['a',340,64,380,64]]}
+});</script>
+<div class="u" data-n="Unit 2: NoSQL" style="--a:#3ddbc4">
+<div class="uh"><h2>Unit 2 – Introduction to NoSQL</h2>
+<p>Big Data Analytics | 7-mark exam notes. Unit 2 has many database topics, but most are connected. Since you already know SQL, new concepts are linked to relational databases wherever possible. Topics are grouped under meaningful side headings, with enough content for a 7-mark answer and no unnecessary repetition.</p>
+<p><b>Part A</b> NoSQL and data models: <a data-t="c1">1 Introduction</a> · <a data-t="c2">2 Aggregates</a> · <a data-t="c3">3 Key-Value</a> · <a data-t="c4">4 Document</a> · <a data-t="c5">5 Relationships</a> · <a data-t="c6">6 Graph Databases</a> · <a data-t="c7">7 Schema-less</a> · <a data-t="c8">8 Materialized Views</a><br><b>Part B</b> Distribution models: <a data-t="c9">9 Distribution</a> · <a data-t="c10">10 Sharding</a> · <a data-t="c11">11 Master-Slave</a> · <a data-t="c12">12 Peer Replication</a> · <a data-t="c13">13 Consistency</a> · <a data-t="c14">14 Replica Consistency</a> · <a data-t="c15">15 Version Stamps</a><br><b>Part C</b> Cassandra: <a data-t="c16">16 Introduction</a> · <a data-t="c17">17 Table Creation</a> · <a data-t="c18">18 Loading Data</a> · <a data-t="c19">19 Reading Data</a> · <a data-t="cz">How to reduce memorization</a></p></div>
+
+<div class="pt">Part A – NoSQL and data models</div>
+
+<div class="tp" id="c1"><h3>1. Introduction to NoSQL</h3>
+<h4>Definition</h4><div class="df"><mark>NoSQL</mark> stands for <mark>"Not Only SQL"</mark>. It refers to non-relational databases designed to store and manage flexible, large-scale and distributed data.</div>
+<h4>Why NoSQL is needed</h4><ul><li>Traditional relational databases store data mainly in tables with rows and columns.</li><li>Big Data may contain huge amounts of structured, semi-structured and unstructured data.</li><li>NoSQL databases support flexible data structures and can handle changing data requirements.</li></ul>
+<h4>Important features</h4><ul><li><b>Flexible schema:</b> data structure can change without redesigning fixed tables.</li><li><b>Scalability:</b> data can be distributed across multiple servers.</li><li><b>High availability:</b> distributed systems can continue working despite some failures.</li><li><b>Different data models:</b> supports key-value, document, column-family and graph databases.</li></ul>
+<div class="ex"><span class="bx">Example</span>MongoDB stores customer information as flexible documents rather than requiring every customer to have exactly the same columns.</div></div>
+
+<div class="tp" id="c2"><h3>2. Aggregate Data Models and Aggregates</h3>
+<h4>Definition</h4><div class="df">An <mark>aggregate</mark> is a collection of related data treated as a <mark>single unit</mark> when storing, retrieving or updating information.</div>
+<h4>Understanding aggregates</h4><ul><li>Related information is grouped together.</li><li>The application can retrieve or update the group as one logical unit.</li><li>Aggregates reduce the need to combine many separate records for common operations.</li></ul>
+<h4>Aggregate data models</h4><ul><li><b>Key-value model:</b> stores an aggregate using a unique key.</li><li><b>Document model:</b> stores an aggregate as a document containing related fields and nested data.</li><li><b>Column-family model:</b> organizes data into rows and groups of columns.</li></ul>
+<div class="dg" data-d="agg"></div>
+<h4>Importance</h4><p>Aggregate models are useful in distributed databases because related data can be stored and accessed together, making data distribution and retrieval easier.</p>
+<div class="ex"><span class="bx">Example</span>An online order can contain customer details, products and shipping information inside one order document.</div></div>
+
+<div class="tp" id="c3"><h3>3. Key-Value Data Model</h3>
+<h4>Definition</h4><div class="df">A <mark>key-value database</mark> stores data as a pair consisting of a <mark>unique key</mark> and its associated <mark>value</mark>.</div>
+<h4>Working</h4><ul><li>Each item is identified by a unique key.</li><li>The key is used to retrieve, insert, update or delete the value.</li><li>The value may contain text, numbers or a complex data structure.</li></ul>
+<div class="dg" data-d="kv"></div>
+<h4>Advantages and uses</h4><ul><li>Simple data structure and fast access using keys.</li><li>Easy to distribute data across multiple servers.</li><li>Useful for caching, session storage and user preferences.</li><li>Not suitable for complex queries involving relationships between many records.</li></ul>
+<div class="ex"><span class="bx">Example</span><code>user101 → {name: "Sashank", city: "Vizag"}</code><br>Here, <code>user101</code> is the key and the customer information is the value.</div></div>
+
+<div class="tp" id="c4"><h3>4. Document Data Model</h3>
+<h4>Definition</h4><div class="df">A <mark>document database</mark> stores data as documents, usually in formats such as <mark>JSON or BSON</mark>.</div>
+<h4>Features</h4><ul><li>Each document contains fields and values.</li><li>Documents can contain nested objects and arrays.</li><li>Different documents may have different fields.</li><li>Related information can be stored together in one document.</li></ul>
+<div class="dg" data-d="doc"></div>
+<h4>Advantages</h4><ul><li>Flexible schema makes changing data structures easier.</li><li>Supports complex and hierarchical data.</li><li>Reduces the need for multiple joins.</li><li>Suitable for applications where data structure changes frequently.</li></ul>
+<div class="ex"><span class="bx">Example</span>A product document may contain product name, price, specifications and customer reviews together.</div></div>
+
+<div class="tp" id="c5"><h3>5. Relationships in NoSQL</h3>
+<h4>Definition</h4><div class="df"><mark>Relationships</mark> represent connections between different data items, such as customers and orders.</div>
+<h4>Types of relationships</h4><ul><li><b>One-to-one:</b> one record is connected to one other record.</li><li><b>One-to-many:</b> one record is connected to multiple records.</li><li><b>Many-to-many:</b> multiple records are connected to multiple other records.</li></ul>
+<h4>How NoSQL handles relationships</h4><ul><li><b>Embedding:</b> store related information inside the same document.</li><li><b>Referencing:</b> store the ID of another document and retrieve it when needed.</li><li>The choice depends on how frequently related data is accessed and updated.</li></ul>
+<div class="ex"><span class="bx">Example</span>An order may embed its product details or store product IDs that refer to separate product documents.</div></div>
+
+<div class="tp" id="c6"><h3>6. Graph Databases</h3>
+<h4>Definition</h4><div class="df">A <mark>graph database</mark> stores data as <mark>nodes</mark> and relationships as <mark>edges</mark>.</div>
+<h4>Main components</h4><ul><li><b>Nodes:</b> represent entities such as people, products or places.</li><li><b>Edges:</b> represent relationships between entities.</li><li><b>Properties:</b> store information about nodes and relationships.</li></ul>
+<div class="dg" data-d="graph"></div>
+<h4>Advantages and uses</h4><ul><li>Represents highly connected data naturally.</li><li>Makes relationship-based queries easier.</li><li>Helps find paths and connections between entities.</li><li>Useful for social networks, recommendation systems and fraud detection.</li></ul>
+<div class="ex"><span class="bx">Example</span>In a social network, people are nodes and friendships are edges.</div></div>
+
+<div class="tp" id="c7"><h3>7. Schema-less Databases</h3>
+<h4>Definition</h4><div class="df">A <mark>schema-less database</mark> does not require all records to follow one fixed structure before data is stored.</div>
+<h4>Features</h4><ul><li>Different records can contain different fields.</li><li>New fields can be added without changing the entire database structure.</li><li>It supports semi-structured and changing data.</li><li>Applications can evolve without frequent database schema changes.</li></ul>
+<h4>Advantages and limitations</h4><ul><li>Provides flexibility for changing requirements.</li><li>Makes it easier to store diverse data.</li><li>Reduces the need for strict predefined tables.</li><li>Data validation and consistency may need to be handled by the application.</li></ul>
+<div class="ex"><span class="bx">Example</span>One customer document may contain a phone number, while another may contain an additional address field.</div></div>
+
+<div class="tp" id="c8"><h3>8. Materialized Views</h3>
+<h4>Definition</h4><div class="df">A <mark>materialized view</mark> is a stored result of a query that can be accessed without calculating the entire query result every time.</div>
+<h4>Working</h4><ul><li>A query is executed on the original data.</li><li>The result is stored as a separate view.</li><li>Applications can read the stored result quickly.</li><li>The view must be refreshed or updated when the underlying data changes.</li></ul>
+<h4>Advantages and limitations</h4><ul><li>Improves query performance.</li><li>Reduces repeated calculations.</li><li>Useful for frequently accessed summaries.</li><li>Requires additional storage and maintenance.</li></ul>
+<div class="ex"><span class="bx">Example</span>A stored view of total daily sales helps a manager quickly check sales without calculating every individual order again.</div></div>
+
+<div class="pt">Part B – Distribution models</div>
+
+<div class="tp" id="c9"><h3>9. Distribution Models</h3>
+<h4>Definition</h4><div class="df"><mark>Distribution models</mark> describe how data is stored and managed across multiple computers in a distributed database.</div>
+<h4>Why distribution is needed</h4><ul><li>A single server may not handle very large datasets.</li><li>Distributing data improves storage capacity and processing.</li><li>Multiple servers can provide better availability and scalability.</li></ul>
+<h4>Main approaches</h4><ul><li><b>Sharding:</b> divides data into smaller parts and stores them on different servers.</li><li><b>Replication:</b> stores copies of data on multiple servers.</li><li><b>Combined approach:</b> a database can use both sharding and replication.</li></ul>
+<div class="ex"><span class="bx">Example</span>A large customer database is divided across several servers, and each server maintains copies of its data for availability.</div></div>
+
+<div class="tp" id="c10"><h3>10. Sharding</h3>
+<h4>Definition</h4><div class="df"><mark>Sharding</mark> is the process of dividing a large database into smaller parts called <mark>shards</mark> and distributing them across multiple servers.</div>
+<h4>Working</h4><ul><li>Data is divided using a <mark>shard key</mark>.</li><li>Each shard stores a portion of the total data.</li><li>Different servers handle different shards.</li><li>Requests are directed to the server containing the required data.</li></ul>
+<div class="dg" data-d="shard"></div>
+<h4>Advantages and challenges</h4><ul><li><b>Scalability:</b> more servers can be added as data grows.</li><li><b>Performance:</b> different servers can process requests in parallel.</li><li><b>Storage:</b> data is spread across multiple machines.</li><li>Choosing a poor shard key may create uneven data distribution.</li></ul>
+<div class="ex"><span class="bx">Example</span>Customer records are divided based on customer ID, with different ID ranges stored on different servers.</div></div>
+
+<div class="tp" id="c11"><h3>11. Master-Slave Replication</h3>
+<h4>Definition</h4><div class="df"><mark>Master-slave replication</mark> is a database replication model in which one server acts as the <mark>master</mark> and other servers act as <mark>slaves or replicas</mark>.</div>
+<h4>Working</h4><ul><li>The master server receives write operations.</li><li>Changes made on the master are copied to replica servers.</li><li>Slave servers can handle read requests.</li><li>Replicas maintain copies of the master's data.</li></ul>
+<div class="dg" data-d="ms"></div>
+<h4>Advantages and limitations</h4><ul><li>Improves read performance by distributing read requests.</li><li>Provides copies of data for backup and recovery.</li><li>Helps improve availability.</li><li>If the master fails, writes may be interrupted until a new master is selected.</li></ul>
+<div class="ex"><span class="bx">Example</span>An online store writes customer orders to the master database and reads product information from replica servers.</div></div>
+
+<div class="tp" id="c12"><h3>12. Peer Replication</h3>
+<h4>Definition</h4><div class="df"><mark>Peer replication</mark> is a replication model in which multiple database nodes act as <mark>peers</mark> and can accept write operations.</div>
+<h4>Working</h4><ul><li>Each peer maintains a copy of the data.</li><li>Write operations can be performed on different peers.</li><li>Changes are shared between peers.</li><li>The system must handle conflicts when the same data is updated at different nodes.</li></ul>
+<div class="dg" data-d="pp"></div>
+<h4>Advantages and limitations</h4><ul><li>Provides high availability.</li><li>Supports distributed write operations.</li><li>Avoids dependence on a single master for every write.</li><li>Conflict resolution and consistency are more complex.</li></ul>
+<div class="ex"><span class="bx">Example</span>Two branches of a company update customer information on different database nodes, and the changes are synchronized.</div></div>
+
+<div class="tp" id="c13"><h3>13. Consistency</h3>
+<h4>Definition</h4><div class="df"><mark>Consistency</mark> means that database operations follow the rules of the database and that users receive data according to the system's consistency guarantees.</div>
+<h4>In distributed databases</h4><ul><li>Data may be stored on multiple servers.</li><li>Updates must be shared among different copies.</li><li>Consistency determines how quickly and reliably users see those updates.</li><li><b>Strong consistency</b> makes users see the latest successful update.</li><li><b>Eventual consistency</b> allows replicas to temporarily differ but become consistent after updates are propagated.</li></ul>
+<h4>Importance</h4><p>Consistency helps prevent users from receiving incorrect or conflicting information and supports reliable database operations.</p>
+<div class="ex"><span class="bx">Example</span>After changing a customer's address, the database should eventually show the updated address on all replicas.</div></div>
+
+<div class="tp" id="c14"><h3>14. Replica Consistency</h3>
+<h4>Definition</h4><div class="df"><mark>Replica consistency</mark> refers to how closely multiple copies of the same data remain synchronized in a distributed database.</div>
+<h4>Important points</h4><ul><li>Replicas may receive updates at different times.</li><li>Network delays can cause temporary differences between copies.</li><li>Strong consistency ensures reads return the latest committed data.</li><li>Eventual consistency allows temporary differences that are corrected later.</li><li>Consistency mechanisms help maintain reliable data across replicas.</li></ul>
+<div class="ex"><span class="bx">Example</span>A customer updates their profile on one server, but another server may show the old profile briefly before synchronization.</div></div>
+
+<div class="tp" id="c15"><h3>15. Version Stamps</h3>
+<h4>Definition</h4><div class="df"><mark>Version stamps</mark> are identifiers or values associated with data versions to help track changes and identify which version of the data is newer.</div>
+<h4>Purpose and working</h4><ul><li>A version stamp is associated with a data item.</li><li>When the item is updated, its version information changes.</li><li>The database can compare versions to identify newer or older data.</li><li>Version information helps detect conflicting updates.</li><li>It can support synchronization and conflict resolution between replicas.</li></ul>
+<div class="ex"><span class="bx">Example</span>A customer record has version 5. After an update, it becomes version 6, helping the system identify the newer record.</div></div>
+
+<div class="pt">Part C – Working with Cassandra</div>
+
+<div class="tp" id="c16"><h3>16. Introduction to Cassandra</h3>
+<h4>Definition</h4><div class="df"><mark>Apache Cassandra</mark> is an open-source, distributed NoSQL database designed to handle large amounts of data across multiple servers with high availability.</div>
+<h4>Important features</h4><ul><li><b>Distributed database:</b> data is stored across multiple nodes.</li><li><b>High availability:</b> the system can continue working even if some nodes fail.</li><li><b>Scalability:</b> new nodes can be added to handle increasing data.</li><li><b>Peer-to-peer architecture:</b> nodes communicate with each other without depending on a single master.</li><li><b>Replication:</b> data copies are maintained on multiple nodes.</li><li><b>Flexible data distribution:</b> data is distributed using partition keys.</li><li><b>CQL:</b> Cassandra Query Language is used to create tables and perform database operations.</li></ul>
+<div class="dg" data-d="cass"></div>
+<div class="ex"><span class="bx">Example</span>A large messaging application uses Cassandra to store messages across multiple servers.</div></div>
+
+<div class="tp" id="c17"><h3>17. Table Creation in Cassandra</h3>
+<h4>Definition</h4><div class="df"><mark>Table creation</mark> in Cassandra means defining a table with columns and a primary key to organize and store data.</div>
+<h4>Important concepts</h4><ul><li><b>Keyspace:</b> similar to a database in a relational system. It contains tables.</li><li><b>Table:</b> stores data in rows and columns.</li><li><b>Columns:</b> define the fields of the table.</li><li><b>Primary key:</b> uniquely identifies rows and determines how data is distributed.</li><li><b>Partition key:</b> determines which partition stores the data.</li><li><b>Clustering columns:</b> determine the order of data within a partition.</li></ul>
+<div class="ex"><span class="bx">Example</span>A student table may contain student ID, name and department. The student ID can be used as the primary key to identify and distribute student records.</div>
+<div class="cn"><span class="bx">Remember</span>In Cassandra, choosing a suitable primary key is important for efficient data storage and retrieval.</div></div>
+
+<div class="tp" id="c18"><h3>18. Loading Data in Cassandra</h3>
+<h4>Definition</h4><div class="df"><mark>Loading data</mark> means inserting records into Cassandra tables using Cassandra Query Language (CQL) or other supported data-loading tools.</div>
+<h4>Important points</h4><ul><li>Data is inserted into tables using insert operations.</li><li>Each record is identified using its primary key.</li><li>The partition key determines where the data is stored.</li><li>Cassandra distributes data across nodes according to its partitioning mechanism.</li><li>Data can be loaded from applications, files or data-import tools.</li><li>Replication maintains copies of data on multiple nodes.</li></ul>
+<div class="ex"><span class="bx">Example</span>Customer records can be inserted into a Cassandra customer table using CQL.</div></div>
+
+<div class="tp" id="c19"><h3>19. Reading Data in Cassandra</h3>
+<h4>Definition</h4><div class="df"><mark>Reading data</mark> means retrieving stored records from Cassandra using queries.</div>
+<h4>Important points</h4><ul><li>Data can be retrieved using the <code>SELECT</code> statement.</li><li>Queries commonly use the primary key or partition key.</li><li>Partition keys help Cassandra locate the required data efficiently.</li><li>Clustering columns can be used to retrieve data in a specific order.</li><li>Cassandra is designed for efficient queries based on the table's primary key.</li><li>Queries that do not match the table's data model may be inefficient.</li></ul>
+<div class="ex"><span class="bx">Example</span>A messaging application retrieves messages belonging to a particular conversation using the conversation ID.</div></div>
+
+<div class="pt" id="cz">How to reduce Unit 2 memorization</div>
+<div class="nt"><span class="bx">Key idea</span>These topics share a lot of the same ideas. Remember them as connected groups.</div>
+<div class="sx"><table><tr><th>Group</th><th>Topics</th></tr><tr><td>Data models</td><td>Aggregates, key-value, document, graph, schema-less</td></tr><tr><td>Relationships</td><td>Embedding, referencing, nodes and edges</td></tr><tr><td>Distribution</td><td>Distribution models, sharding, replication</td></tr><tr><td>Replication</td><td>Master-slave, peer replication, replica consistency</td></tr><tr><td>Data reliability</td><td>Consistency, version stamps</td></tr><tr><td>Cassandra</td><td>Keyspace, tables, primary key, loading and reading</td></tr></table></div>
+<h4>Most important diagrams to prepare</h4><ul><li>Key-value and document data models</li><li>Graph database: nodes and edges</li><li>Sharding across multiple servers</li><li>Master-slave replication</li><li>Peer replication</li><li>Cassandra distributed architecture</li></ul>
+<div class="cn"><span class="bx">Exam tip</span>For Unit 2, diagrams can help you explain the concepts without memorizing long paragraphs. For a 7-mark answer, write the definition, draw a small diagram if applicable, explain 3–4 grouped headings, and finish with a simple example.</div>
+</div>
+<script>Object.assign(D,{
+agg:{w:640,h:130,i:[['b',120,8,400,114,'','','#ffb454'],['t',320,28,'Order document (one aggregate)','middle','#ffb454'],['b',140,42,110,60,'Customer','details'],['b',265,42,110,60,'Products','ordered'],['b',390,42,110,60,'Shipping','information']]},
+kv:{w:640,h:90,i:[['b',20,25,150,44,'Key','user101'],['a',170,47,260,47],['b',260,15,360,64,'Value','{name: "Sashank", city: "Vizag"}']]},
+doc:{w:640,h:150,i:[['b',120,8,400,134,'','','#ffb454'],['t',320,28,'Product document (JSON / BSON)','middle','#ffb454'],['b',140,42,170,36,'name: "Laptop"'],['b',330,42,170,36,'price: 55000'],['b',140,90,170,42,'specifications','nested object'],['b',330,90,170,42,'reviews','array of reviews']]},
+graph:{w:640,h:150,i:[['b',30,55,100,40,'Ravi','node'],['b',270,8,100,40,'Priya','node'],['b',270,102,100,40,'Arjun','node'],['b',510,55,100,40,'Meena','node'],['a',130,68,270,32],['a',130,82,270,118],['a',370,28,510,64],['a',370,122,510,86],['t',185,38,'friend (edge)','middle','#ffb454'],['t',185,128,'friend (edge)','middle','#ffb454'],['t',445,38,'friend','middle','#ffb454'],['t',445,128,'friend','middle','#ffb454']]},
+shard:{w:640,h:150,i:[['b',230,8,180,36,'Request routed by shard key'],['b',20,90,180,48,'Server 1 (shard 1)','customer IDs 1 to 1000'],['b',230,90,180,48,'Server 2 (shard 2)','customer IDs 1001 to 2000'],['b',440,90,180,48,'Server 3 (shard 3)','customer IDs 2001 to 3000'],['a',290,44,110,90],['a',320,44,320,90],['a',350,44,530,90]]},
+ms:{w:640,h:170,i:[['b',10,60,110,44,'Application','writes + reads'],['b',230,8,160,50,'MASTER','receives writes'],['b',200,110,110,48,'Slave 1','handles reads'],['b',330,110,110,48,'Slave 2','handles reads'],['b',470,60,160,44,'Replica copies','of master data'],['a',120,72,230,36],['a',290,58,255,110,1],['a',340,58,385,110,1],['a',120,95,200,128],['t',470,40,'changes copied to replicas','middle','#ffb454']]},
+pp:{w:640,h:170,i:[['b',20,60,150,48,'Peer A','accepts writes'],['b',245,8,150,48,'Peer B','accepts writes'],['b',470,60,150,48,'Peer C','accepts writes'],['a',170,72,245,38,1],['a',245,42,170,84,1],['a',395,38,470,72,1],['a',470,92,395,50,1],['a',170,98,470,98,1],['t',320,150,'changes are shared between peers (conflicts must be resolved)','middle','#ffb454']]},
+cass:{w:640,h:170,i:[['b',10,60,100,44,'Client','CQL queries'],['a',110,82,200,60],['b',200,8,130,44,'Node 1','partition keys'],['b',380,8,130,44,'Node 2','replica copies'],['b',380,112,130,44,'Node 3','replica copies'],['b',200,112,130,44,'Node 4','replica copies'],['a',330,30,380,30,1],['a',445,52,445,112,1],['a',380,134,330,134,1],['a',265,112,265,52,1],['t',555,84,'Cassandra ring','middle','#ffb454'],['t',555,102,'peer-to-peer, no master','middle','#9aa1b8']]}
+});</script>
+<div class="u" data-n="Unit 3: Hadoop" style="--a:#ffb454">
+<div class="uh"><h2>Unit 3 – Data Formats and Hadoop</h2>
+<p>Big Data Analytics | 7-mark exam notes. Unit 3 is a good unit for a theory exam. Most topics connect to one big idea: <mark>how does Hadoop store huge amounts of data and process it across multiple computers?</mark> Topics are grouped into connected answers with small side headings, diagrams and simple examples.</p>
+<p><b>Part A</b> Data and Hadoop fundamentals: <a data-t="d1">1 Data Formats</a> · <a data-t="d2">2 Analyzing Data with Hadoop</a> · <a data-t="d3">3 Introduction to Hadoop</a><br><b>Part B</b> HDFS: <a data-t="d4">4 HDFS Architecture</a> · <a data-t="d5">5 Fault Tolerance</a> · <a data-t="d6">6 High Availability</a> · <a data-t="d7">7 Data Locality</a><br><b>Part C</b> MapReduce: <a data-t="d8">8 Architecture</a> · <a data-t="d9">9 Process Flow</a> · <a data-t="d10">10 Java Interface</a> · <a data-t="d11">11 Data Flow</a><br><b>Part D</b> Hadoop I/O: <a data-t="d12">12 Hadoop I/O</a> · <a data-t="d13">13 Data Integrity</a> · <a data-t="d14">14 Compression</a> · <a data-t="d15">15 Serialization</a> · <a data-t="dz">How topics connect</a></p></div>
+
+<div class="pt">Part A – Data and Hadoop fundamentals</div>
+
+<div class="tp" id="d1"><h3>1. Data Formats</h3>
+<h4>Definition</h4><div class="df">A <mark>data format</mark> defines how data is organized, represented and stored so that applications can read and process it.</div>
+<h4>Types of data formats</h4><ul><li><b>Structured data:</b> organized into rows and columns, like relational database tables.</li><li><b>Semi-structured data:</b> has some structure using tags or keys, but does not follow a fixed table format. Example: JSON and XML.</li><li><b>Unstructured data:</b> does not follow a predefined structure. Example: images, videos and audio.</li></ul>
+<h4>Common formats in Big Data</h4><ul><li><b>Text files:</b> simple and easy to read, but may require more storage.</li><li><b>CSV:</b> stores data as comma-separated values.</li><li><b>JSON:</b> stores data using key-value pairs and supports nested structures.</li><li><b>Avro:</b> a row-oriented format that supports schema-based data storage.</li><li><b>Parquet:</b> a column-oriented format useful for analytical queries.</li></ul>
+<h4>Importance</h4><p>Choosing the right format improves storage efficiency, processing speed and compatibility between systems.</p>
+<div class="ex"><span class="bx">Example</span>A company stores transaction data in Parquet to efficiently analyze selected columns such as product price and quantity.</div></div>
+
+<div class="tp" id="d2"><h3>2. Analyzing Data with Hadoop</h3>
+<h4>Definition</h4><div class="df">Analyzing data with Hadoop means storing large datasets in <mark>HDFS</mark> and processing them using distributed processing tools such as <mark>MapReduce</mark>.</div>
+<h4>Working process</h4><ol><li>Data is collected from different sources.</li><li>The data is stored in HDFS across multiple computers.</li><li>Hadoop divides the processing task into smaller tasks.</li><li>Map tasks process input data in parallel.</li><li>Reduce tasks combine intermediate results.</li><li>The final output is stored in HDFS.</li></ol>
+<div class="dg" data-d="analyze"></div>
+<h4>Advantages</h4><ul><li>Handles large datasets.</li><li>Supports parallel processing.</li><li>Provides fault tolerance.</li><li>Can scale by adding more machines.</li></ul>
+<div class="ex"><span class="bx">Example</span>Hadoop analyzes millions of sales records to calculate total sales for each product.</div></div>
+
+<div class="tp" id="d3"><h3>3. Introduction to Hadoop</h3>
+<h4>Definition</h4><div class="df"><mark>Apache Hadoop</mark> is an open-source framework used to store and process large datasets across a cluster of computers.</div>
+<h4>Main components</h4><ul><li><b>HDFS:</b> stores large files across multiple machines.</li><li><b>MapReduce:</b> processes data in parallel.</li><li><b>YARN:</b> manages cluster resources and schedules applications.</li></ul>
+<h4>Important features</h4><ul><li><b>Distributed storage:</b> data is stored across multiple machines.</li><li><b>Parallel processing:</b> multiple tasks run at the same time.</li><li><b>Fault tolerance:</b> data replication helps recover from failures.</li><li><b>Scalability:</b> more machines can be added as data grows.</li><li><b>Cost-effective:</b> can run on clusters of ordinary computers.</li></ul>
+<div class="ex"><span class="bx">Example</span>A company uses Hadoop to store and analyze billions of website activity records.</div></div>
+
+<div class="pt">Part B – Hadoop Distributed File System (HDFS)</div>
+
+<div class="tp" id="d4"><h3>4. HDFS Architecture</h3>
+<h4>Definition</h4><div class="df"><mark>HDFS</mark> is the distributed file system of Hadoop that stores large files across multiple computers in a cluster.</div>
+<h4>Main components</h4><ul><li><b>NameNode:</b> maintains file system metadata, such as file names, directory structure and block locations.</li><li><b>DataNodes:</b> store the actual data blocks.</li><li><b>Blocks:</b> large files are divided into smaller blocks and distributed across DataNodes.</li><li><b>Client:</b> communicates with the NameNode to locate blocks and with DataNodes to read or write data.</li></ul>
+<h4>Architecture diagram</h4><div class="dg" data-d="hdfs"></div>
+<p>Data is stored across multiple DataNodes.</p>
+<h4>Advantages</h4><ul><li>Stores files larger than the capacity of one computer.</li><li>Supports parallel access to data.</li><li>Provides fault tolerance through replication.</li><li>Suitable for large-scale data processing.</li></ul></div>
+
+<div class="tp" id="d5"><h3>5. Fault Tolerance with Data Replication</h3>
+<h4>Definition</h4><div class="df"><mark>Fault tolerance</mark> is the ability of a system to continue working even when some components fail.</div>
+<h4>How HDFS provides fault tolerance</h4><ul><li>Files are divided into blocks.</li><li>Each block is stored in multiple copies called <mark>replicas</mark>.</li><li>Replicas are placed on different DataNodes.</li><li>DataNodes send regular <mark>heartbeats</mark> to the NameNode.</li><li>If a DataNode fails, the NameNode detects the failure.</li><li>Hadoop uses available replicas to continue reading data.</li><li>Missing replicas can be recreated to maintain the replication level.</li></ul>
+<div class="dg" data-d="repl"></div>
+<div class="ex"><span class="bx">Example</span>If Block A has three replicas and one DataNode fails, the other two copies can still provide the data.</div>
+<div class="cn"><span class="bx">Conclusion</span>Replication protects data from machine failures and improves the reliability of HDFS.</div></div>
+
+<div class="tp" id="d6"><h3>6. High Availability in Hadoop</h3>
+<h4>Definition</h4><div class="df"><mark>High Availability (HA)</mark> means keeping a system operational with minimum downtime, even when a critical component fails.</div>
+<h4>HDFS High Availability</h4><ul><li>HDFS can use two NameNodes: an <b>Active NameNode</b> and a <b>Standby NameNode</b>.</li><li>The Active NameNode manages normal file system operations.</li><li>The Standby NameNode maintains updated metadata.</li><li>Both NameNodes use shared edit information to stay synchronized.</li><li>If the Active NameNode fails, the Standby can become active.</li><li>Automatic or manual failover transfers control to the new Active NameNode.</li></ul>
+<div class="dg" data-d="ha"></div>
+<h4>Importance</h4><p>High Availability prevents the NameNode from becoming a single point of failure and reduces service interruption.</p>
+<div class="ex"><span class="bx">Example</span>If the Active NameNode crashes, the Standby NameNode takes over so users can continue accessing HDFS.</div></div>
+
+<div class="tp" id="d7"><h3>7. Data Locality</h3>
+<h4>Definition</h4><div class="df"><mark>Data locality</mark> is the principle of moving computation closer to where the data is stored instead of moving large amounts of data across the network.</div>
+<h4>How it works</h4><ul><li>Hadoop stores data blocks on different DataNodes.</li><li>The scheduler tries to run processing tasks on the machine containing the required data.</li><li>If that is not possible, it may run the task on a nearby machine.</li><li>This reduces unnecessary network data transfer.</li></ul>
+<h4>Types</h4><ul><li><b>Node-local:</b> task runs on the same machine as the data.</li><li><b>Rack-local:</b> task runs on another machine in the same rack.</li><li><b>Off-rack:</b> task runs on a machine in a different rack.</li></ul>
+<div class="dg" data-d="loc"></div>
+<h4>Advantages</h4><ul><li>Reduces network traffic.</li><li>Improves processing performance.</li><li>Makes better use of cluster resources.</li></ul>
+<div class="ex"><span class="bx">Example</span>If a data block is stored on Machine A, Hadoop tries to execute the processing task on Machine A itself.</div></div>
+
+<div class="pt">Part C – MapReduce</div>
+
+<div class="tp" id="d8"><h3>8. MapReduce Architecture</h3>
+<h4>Definition</h4><div class="df"><mark>MapReduce</mark> is a distributed programming model used by Hadoop to process large datasets in parallel.</div>
+<h4>Main components</h4><ul><li><b>InputFormat:</b> divides input data into input splits.</li><li><b>Mapper:</b> processes input records and produces intermediate key-value pairs.</li><li><b>Shuffle and Sort:</b> groups intermediate values having the same key.</li><li><b>Reducer:</b> processes grouped values and generates final results.</li><li><b>OutputFormat:</b> writes the final output to storage.</li></ul>
+<h4>Architecture diagram</h4><div class="dg" data-d="mrarch"></div>
+<h4>Advantages</h4><ul><li>Processes large datasets in parallel.</li><li>Distributes work across multiple computers.</li><li>Handles machine failures through task re-execution.</li><li>Supports scalable data processing.</li></ul></div>
+
+<div class="tp" id="d9"><h3>9. MapReduce Process Flow</h3>
+<h4>Definition</h4><div class="df">The <mark>MapReduce process flow</mark> describes the sequence of steps used to process input data and generate the final output.</div>
+<h4>Steps</h4><ol><li><b>Input:</b> data is read from HDFS.</li><li><b>Splitting:</b> input data is divided into input splits.</li><li><b>Mapping:</b> Mapper processes records and produces intermediate key-value pairs.</li><li><b>Combining (optional):</b> a Combiner may perform local aggregation to reduce data transfer.</li><li><b>Partitioning:</b> intermediate keys are assigned to reducers.</li><li><b>Shuffle and Sort:</b> data is transferred to reducers and grouped by key.</li><li><b>Reducing:</b> Reducer processes each key and its grouped values.</li><li><b>Output:</b> final results are written to HDFS.</li></ol>
+<h4>Simple example – Word Count</h4>
+<div class="dg" data-d="wc"></div>
+<pre>Input:              cat dog cat
+Map output:         (cat,1) (dog,1) (cat,1)
+After shuffle/sort: cat → [1,1]
+                    dog → [1]
+Reduce output:      cat → 2
+                    dog → 1</pre></div>
+
+<div class="tp" id="d10"><h3>10. Java Interface in Hadoop</h3>
+<h4>Definition</h4><div class="df">Hadoop provides <mark>Java APIs</mark> that allow developers to write MapReduce programs using Java classes and interfaces.</div>
+<h4>Important classes</h4><ul><li><b>Mapper:</b> defines the map operation for processing input records.</li><li><b>Reducer:</b> defines the reduce operation for processing grouped values.</li><li><b>Driver class:</b> configures and submits the MapReduce job.</li><li><b>Job:</b> represents the MapReduce job and its configuration.</li><li><b>InputFormat and OutputFormat:</b> define how input and output data are handled.</li></ul>
+<h4>Working</h4><ul><li>The programmer writes Mapper and Reducer classes.</li><li>The driver configures the job and specifies input and output paths.</li><li>Hadoop executes the job across the cluster.</li><li>The Java API hides many details of distributed execution.</li></ul>
+<div class="ex"><span class="bx">Example</span>A Java Word Count program uses a Mapper to emit words and a Reducer to calculate their frequencies.</div></div>
+
+<div class="tp" id="d11"><h3>11. Data Flow in MapReduce</h3>
+<h4>Definition</h4><div class="df"><mark>MapReduce data flow</mark> describes how data moves from input storage through map and reduce stages to the final output.</div>
+<h4>Data movement</h4><ul><li>Input data is read from HDFS by the input processing system.</li><li>Each Mapper processes its assigned input split.</li><li>Mapper output is stored temporarily as intermediate data.</li><li>Shuffle transfers intermediate data to the appropriate Reducer.</li><li>Sort groups records by key.</li><li>Reducers generate final output.</li><li>Output is written back to HDFS.</li></ul>
+<div class="nt"><span class="bx">Important point</span>Map tasks usually process data near its storage location, while shuffle transfers intermediate data across the network when necessary.</div>
+<div class="ex"><span class="bx">Example</span>In Word Count, words are mapped into key-value pairs, grouped by word and reduced to calculate the total count.</div></div>
+
+<div class="pt">Part D – Hadoop I/O</div>
+
+<div class="tp" id="d12"><h3>12. Hadoop I/O</h3>
+<h4>Definition</h4><div class="df"><mark>Hadoop I/O</mark> refers to the input and output mechanisms used to read, write, transfer and process data in Hadoop.</div>
+<h4>Important features</h4><ul><li><b>Data access:</b> provides mechanisms to read and write data from HDFS.</li><li><b>Serialization:</b> converts objects into a format suitable for storage or transmission.</li><li><b>Compression:</b> reduces the size of data files.</li><li><b>Data integrity:</b> detects corruption during data storage and transfer.</li><li><b>Input and output formats:</b> define how data is read and written during processing.</li></ul>
+<h4>Importance</h4><p>Hadoop I/O helps transfer large amounts of data efficiently, reduce storage requirements and maintain reliable data processing.</p>
+<div class="ex"><span class="bx">Example</span>Hadoop reads compressed input files from HDFS, processes them and writes the output back to HDFS.</div></div>
+
+<div class="tp" id="d13"><h3>13. Data Integrity in Hadoop</h3>
+<h4>Definition</h4><div class="df"><mark>Data integrity</mark> means ensuring that data remains accurate and unchanged during storage, transfer and processing.</div>
+<h4>How Hadoop maintains data integrity</h4><ul><li><b>Checksums:</b> Hadoop calculates checksum values for data.</li><li><b>Verification:</b> checksums are verified when data is read.</li><li><b>Error detection:</b> if the checksum does not match, data corruption is detected.</li><li><b>Replication:</b> another replica can be used if a data block is corrupted.</li><li><b>Recovery:</b> Hadoop can recreate damaged replicas using valid copies.</li></ul>
+<h4>Importance</h4><ul><li>Protects data from corruption.</li><li>Improves reliability of distributed storage.</li><li>Helps maintain accurate processing results.</li></ul>
+<div class="ex"><span class="bx">Example</span>If a stored data block becomes corrupted, Hadoop detects the error using its checksum and can read another valid replica.</div></div>
+
+<div class="tp" id="d14"><h3>14. Compression in Hadoop</h3>
+<h4>Definition</h4><div class="df"><mark>Compression</mark> is the process of reducing the size of data by encoding it using fewer bits.</div>
+<h4>Why compression is used</h4><ul><li>Reduces storage space.</li><li>Decreases network data transfer.</li><li>Improves input and output performance.</li><li>Helps process large datasets more efficiently.</li></ul>
+<h4>Types of compression</h4><ul><li><b>Lossless compression:</b> original data can be recovered exactly. Examples: Gzip and Snappy.</li><li><b>Lossy compression:</b> some information is removed to achieve greater compression. Commonly used for images, audio and video.</li></ul>
+<h4>Important consideration</h4><p>Compression reduces storage and transfer costs, but some compression methods require additional CPU time for compression and decompression.</p>
+<div class="ex"><span class="bx">Example</span>Hadoop stores large log files in compressed form to reduce disk space and network traffic.</div></div>
+
+<div class="tp" id="d15"><h3>15. Serialization</h3>
+<h4>Definition</h4><div class="df"><mark>Serialization</mark> is the process of converting an object or data structure into a format that can be stored or transmitted.</div>
+<h4>Working</h4><ul><li>An object is converted into a sequence of bytes.</li><li>The serialized data can be stored in a file or transferred over a network.</li><li>The receiving system can deserialize it to reconstruct the object.</li></ul>
+<h4>Serialization in Hadoop</h4><ul><li>Hadoop uses serialization to transfer data between processing stages.</li><li>It supports its own serialization mechanism called <mark>Writable</mark>.</li><li>Writable provides methods to write and read data efficiently.</li><li>Common Writable types include IntWritable, LongWritable and Text.</li><li>Efficient serialization reduces data transfer overhead.</li></ul>
+<div class="ex"><span class="bx">Example</span>A Mapper emits a key-value pair such as <code>(cat, 1)</code>. Hadoop serializes the pair so it can be transferred to a Reducer.</div></div>
+
+<div class="pt" id="dz">Unit 3 – How the topics connect</div>
+<div class="fl"><div><b>Data Formats</b>How data is represented</div><i>→</i><div><b>HDFS</b>How data is distributed and stored</div><i>→</i><div><b>MapReduce</b>How data is processed in parallel</div><i>→</i><div><b>Hadoop I/O</b>How data is read, written, compressed and transferred</div></div>
+<h4>Most important diagrams for Unit 3</h4><ol><li>HDFS architecture – NameNode and DataNodes</li><li>HDFS block replication</li><li>NameNode High Availability</li><li>MapReduce architecture</li><li>MapReduce Word Count flow</li><li>Data locality – computation near data</li></ol>
+<div class="cn"><span class="bx">Exam strategy</span>Unit 3 has many topics, but most answers can be written using the same core ideas: distributed storage, parallel processing, replication, fault tolerance and scalability. Learn the diagrams and the flow of data first; they will make the theory much easier to remember.</div>
+</div>
+<script>Object.assign(D,{
+analyze:{w:640,h:90,i:[['b',5,20,100,50,'Collect data','from sources'],['a',105,45,120,45],['b',120,20,110,50,'Store in HDFS','many computers'],['a',230,45,245,45],['b',245,20,110,50,'Divide into','smaller tasks'],['a',355,45,370,45],['b',370,20,125,50,'Map + Reduce','parallel processing'],['a',495,45,510,45],['b',510,20,125,50,'Output','stored in HDFS']]},
+hdfs:{w:640,h:200,i:[['b',10,70,110,44,'HDFS Client','read / write'],['b',230,8,190,50,'NameNode','metadata, block locations'],['b',60,140,150,48,'DataNode 1','Block A'],['b',245,140,150,48,'DataNode 2','Block B'],['b',430,140,150,48,'DataNode 3','Block C'],['a',120,80,230,38],['t',135,58,'metadata requests','middle','#ffb454'],['a',275,58,150,140,1],['a',325,58,325,140,1],['a',375,58,500,140,1],['a',65,114,100,140,1],['t',20,134,'read/write data','start','#9aa1b8']]},
+repl:{w:640,h:180,i:[['b',230,8,190,44,'NameNode','receives heartbeats'],['b',30,110,170,52,'DataNode 1','Block A (replica 1)'],['b',235,110,170,52,'DataNode 2 (FAILED)','Block A (replica 2)','#ff6b8b'],['b',440,110,170,52,'DataNode 3','Block A (replica 3)'],['a',270,52,115,110,1],['a',325,52,320,110,1],['a',380,52,525,110,1],['t',320,100,'X','middle','#ff6b8b'],['t',320,176,'other copies still serve the data; a new replica is created','middle','#ffb454']]},
+ha:{w:640,h:190,i:[['b',30,15,170,50,'Active NameNode','handles operations'],['b',440,15,170,50,'Standby NameNode','keeps metadata updated'],['b',200,85,240,40,'Shared edit information'],['a',115,65,260,85],['a',525,65,380,85],['a',200,40,440,40,1],['t',320,32,'failover if Active fails','middle','#ffb454'],['b',130,145,380,36,'DataNodes (store the data blocks)']]},
+loc:{w:640,h:170,i:[['b',10,30,190,100,'','','#4ade80'],['t',105,22,'Machine A (data block here)','middle','#4ade80'],['b',25,45,160,34,'Data block'],['b',25,90,160,30,'Task runs here: NODE-LOCAL','','#4ade80'],['b',230,30,180,100,'','','#ffd93d'],['t',320,22,'Machine B (same rack)','middle','#ffd93d'],['b',245,60,150,40,'RACK-LOCAL','task on nearby machine'],['b',440,30,190,100,'','','#ff6b8b'],['t',535,22,'Machine C (other rack)','middle','#ff6b8b'],['b',455,60,160,40,'OFF-RACK','most network traffic'],['t',320,158,'Best: move computation to the data, not data to the computation','middle','#ffb454']]},
+mrarch:{w:640,h:100,i:[['b',4,25,96,50,'Input data','in HDFS'],['a',100,50,108,50],['b',108,25,96,50,'Input splits','InputFormat'],['a',204,50,212,50],['b',212,25,96,50,'Map tasks','Mapper'],['a',308,50,316,50],['b',316,25,104,50,'Shuffle + Sort','group by key'],['a',420,50,428,50],['b',428,25,96,50,'Reduce tasks','Reducer'],['a',524,50,532,50],['b',532,25,104,50,'Final output','in HDFS']]},
+wc:{w:640,h:110,i:[['b',5,25,115,60,'Input','cat dog cat'],['a',120,55,140,55],['b',140,25,180,60,'Map output','(cat,1) (dog,1) (cat,1)'],['a',320,55,340,55],['b',340,25,150,60,'Shuffle + sort','cat→[1,1]   dog→[1]'],['a',490,55,510,55],['b',510,25,125,60,'Reduce output','cat→2   dog→1']]}
+});</script>
+
+<div class="u" id="g4" data-n="Unit 4: Hive" style="--a:#ff7a9c"></div>
+<div class="u" id="g5" data-n="Unit 5: Spark" style="--a:#b48cff"></div>
+<script>
+function I(s){return s.replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>').replace(/`(.+?)`/g,'<code>$1</code>')}
+function L(x){var i=x.indexOf('|');return I(i>0?'<b>'+x.slice(0,i)+':</b> '+x.slice(i+1):x)}
+function T(t,n){var h='<div class="tp" id="'+t.i+'"><h3>'+n+'. '+t.n+'</h3><h4>Definition</h4><div class="df">'+I(t.d)+'</div>';
+(t.sec||[]).forEach(function(s){h+='<h4>'+s[0]+'</h4>';var o=s[1];if(typeof o=='string')h+=o.charAt(0)=='~'?'<pre>'+o.slice(1)+'</pre>':'<p>'+I(o)+'</p>';else h+='<ul>'+o.map(function(x){return '<li>'+L(x)+'</li>'}).join('')+'</ul>'});
+if(t.tb)h+='<div class="sx"><table><tr>'+t.tb[0].map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>'+t.tb.slice(1).map(function(r){return '<tr>'+r.map(function(c){return '<td>'+I(c)+'</td>'}).join('')+'</tr>'}).join('')+'</table></div>';
+if(t.g){h+='<h4>'+(t.gh||'Diagram')+'</h4>';[].concat(t.g).forEach(function(g){h+='<div class="dg" data-d="'+g+'"></div>'})}
+if(t.e)h+='<div class="ex"><span class="bx">Example</span>'+I(t.e)+'</div>';
+if(t.c)h+='<div class="cn"><span class="bx">'+(t.cl||'Conclusion')+'</span>'+I(t.c)+'</div>';
+return h+'</div>'}
+function G(c){var h='<div class="uh"><h2>'+c.h+'</h2><p>'+I(c.p)+'</p><p>',n=0;
+c.parts.forEach(function(p,j){h+='<b>Part '+'ABCD'[j]+'</b> '+p.n+': '+p.t.map(function(t){return '<a data-t="'+t.i+'">'+(++n)+' '+t.s+'</a>'}).join(' · ')+'<br>'});
+h=h.replace(/<br>$/,' · <a data-t="'+c.z+'">How topics connect</a>')+'</p></div>';n=0;
+c.parts.forEach(function(p,j){h+='<div class="pt">Part '+'ABCD'[j]+' – '+p.n+'</div>';p.t.forEach(function(t){h+=T(t,++n)})});
+h+='<div class="pt" id="'+c.z+'">'+c.u+' – How the topics connect</div><div class="fl">'+c.fl.map(function(f){return '<div><b>'+f[0]+'</b>'+f[1]+'</div>'}).join('<i>→</i>')+'</div>';
+h+='<h4>How to remember '+c.u+'</h4><div class="sx"><table><tr><th>Group</th><th>Topics</th></tr>'+c.rm.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table></div>';
+h+='<h4>Most important diagrams for '+c.u+'</h4><ol>'+c.dg.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><div class="cn"><span class="bx">Exam strategy</span>'+I(c.x)+'</div>';return h}
+var C4={u:'Unit 4',z:'ez',h:'Unit 4 – Introduction to Hive',p:'Big Data Analytics | 7-mark exam notes. Hive lets you analyze large datasets stored in Hadoop using SQL-like queries, so this unit is mostly [[how SQL-like queries run on Hadoop]]. Topics are grouped into connected answers with small side headings, diagrams and simple examples.',
+parts:[
+{n:'Hive fundamentals',t:[
+{i:'e1',s:'Introduction',n:'Introduction to Apache Hive',d:'[[Apache Hive]] is a data warehouse system built on Hadoop that lets users query and analyze large datasets using [[HiveQL]], a SQL-like language.',
+sec:[['Why Hive is needed',['Hadoop stores huge data, but writing MapReduce programs for every query is difficult.','Hive lets users analyze data with SQL-like commands, which suits people who already know SQL.','It is mainly designed for [[data analysis and batch processing]].']],
+['Important features',['HiveQL|SQL-like language used to query data.','Schema on read|structure is applied when data is read.','Large-scale processing|works with data stored in Hadoop.','Data warehouse|supports summarization, reporting and analytical queries.','Scalability|uses distributed Hadoop resources for large datasets.']]],
+e:'A company uses Hive to calculate total sales from millions of transaction records stored in HDFS.'},
+{i:'e2',s:'Architecture',n:'Hive Architecture',d:'[[Hive architecture]] describes how a Hive query is received, processed and executed on data stored in Hadoop.',
+sec:[['Main components',['User Interface|users submit HiveQL through the CLI, applications or other interfaces.','Driver|manages the query execution process.','Compiler|parses the query and creates an execution plan.','Metastore|stores metadata such as table names, columns and partitions.','Execution Engine|executes the plan using processing frameworks.','Hadoop Storage|stores the actual data, commonly in HDFS.']],
+['Working flow',['User submits a HiveQL query.','Driver and Compiler parse it and build a plan.','Metastore provides the metadata.','Execution Engine runs the plan.','Data is read from Hadoop and the results are returned.']]],
+g:['harch','hflow'],gh:'Architecture and query flow',e:'When a user runs a sales query, Hive checks the table metadata, creates an execution plan and processes the data to return the sales total.'}]},
+{n:'Data types and HiveQL',t:[
+{i:'e3',s:'Data Types and Formats',n:'Data Types and File Formats in Hive',d:'[[Data types]] define the kind of values stored in table columns, while [[file formats]] define how the data is stored.',
+sec:[['Common Hive data types',['Numeric|TINYINT, INT, BIGINT, FLOAT, DOUBLE.','String|STRING stores text values.','Boolean|BOOLEAN stores TRUE or FALSE.','Date and time|DATE and TIMESTAMP.','Complex types|ARRAY, MAP and STRUCT.']],
+['Common file formats',['TextFile|stores data as readable text.','SequenceFile|binary key-value format.','ORC|column-oriented format designed for efficient Hive processing.','Parquet|column-oriented format suitable for analytical queries.']]],
+c:'Choosing suitable data types and file formats improves storage efficiency, query performance and data organization.',cl:'Importance',e:'A sales table may use INT for quantity, DOUBLE for price and STRING for product name.'},
+{i:'e4',s:'DDL',n:'HiveQL Data Definition (DDL)',d:'[[Data Definition Language (DDL)]] is used to create, modify and delete database structures such as databases and tables.',
+sec:[['Important DDL commands',['CREATE|creates a database or table.','ALTER|changes the structure of an existing table.','DROP|removes a database or table.','TRUNCATE|removes all records but keeps the structure.','DESCRIBE|displays the structure of a table.']],
+['Example','~CREATE TABLE Students (\n    id INT,\n    name STRING,\n    department STRING\n);']],
+e:'The statement above creates a table named Students with three columns.',c:'DDL helps organize data and define the structure required for analysis.',cl:'Importance'},
+{i:'e5',s:'DML',n:'HiveQL Data Manipulation (DML)',d:'[[Data Manipulation Language (DML)]] is used to insert, retrieve and modify data stored in Hive tables.',
+sec:[['Important DML operations',['LOAD DATA|loads data from a file into a Hive table.','INSERT|adds records into a table.','SELECT|retrieves data from a table.','UPDATE|modifies existing records where supported.','DELETE|removes records where supported.']],
+['Example','~SELECT department, COUNT(*)\nFROM Students\nGROUP BY department;']],
+e:'The query counts the number of students in each department.',c:'DML lets users work with stored data and run analytical operations using SQL-like commands.',cl:'Importance'},
+{i:'e6',s:'Joins',n:'Logical Joins in Hive',d:'A [[join]] combines data from two or more tables based on a related column.',
+sec:[['Types of joins',['INNER JOIN|returns matching records from both tables.','LEFT OUTER JOIN|all records from the left table and matching records from the right.','RIGHT OUTER JOIN|all records from the right table and matching records from the left.','FULL OUTER JOIN|matching and non-matching records from both tables.','CROSS JOIN|every possible combination of rows from both tables.']]],
+c:'Joins combine related information stored in different tables and support complex analysis.',cl:'Importance',e:'A Students table and a Marks table can be joined on student ID to show each student\'s marks.'},
+{i:'e7',s:'Window Functions',n:'Window Functions in Hive',d:'[[Window functions]] perform calculations across a group of related rows while keeping each row in the result.',
+sec:[['Important functions',['ROW_NUMBER()|unique sequential number for each row.','RANK()|ranks rows, leaving gaps after ties.','DENSE_RANK()|ranks rows without gaps after ties.','SUM() OVER()|sum across a specified window.','AVG() OVER()|average across a specified window.']],
+['Uses',['Ranking employees by salary.','Finding top-performing students.','Calculating running totals.','Comparing values within groups.']]],
+e:'A company ranks employees by salary within each department using `RANK()`.'}]},
+{n:'Optimization and storage organization',t:[
+{i:'e8',s:'Query Optimization',n:'Hive Query Optimization',d:'[[Hive query optimization]] improves query execution so data is processed faster with fewer resources.',
+sec:[['Important techniques',['Partition pruning|reads only the required partitions instead of the whole table.','Column pruning|reads only the columns the query needs.','Predicate pushdown|applies filters as early as possible.','Join optimization|picks an efficient way to combine tables.','File format optimization|uses ORC or Parquet for analytics.','Cost-based optimization|uses statistics to choose a suitable plan.']]],
+c:'Optimization reduces unnecessary data scanning, network transfer and processing time.',cl:'Importance',e:'If a query needs sales from one month, partition pruning lets Hive read only that month\'s data.'},
+{i:'e9',s:'Partitioning',n:'Table Partitioning',d:'[[Partitioning]] divides a large Hive table into smaller parts based on the values of one or more columns.',
+sec:[['Working',['A partition column is selected, such as year, month or department.','Data is stored in separate partitions by column value.','Each partition has its own directory in the table\'s structure.','Queries can read only the required partitions.']],
+['Advantages',['Reduces the amount of data scanned.','Improves query performance.','Makes large datasets easier to organize.','Helps manage data by time or category.']],
+['Example','~sales/\n  year=2024/\n  year=2025/\n  year=2026/']],
+g:'part',gh:'Partition diagram',e:'A query for 2026 sales reads only the year=2026 partition.'},
+{i:'e10',s:'Bucketing',n:'Bucketing',d:'[[Bucketing]] divides data in a Hive table or partition into a fixed number of smaller files called buckets, using a hash function on a chosen column.',
+sec:[['Working',['A bucket column is selected.','Hive applies a hash function to the column value.','The hash result decides which bucket stores the record.','Records with the same bucket value go to the same bucket.']],
+['Advantages',['Organizes data into manageable files.','Can improve join and sampling performance.','Distributes data more evenly when the column is suitable.','Gives a fixed number of buckets.']]],
+e:'A customer table can be divided into 8 buckets using customer ID.'},
+{i:'e11',s:'Partitioning vs Bucketing',n:'Partitioning vs Bucketing',d:'Both organize Hive data, but [[partitioning]] splits by column values while [[bucketing]] splits using a hash function.',
+tb:[['Partitioning','Bucketing'],['Divides data based on column values','Divides data using a hash function'],['Creates separate directories','Creates bucket files'],['Number of partitions depends on distinct values','Number of buckets is specified'],['Useful for filtering by date or category','Useful for organizing data and some joins']],
+g:'pvb',gh:'Comparison diagram',c:'Partitioning reduces scanning by selecting specific partitions. Bucketing organizes data inside a partition or table into a fixed number of files.',cl:'Remember'},
+{i:'e12',s:'Indexing',n:'Indexing in Hive',d:'[[Indexing]] creates additional information about data so certain queries can locate required records more efficiently.',
+sec:[['Purpose',['Helps locate data without scanning every record.','Can improve performance for suitable queries.','Gives information about the location of indexed values.','May reduce the amount of data accessed.']],
+['Limitations',['Indexes need extra storage.','Creating and maintaining them adds overhead.','Support depends on the Hive version and configuration.']]],
+e:'An index on a frequently searched customer ID can help find matching records faster, where the system supports and uses that index.'}]},
+{n:'Join strategies',t:[
+{i:'e13',s:'Join Strategies',n:'Join Strategies',d:'[[Join strategies]] are the methods Hive uses to combine data from multiple tables efficiently.',
+sec:[['Important join strategies',['Common (Shuffle) Join|data from both tables is redistributed by the join key so matching records can be combined.','Map (Broadcast) Join|a small table is loaded into memory and sent to the tasks, so it joins with a large table without a full shuffle.','Bucket Map Join|tables bucketed on compatible join keys are joined bucket by bucket.','Sort-Merge Bucket Join|uses sorted and bucketed data to combine matching records.']],
+['Importance',['Reduces unnecessary data movement.','Improves join performance.','Makes large-table joins efficient.','The method is chosen by table size and data organization.']]],
+g:'mjoin',gh:'Map Join diagram',e:'When a large sales table is joined with a small product lookup table, Hive can use a Map Join by loading the product table into memory.'}]}],
+fl:[['Hive basics','What Hive is and how it works'],['HiveQL','How data is defined and queried'],['Optimization','How queries are made faster'],['Join strategies','How tables are combined efficiently']],
+rm:[['Hive basics','Introduction, architecture'],['HiveQL','Data types, file formats, DDL, DML, joins, window functions'],['Optimization','Query optimization, partitioning, bucketing, indexing'],['Performance','Join strategies']],
+dg:['Hive architecture','Hive query execution flow','Partitioning vs bucketing','Map Join / Broadcast Join'],
+x:'Since you know SQL, focus on how Hive runs SQL-like queries on Hadoop. For theory answers, write the [[definition, working, advantages and one simple example]]. That gives a strong 7-mark answer without unnecessary memorization.'};
+var C5={u:'Unit 5',z:'fz',h:'Unit 5 – Apache Spark',p:'Big Data Analytics | 7-mark exam notes. Unit 5 is very important because many topics connect to one Spark architecture. [[Apache Spark is a distributed data-processing engine that handles large datasets efficiently, often by keeping data in memory.]] Topics are grouped into connected answers with side headings, diagrams and simple examples.',
+parts:[
+{n:'Spark fundamentals',t:[
+{i:'f1',s:'Introduction',n:'Introduction to Apache Spark',d:'[[Apache Spark]] is an open-source, distributed data-processing engine used to process and analyze large datasets across multiple computers.',
+sec:[['Why Spark is needed',['Hadoop MapReduce often writes intermediate results to disk between stages.','Repeated disk operations slow down complex processing.','Spark supports in-memory processing and efficient execution of many operations.','It offers APIs in Python, Java, Scala and SQL.']],
+['Important features',['Fast processing|uses memory to reduce disk operations.','Distributed computing|processes data across machines.','Lazy evaluation|delays execution until results are required.','Multiple workloads|batch, SQL, streaming and machine learning.','Fault tolerance|recovers lost data using lineage.']]],
+g:'sarch',gh:'Spark architecture',e:'Spark analyzes millions of customer transactions to calculate total sales and identify customer trends.'},
+{i:'f2',s:'Advantages over MapReduce',n:'Advantages of Spark over Hadoop MapReduce',d:'Spark is an alternative processing engine to [[Hadoop MapReduce]] that runs many data-processing workloads efficiently.',
+sec:[['Important advantages',['Faster processing|keeps intermediate data in memory instead of repeatedly writing to disk.','In-memory computing|useful for iterative operations and repeated analysis.','DAG execution|optimizes a sequence of operations before running it.','Easy programming|high-level APIs for RDDs, DataFrames and SQL.','Multiple workloads|batch, interactive queries and streaming.','Fault tolerance|recomputes lost partitions using lineage.']],
+['Important distinction','Spark does not completely replace Hadoop. It can use [[HDFS for storage]] and [[YARN for resource management]]. Spark is primarily a processing engine.']],
+e:'Spark can repeatedly analyze a dataset in memory, avoiding the repeated disk writes commonly seen with MapReduce.'},
+{i:'f3',s:'Lazy Evaluation',n:'Lazy Evaluation',d:'[[Lazy evaluation]] means Spark does not run transformations immediately. It records them and executes only when an action is called.',
+sec:[['Working',['Transformations such as `map()`, `filter()` and `select()` build a logical execution plan.','Spark remembers the sequence of operations.','No real processing may happen when transformations are defined.','When an action such as `count()` or `collect()` is called, execution starts.','Spark can optimize the whole sequence before running it.']],
+['Advantages',['Avoids unnecessary computation.','Lets Spark optimize operations.','Reduces repeated processing.','Improves execution efficiency.']]],
+g:'lazy',gh:'Lazy evaluation flow',e:'Applying a filter to a DataFrame does not process all records at once. They are processed when an action such as `count()` is called.'},
+{i:'f4',s:'In-Memory Processing',n:'In-Memory Processing',d:'[[In-memory processing]] stores data or intermediate results in RAM instead of repeatedly reading and writing them to disk.',
+sec:[['Working',['Spark reads data from storage such as HDFS.','Data is processed and intermediate results are kept in memory.','Later operations reuse the cached data.','If memory is insufficient, Spark may spill some data to disk.']],
+['Advantages',['Fewer disk input/output operations.','Better performance for repeated computations.','Useful for iterative algorithms and interactive analysis.','Caching avoids recomputing frequently used datasets.']]],
+e:'A dataset used for many different queries can be cached in memory to avoid repeated reads from HDFS.'}]},
+{n:'Spark architecture and core components',t:[
+{i:'f5',s:'DAG',n:'Directed Acyclic Graph (DAG)',d:'A [[DAG]] is a graph of operations where each operation is a node and dependencies are directed edges. It has [[no cycles]].',
+sec:[['How Spark uses a DAG',['Spark records transformations as a sequence of dependent operations.','The DAG shows how data flows from one operation to the next.','The DAG scheduler divides the graph into [[stages]].','Stages are separated by operations that need a shuffle.','Tasks inside a stage run in parallel.']],
+['Advantages',['Helps Spark optimize execution.','Identifies dependencies between operations.','Supports parallel processing.','Helps recover lost partitions using lineage.']]],
+g:'dag',gh:'DAG execution',e:'Read data → filter records → group by department → calculate total salary. Spark represents these operations as a DAG and plans their execution.'},
+{i:'f6',s:'Spark Context',n:'Spark Context',d:'[[SparkContext]] is the entry point for Spark\'s core RDD functionality and connects an application to the Spark cluster.',
+sec:[['Main responsibilities',['Connects the application to the Spark execution environment.','Coordinates with the cluster manager to obtain resources.','Creates RDDs from data sources.','Submits jobs for distributed execution.','Gives access to Spark core functionality.']]],
+c:'SparkContext is the connection between the application and the Spark cluster, which allows distributed processing.',cl:'Importance',e:'A Spark application uses SparkContext to create an RDD from a text file stored in HDFS.'},
+{i:'f7',s:'Spark Session',n:'Spark Session',d:'[[SparkSession]] is the main entry point for working with Spark DataFrames, SQL and other modern Spark APIs.',
+sec:[['Important features',['Creates and manages DataFrames.','Runs SQL queries.','Gives access to Spark configuration.','Reads and writes data from different sources.','Gives access to the underlying SparkContext.']]],
+c:'SparkSession simplifies Spark programming with one interface for SQL, DataFrames and other operations.',cl:'Importance',e:'A SparkSession reads a CSV file into a DataFrame and runs a SQL query to calculate total sales.'},
+{i:'f8',s:'RDD',n:'RDD – Resilient Distributed Dataset',d:'An [[RDD]] is an immutable, distributed collection of data that can be processed in parallel across multiple computers.',
+sec:[['Important characteristics',['Resilient|lost partitions can be recomputed using lineage.','Distributed|data is divided into partitions across machines.','Dataset|a collection of records.','Immutable|once created, it cannot be modified.','Parallel processing|operations run on different partitions at once.']],
+['Advantages',['Supports distributed data processing.','Fault tolerance through lineage.','Low-level control over transformations.','Useful for custom processing that is hard to express with DataFrames.']]],
+g:'rdd',gh:'RDD architecture and partitions',e:'An RDD of millions of numbers is divided into partitions and processed in parallel to calculate their sum.'},
+{i:'f9',s:'Narrow and Wide',n:'Narrow and Wide Transformations',d:'[[Transformations]] create a new RDD or DataFrame from existing data. They are either narrow or wide.',
+sec:[['Narrow transformation',['Each output partition depends on a small number of input partitions, usually one.','No full shuffle of data.','Generally faster and more efficient.','Examples: `map()`, `filter()`, `flatMap()`.']],
+['Wide transformation',['Output partitions may depend on data from many input partitions.','Needs data redistribution called [[shuffling]].','Usually more expensive because of network and disk operations.','Examples: `groupByKey()`, `reduceByKey()`, `repartition()`.']]],
+tb:[['Narrow','Wide'],['No full shuffle','Requires shuffle'],['Less data movement','More data movement'],['Usually faster','Usually more expensive'],['Example: filter','Example: groupByKey']],
+g:'nw',gh:'Narrow vs wide diagram',e:'Filtering students by marks is narrow, while grouping students by department is wide.'},
+{i:'f10',s:'Actions',n:'Actions in Spark',d:'[[Actions]] are operations that trigger execution of Spark transformations and return a result or write data to external storage.',
+sec:[['Common actions',['`count()`|returns the number of records.','`collect()`|returns all records to the driver.','`first()`|returns the first record.','`take(n)`|returns the first n records.','`reduce()`|combines records using a function.','`saveAsTextFile()`|writes an RDD to storage.']],
+['Importance',['Triggers execution of the lazy transformation plan.','Produces actual results.','Lets data be saved or returned to the application.']]],
+e:'After filtering students with marks above 80, calling `count()` triggers execution and returns the number of qualifying students.',c:'Transformations define what to do; actions make Spark execute it.',cl:'Remember'}]},
+{n:'DataFrames and optimization',t:[
+{i:'f11',s:'DataFrames',n:'DataFrames in Spark',d:'A [[DataFrame]] is a distributed collection of data organized into named columns, like a table in a relational database.',
+sec:[['Important features',['Data is organized into rows and named columns.','Each column has a defined data type.','Supports SQL-like operations.','Can be processed across multiple computers.','Uses Spark\'s optimizer to improve query execution.']],
+['Advantages',['Easy to understand and use.','Supports structured data analysis.','Provides optimized execution.','Integrates with SQL and different data sources.']]],
+e:'A DataFrame with student ID, name and marks can be filtered to find students scoring above 80.'},
+{i:'f12',s:'RDD to DataFrame',n:'RDD to DataFrame Conversion',d:'[[RDD to DataFrame conversion]] transforms an RDD into a structured DataFrame with named columns and a schema.',
+sec:[['Why conversion is needed',['RDDs give low-level control but have no named columns.','DataFrames give a structured format.','DataFrames support SQL queries and optimization.','They are easier for structured data analysis.']],
+['Conversion process',['Create or obtain an RDD.','Define the structure of the data.','Give column names and data types in a schema, or infer it where supported.','Convert the RDD into a DataFrame.','Run SQL or DataFrame operations.']]],
+e:'An RDD of student records is converted into a DataFrame with columns `id`, `name` and `marks`.'},
+{i:'f13',s:'Catalyst Optimizer',n:'Catalyst Optimizer',d:'[[Catalyst]] is Spark SQL\'s query optimization framework. It analyzes and optimizes SQL queries and DataFrame operations before execution.',
+sec:[['Main stages',['Analysis|resolves column names, tables and data types.','Logical optimization|simplifies the logical query plan.','Physical planning|selects possible execution strategies.','Optimization selection|chooses an efficient physical plan using available information.','Execution|the chosen plan runs across the cluster.']],
+['Optimization techniques',['Predicate pushdown|applies filters as early as possible.','Column pruning|reads only required columns.','Constant folding|evaluates constant expressions in advance.','Join optimization|selects efficient join strategies.']]],
+g:'cat',gh:'Catalyst query execution',e:'If a query needs only the name of students with marks above 80, Catalyst avoids reading unnecessary columns and filters data early.'},
+{i:'f14',s:'DataFrame Transformations',n:'DataFrame Transformations',d:'[[DataFrame transformations]] create a new DataFrame from an existing one without running the computation immediately.',
+sec:[['Common transformations',['`select()`|selects required columns.','`filter()` / `where()`|filters rows by a condition.','`withColumn()`|creates or modifies a column.','`groupBy()`|groups rows for aggregation.','`join()`|combines DataFrames using related columns.','`orderBy()`|sorts the result.']],
+['Important characteristics',['Transformations are generally lazy.','They return a new DataFrame.','The original DataFrame stays unchanged.','Spark optimizes the sequence before execution.']]],
+e:'A sales DataFrame can be filtered by year, grouped by product and transformed to calculate total sales.'}]},
+{n:'Dates, timestamps and null values',t:[
+{i:'f15',s:'Dates and Timestamps',n:'Working with Dates and Timestamps',d:'Spark provides [[date and timestamp data types]] and functions to store, manipulate and analyze date and time information.',
+sec:[['Important data types',['DATE|stores a calendar date such as `2026-12-01`.','TIMESTAMP|stores date and time such as `2026-12-01 10:30:00`.']],
+['Common operations',['Convert strings into date or timestamp values.','Extract year, month and day.','Calculate the difference between dates.','Add or subtract days and months.','Filter records by a date range.']],
+['Importance',['Helps analyze time-based data.','Supports daily, monthly and yearly reports.','Makes it easier to track events and trends.','Useful for sales, transactions and log analysis.']]],
+e:'A company groups sales transactions by month to calculate monthly revenue.'},
+{i:'f16',s:'Null Values',n:'Working with Null Values in Data',d:'A [[null value]] represents missing, unknown or unavailable data.',
+sec:[['Problems caused by nulls',['Missing data can affect calculations.','Comparisons with null may not return TRUE or FALSE.','Aggregations may give unexpected results.','Nulls can reduce the accuracy of analysis.']],
+['Handling nulls in Spark',['Filtering|use `isNull()` and `isNotNull()` to find missing values.','Replacing|use `fillna()` or `na.fill()` to replace nulls.','Removing|use `dropna()` to remove rows with nulls.','Conditional handling|use `coalesce()` to pick the first non-null value.','Analysis|check missing values before calculating.']]],
+c:'Proper null handling improves data quality and prevents incorrect analysis.',cl:'Importance',e:'Missing product prices can be replaced with a suitable default or excluded from sales calculations, depending on the business requirement.'}]}],
+fl:[['Spark Session / Context','Entry points to Spark'],['RDDs and DataFrames','Distributed data structures'],['Transformations','Lazy operations build a DAG'],['Catalyst / DAG','Plans efficient execution'],['Actions','Trigger distributed execution']],
+rm:[['Spark basics','Introduction, advantages, lazy evaluation, in-memory processing'],['Architecture','DAG, Spark Context, Spark Session'],['RDD processing','RDD, transformations, actions, narrow and wide'],['Structured processing','DataFrames, RDD to DataFrame, Catalyst'],['Data operations','DataFrame transformations, dates, timestamps, nulls']],
+dg:['Spark architecture','DAG execution','Narrow vs wide transformations','RDD architecture and partitions','DataFrame query execution and Catalyst optimizer'],
+x:'Learn the Spark execution flow first. Once you understand how Spark [[creates a plan, optimizes it and executes it when an action is called]], many individual topics become easier to explain in a 7-mark answer.'};
+document.getElementById('g4').innerHTML=G(C4);document.getElementById('g5').innerHTML=G(C5);
+function FL(a){var w=116,o=[];a.forEach(function(x,i){var X=3+i*130;o.push(['b',X,20,w,50,x[0],x[1]]);if(i<a.length-1)o.push(['a',X+w,45,X+130,45])});return {w:640,h:90,i:o}}
+Object.assign(D,{
+harch:{w:640,h:255,i:[['b',230,5,180,40,'User Interface','CLI / applications'],['b',230,70,180,40,'Driver','manages execution'],['b',20,70,150,40,'Compiler','parse + plan'],['b',470,70,150,40,'Metastore','table metadata'],['b',230,140,180,40,'Execution Engine','runs the plan'],['b',200,205,240,42,'Hadoop storage','data in HDFS'],['a',320,45,320,70],['a',230,90,170,90],['a',410,90,470,90],['a',320,110,320,140],['a',320,180,320,205]]},
+hflow:FL([['HiveQL query','user submits'],['Driver +','Compiler'],['Metastore','gives metadata'],['Execution','Engine runs plan'],['Results','read from Hadoop']]),
+part:{w:640,h:185,i:[['b',235,5,170,38,'sales table','partitioned by year'],['b',40,85,150,40,'year=2024','directory'],['b',245,85,150,40,'year=2025','directory'],['b',450,85,150,40,'year=2026','scanned','#ffb454'],['a',290,43,115,85],['a',320,43,320,85],['a',350,43,525,85],['t',320,160,'Query for 2026 reads only the year=2026 partition','middle','#ffb454']]},
+pvb:{w:640,h:200,i:[['b',5,5,305,190,''],['b',330,5,305,190,''],['t',157,28,'Partitioning: by column value','middle','#ff7a9c'],['t',482,28,'Bucketing: hash of a column','middle','#ff7a9c'],['b',25,45,120,36,'year=2024'],['b',170,45,120,36,'year=2025'],['b',25,95,120,36,'year=2026'],['t',157,165,'one directory per value','middle','#9aa1b8'],['b',350,45,120,36,'Bucket 0'],['b',495,45,120,36,'Bucket 1'],['b',350,95,120,36,'Bucket 2'],['b',495,95,120,36,'Bucket 3'],['t',482,165,'fixed number of files: hash(id) mod 4','middle','#9aa1b8']]},
+mjoin:{w:640,h:175,i:[['b',5,15,140,46,'Small table','product lookup'],['b',200,15,170,46,'Load in memory','broadcast to tasks'],['b',5,105,140,46,'Large table','sales records'],['b',200,105,170,46,'Map tasks join','no full shuffle'],['b',430,60,205,46,'Joined result','sales + product names'],['a',145,38,200,38],['a',285,61,285,105],['a',145,128,200,128],['a',370,128,430,92]]},
+sarch:{w:640,h:215,i:[['b',10,75,170,60,'Driver','SparkContext / SparkSession'],['b',250,10,170,46,'Cluster Manager','YARN / Standalone'],['b',480,10,150,46,'Executor 1','tasks + cache'],['b',480,85,150,46,'Executor 2','tasks + cache'],['b',480,160,150,46,'Executor 3','tasks + cache'],['a',180,90,250,45],['t',195,62,'resources','middle','#b48cff'],['a',420,33,480,33],['a',420,45,480,108],['a',420,55,480,180],['a',180,115,480,125,1],['t',330,150,'tasks and results','middle','#b48cff']]},
+lazy:FL([['Transformations','recorded only'],['DAG plan','built by Spark'],['Action called','count(), collect()'],['Optimize','whole plan'],['Execute','result returned']]),
+dag:{w:640,h:165,i:[['b',5,10,300,105,''],['b',335,10,300,105,''],['t',155,32,'Stage 1','middle','#b48cff'],['t',485,32,'Stage 2','middle','#b48cff'],['b',20,50,120,50,'Read data'],['b',165,50,125,50,'filter()'],['b',350,50,130,50,'groupBy()'],['b',500,50,125,50,'sum(salary)'],['a',140,75,165,75],['a',290,75,350,75],['t',320,66,'shuffle','middle','#ffb454'],['a',480,75,500,75],['t',320,145,'An action triggers the DAG; stages are split at shuffles','middle','#9aa1b8']]},
+rdd:{w:640,h:220,i:[['b',240,5,160,44,'RDD','10, 20, 30, 40, 50, 60'],['b',20,90,170,44,'Partition 1','[10, 20]'],['b',235,90,170,44,'Partition 2','[30, 40]'],['b',450,90,170,44,'Partition 3','[50, 60]'],['b',20,165,170,40,'Worker 1','processes in parallel'],['b',235,165,170,40,'Worker 2','processes in parallel'],['b',450,165,170,40,'Worker 3','processes in parallel'],['a',290,49,105,90],['a',320,49,320,90],['a',350,49,535,90],['a',105,134,105,165],['a',320,134,320,165],['a',535,134,535,165]]},
+nw:{w:640,h:210,i:[['t',140,20,'Narrow: map, filter','middle','#b48cff'],['b',20,40,70,32,'P1'],['b',20,95,70,32,'P2'],['b',20,150,70,32,'P3'],['b',190,40,70,32,'P1'],['b',190,95,70,32,'P2'],['b',190,150,70,32,'P3'],['a',90,56,190,56],['a',90,111,190,111],['a',90,166,190,166],['t',140,203,'no shuffle','middle','#9aa1b8'],['t',485,20,'Wide: groupByKey (shuffle)','middle','#b48cff'],['b',350,40,70,32,'P1'],['b',350,95,70,32,'P2'],['b',350,150,70,32,'P3'],['b',540,65,75,32,'New P1'],['b',540,125,75,32,'New P2'],['a',420,56,540,81,1],['a',420,56,540,141,1],['a',420,111,540,81,1],['a',420,111,540,141,1],['a',420,166,540,81,1],['a',420,166,540,141,1],['t',485,203,'data moves across the network','middle','#9aa1b8']]},
+cat:FL([['Query','SQL / DataFrame'],['Analysis','resolve names'],['Logical','optimization'],['Physical','planning'],['Execution','on the cluster']])
+});
+</script>
+</main></div>
+<script>
+function R(n){var d=D[n],o='<svg viewBox="0 0 '+d.w+' '+d.h+'" style="color:var(--a)"><defs><marker id="m'+n+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>';
+d.i.forEach(function(x){var k=x[0];
+if(k=='b'){o+='<rect x="'+x[1]+'" y="'+x[2]+'" width="'+x[3]+'" height="'+x[4]+'" rx="8" fill="'+(x[5]?'#20243a':'none')+'" stroke="'+(x[7]||'currentColor')+'"'+(x[5]?'':' stroke-dasharray="5 4"')+'/>';var cx=x[1]+x[3]/2;if(x[5]&&x[6])o+='<text x="'+cx+'" y="'+(x[2]+x[4]/2-3)+'" text-anchor="middle">'+x[5]+'</text><text x="'+cx+'" y="'+(x[2]+x[4]/2+13)+'" text-anchor="middle" style="font-weight:400;font-size:10.5px;fill:#9aa1b8">'+x[6]+'</text>';else if(x[5])o+='<text x="'+cx+'" y="'+(x[2]+x[4]/2+4)+'" text-anchor="middle">'+x[5]+'</text>'}
+else if(k=='a'){o+='<path d="M'+x[1]+' '+x[2]+'L'+x[3]+' '+x[4]+'" stroke="currentColor" stroke-width="1.6" fill="none"'+(x[5]?' stroke-dasharray="4 3"':'')+' marker-end="url(#m'+n+')"/>'}
+else if(k=='l'){o+='<path d="M'+x[1]+' '+x[2]+'L'+x[3]+' '+x[4]+'" stroke="'+(x[5]||'currentColor')+'" stroke-width="1.4" fill="none"/>'}
+else if(k=='t'){o+='<text x="'+x[1]+'" y="'+x[2]+'" text-anchor="'+(x[4]||'middle')+'" style="fill:'+(x[5]||'#e8eaf2')+'">'+x[3]+'</text>'}});
+return o+'</svg>'}
+var us=document.querySelectorAll('.u'),nav=document.getElementById('nav');
+us.forEach(function(u,i){var b=document.createElement('button');b.textContent=u.dataset.n;b.id='nb'+i;b.style.setProperty('--c',getComputedStyle(u).getPropertyValue('--a')||'#7c9cff');b.onclick=function(){show(i)};nav.appendChild(b)});
+function show(k){us.forEach(function(u,i){u.classList.toggle('on',i==k);document.getElementById('nb'+i).classList.toggle('on',i==k)});window.scrollTo(0,0);rail(k)}
+document.querySelectorAll('.dg').forEach(function(e){if(D[e.dataset.d])e.innerHTML=R(e.dataset.d)});
+document.querySelectorAll('.uh a').forEach(function(a){a.onclick=function(){document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth'})}});
+var rl=document.getElementById('rail'),spy=[];
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function rail(k){var u=us[k];rl.style.setProperty('--a',getComputedStyle(u).getPropertyValue('--a'));var h='<h5>'+esc(u.dataset.n)+' · topics</h5>';spy=[];
+u.querySelectorAll('.pt,.tp').forEach(function(e){if(e.classList.contains('pt')){if(e.id){h+='<a data-t="'+e.id+'">How topics connect</a>';spy.push(e)}else h+='<div class="rp">'+esc(e.textContent.replace(/^Part ([A-Z]) – /,'$1 · '))+'</div>'}else{h+='<a data-t="'+e.id+'">'+esc(e.querySelector('h3').textContent)+'</a>';spy.push(e)}});
+rl.innerHTML=h;rl.scrollTop=0;rl.querySelectorAll('a').forEach(function(a){a.onclick=function(){document.getElementById(a.dataset.t).scrollIntoView({behavior:'smooth'})}});mark()}
+function mark(){var best=null;spy.forEach(function(e){if(e.getBoundingClientRect().top<130)best=e});rl.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',!!best&&a.dataset.t==best.id)});var on=rl.querySelector('a.on');if(on){var r=rl.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.top<r.top||o.bottom>r.bottom)on.scrollIntoView({block:'nearest'})}}
+var mt=0;window.addEventListener('scroll',function(){if(!mt)mt=setTimeout(function(){mt=0;mark()},60)},{passive:true});
+document.querySelectorAll('.uh p').forEach(function(p){if(p.querySelector('a[data-t]'))p.classList.add('lk')});
+show(0);
+
+</script></body></html>
